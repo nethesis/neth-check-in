@@ -1,0 +1,16 @@
+# Attendee data: personal data, never commit
+/*.csv
+/*.sql
+/data/
+*.db
+*.db-shm
+*.db-wal
+.env
+
+# Tools
+.serena/
+__pycache__/
+
+# Build
+node_modules/
+dist/
