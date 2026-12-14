@@ -1,0 +1,261 @@
+# New neth-checkin: design
+
+Date: 2026-12-14. Status: approved by the project owner on 2026-12-14.
+
+Lines marked **(call)** were decided by the author of this document, not by the
+project owner. They can be changed.
+
+## Intent
+
+The Nethesis partner meeting gets a gamification app this year, made by an outside
+vendor (makeitapp.com). The app must know who is registered, and every attendee must
+carry one id that is the same on the paper badge and inside the app.
+
+Eventbrite stays the place where people sign up, but its API is read-only, and the
+vendor does not want to copy the attendee list. So the new neth-checkin becomes the
+single source of truth for attendees: it copies sign-ups from Eventbrite, takes
+walk-ins at the desk, records check-ins, prints labels, and answers the vendor's
+question "is this email registered?".
+
+It is a brand new application. It lives in this repository on the branch
+`reboot_2027` and replaces the old tree there (decided by the project owner). The
+old one (AngularJS 1, Express, MySQL) is not adapted, because it has no login, builds SQL by string concatenation
+and uses an unmaintained frontend framework. Only its badge printing code is reused.
+
+## Goals
+
+- Hold all attendees in one local database: Eventbrite sign-ups and walk-ins.
+- Keep the Eventbrite copy fresh with a periodic sync that updates rows in place.
+- Let desk staff search or scan, check in, print a label, add a walk-in, fix an email.
+- Give every attendee one id that never changes.
+- Expose one lookup API for makeitapp.
+- Require a login for everything. The application is on the public internet.
+- Show basic check-in numbers.
+
+## Non-goals
+
+- Writing anything to Eventbrite.
+- Webhooks towards the app backend, or a full export for it.
+- Attendee type (Partner / Prospect / Sponsor), HubSpot import, rooms (`sala`).
+- CodeREADr push.
+- Eventbrite webhooks. The periodic sync is enough for now.
+- Several events in one installation.
+
+## Anti-goals
+
+- An id that changes after badges are printed. Printed badges would stop matching the app.
+- Any page or API reachable without login or key.
+- A sync that deletes rows, or overwrites what staff corrected at the desk.
+
+## Constraints
+
+- About 1000 attendees, a handful of desks open at the same time.
+- Badges for early sign-ups are printed by a designer about 15 days before the event,
+  from an export of this application. The application must be online with real data
+  before that export.
+- Eventbrite API: read-only, rate limit around 2000 calls per hour.
+- The vendor calls the lookup a few hundred times in total, a few per minute at peak.
+- Hosted in the cloud. The desk needs internet during the event; this is accepted.
+- Event: Meeting Eroi Digitali 2027, Palacongressi di Rimini
+  (https://www.nethesis.it/landing/meeting-eroi-digitali-2027). Friday 26 February
+  2027 is the main day. Thursday 25 February has a pre-meeting in the afternoon
+  only. Confirmed by the project owner.
+- The desk therefore opens on Thursday afternoon, with fewer people, and has its
+  peak on Friday morning.
+- The designer export is therefore expected around 10 February 2027 (not confirmed).
+  The application must be in production with real data before that day. From then
+  on the database cannot be reset.
+- **(call)** One check-in per attendee, whichever of the two days they arrive.
+
+## Approaches considered
+
+1. **Go server + Vue 3 page + SQLite (chosen).** One program, one database file, easy
+   to host and back up. Vue 3 with Tailwind and `@nethesis/vue-components` matches
+   other Nethesis products. The badge code is browser JavaScript and moves into the
+   Vue page almost unchanged. SQLite is plenty for 1000 rows.
+2. **Node server + Vue 3 page.** One language everywhere, but nothing of the old
+   server is worth keeping, so there is no gain.
+3. **Server-rendered pages, no Vue.** Least code, but live refresh between desks and
+   printing in the browser become clumsy.
+
+Chosen by the project owner: 1.
+
+## Design
+
+### Attendee
+
+One table. Fields:
+
+- `id`: the public id. A counter given by the database, so two attendees can never
+  get the same one. Never reused, never changed. This is what the QR code contains
+  and what the lookup returns. Decided by the project owner: no random digits,
+  because of the risk of clashes.
+  Idea kept for later, not built now: make the id hard to guess. One way without
+  clashes is the counter followed by a few check digits computed from a secret.
+- `source`: `eventbrite` or `walkin`.
+- `eventbrite_attendee_id`: the attendee id from the Eventbrite API. Unique when
+  present. This is the key the sync matches on.
+- `eventbrite_order_id`, `eventbrite_barcode`, `ticket_type`: kept for reference.
+- `first_name`, `last_name`, `company`, `email`.
+- `email_conflict`: true when another attendee already holds this email (see below).
+- `privacy_consent`, `sponsor_consent`: yes/no. From the Eventbrite answers, or from
+  the walk-in form. The Eventbrite question texts that map to these are configuration.
+  The same holds for `company`: on Eventbrite it is a custom question ("Azienda"),
+  not a standard field, so its source is configuration too.
+- `badge_preprinted`: true when the attendee was in the export sent to the designer.
+- `checked_in_at`, `checked_in_by`: empty until check-in.
+- `cancelled`: true when Eventbrite reports the attendee as cancelled or refunded.
+- `created_at`, `updated_at`.
+- A list of field names edited by staff (`locked_fields`), so the sync leaves them alone.
+
+### Eventbrite sync
+
+- Runs inside the server on a timer. **(call)** Every 5 minutes, configurable. An
+  admin can also start it by hand.
+- Reads all attendees of the configured event with the Eventbrite API token.
+- Matches on `eventbrite_attendee_id`. New attendee: insert, the database gives the next id.
+  Known attendee: update fields in place, never the id, never a locked field.
+- Never deletes. An attendee gone or cancelled on Eventbrite is marked `cancelled`.
+- Cleans data on the way in: trims spaces, normalises capitalisation of names (same
+  rule as `legacy/import/eventbrite_hubspot_merge.py`), lower-cases emails.
+- Records each run (time, counts, error) so an admin can see that it works.
+- If Eventbrite is down, the desk keeps working on the local data.
+
+Whether the API attendee id equals the "Partecipante n." of the CSV export is not
+verified. The sync uses the API id only, so it does not matter.
+
+### Duplicate emails
+
+The vendor needs one registration per email. Last year 25 emails were shared by 53
+people (orders with several tickets).
+
+Decided by the project owner: import everybody. The first attendee with an email
+keeps it (first = earliest Eventbrite creation time). Later ones get
+`email_conflict = true`. They are shown with a clear warning at the desk, where staff
+type the correct personal email. Editing the email clears the conflict if the new one
+is free, and locks the field against the sync.
+
+Emails are compared without regard to case everywhere.
+
+**(call)** The link between an email and an id is sticky. Once an attendee holds an
+email, no sync ever gives that email to someone else. Only a staff edit can move it.
+
+- The holder is the attendee that had the email first in our database. On the very
+  first import, ties are broken by earliest Eventbrite creation time.
+- A walk-in that holds an email keeps it when an Eventbrite sign-up with the same
+  email arrives later. The newcomer gets `email_conflict`.
+- If the holder changes email on Eventbrite or is cancelled, the attendees in
+  conflict are not promoted automatically. They stay flagged until staff edit them.
+- A ticket transferred on Eventbrite (same `eventbrite_attendee_id`, new person)
+  updates the row and keeps the id. If the new email is already held, the row gets
+  `email_conflict`.
+
+### Cancelled attendees
+
+**(call)**
+
+- A cancelled attendee stays in the list, shown as cancelled, and keeps the email.
+- Staff can reinstate one. Checking in a cancelled attendee asks for confirmation and
+  reinstates. A reinstatement locks `cancelled` against the sync.
+- A walk-in typed with the email of a cancelled attendee is not created: the existing
+  row is shown, with the offer to reinstate it.
+
+### Desk
+
+Pages, all behind login:
+
+- **List**: search by name, surname, company or email. Shows check-in state,
+  pre-printed mark, email conflict warning. Refreshes live when another desk changes
+  something. **(call)** Live refresh with server-sent events.
+- **Scan**: a QR code read by a USB scanner or typed in the search box finds the
+  attendee by id.
+- **Check-in**: one click. If the badge is not pre-printed, the label print opens.
+  Staff can undo a check-in and can print again at any time.
+- **Walk-in**: form with name, surname, company, email, the two consents. Saved as
+  already checked in, then the label prints. Refused if the email is already used;
+  the existing attendee is shown instead.
+- **Edit**: name, surname, company, email.
+- **Numbers**: registered, checked in, walk-ins, cancelled, emails still in conflict.
+  **(call)** Plus a CSV download of all attendees, for after the event.
+
+### Label
+
+Reuse the badge code from `legacy/badge/main.js` (jsPDF, 62×50 mm, two pages per
+badge, fonts in `legacy/badge/fonts/*.js`, QR from `legacy/badge/lib/qrcode.min.js`).
+Changes:
+
+- content is name, surname, company and the QR code with the attendee `id`
+- no type marks (no underline, no `(S)`), no room
+- walk-ins get a QR code too
+
+The PDF opens with the browser print dialog, as today.
+
+### Export for the designer
+
+An admin action: download a CSV (id, name, surname, company) of attendees not yet
+marked, and mark them `badge_preprinted`. **(call)** Each export is recorded, so a
+second export gives only the people added since.
+
+### Lookup API for makeitapp
+
+The contract is written in `openapi.yaml` in the repository root. That file is what
+we send to the vendor and it wins over this section if they differ.
+
+- `GET /api/v1/registrations?email=...&event_id=...` **(call)** on the path.
+- Authentication: bearer token (`Authorization: Bearer <token>`). Decided by the
+  project owner.
+- Event id must equal the configured one, otherwise "not found".
+- Found: id, first name, last name, email, company, ticket type, source, the two consents.
+- Not found (404) when: no such email, attendee cancelled, or attendee has
+  `email_conflict`.
+- Optional list of allowed source IPs.
+- Rate limited. Each call is logged with the token name, never the token itself.
+
+The exact field names are to be agreed with the vendor. Keep this API in one module
+so that it can change without touching the rest.
+
+### API tokens
+
+Decided by the project owner: every user can create one or more bearer tokens.
+
+- A user creates a token from their own page, gives it a name, and sees the value
+  only once. Only a hash is stored.
+- A user can list and revoke their own tokens. An admin can revoke any token.
+- A token stops working when it is revoked or when its user is disabled.
+- **(call)** A token works only on `/api/v1`. It does not open the desk pages and
+  cannot change data.
+- **(call)** The token for makeitapp is created by an admin under a user made for
+  that purpose, so that its calls are easy to tell apart.
+
+### Login
+
+Decided by the project owner: accounts inside the application.
+
+- Users have a username, a hashed password and a role.
+- `admin`: everything, plus users, all tokens, sync settings and status, the
+  designer export.
+- `desk`: list, scan, check-in, print, walk-in, edit.
+- Repeated wrong passwords block the login for a while.
+- The first admin is created from configuration at first start.
+- **(call)** Check-ins, edits and walk-ins record which user did them.
+
+### Hosting
+
+- One container image with the Go server and the built Vue page. SQLite file on a volume.
+- HTTPS is required; it is handled in front of the container.
+- Secrets (Eventbrite token, first admin password) come from the environment.
+- **(call)** The interface text is in Italian.
+
+## Left to the builder
+
+- Go libraries, project layout, SQLite driver, migration tool.
+- Password hashing and session mechanism, within current good practice.
+- Exact page layout, following the Nebula design system.
+- The reverse proxy for HTTPS and the backup of the SQLite file.
+- Test strategy. The sync, the duplicate email rule and the lookup need automated tests.
+
+## Open with other people
+
+- Final shape of the lookup answer: with the vendor.
+- Whether the app needs an id that is hard to guess: with the vendor.
+- Wording of the consents for walk-ins: with marketing.
