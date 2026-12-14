@@ -1,0 +1,28 @@
+# Podman Quadlet unit for the lookup API prototype.
+# Installed as /etc/containers/systemd/neth-checkin-prototype.container:
+# systemd generates neth-checkin-prototype.service from it.
+# install.sh replaces 18080 with the chosen localhost port.
+[Unit]
+Description=Neth check-in lookup API prototype
+Wants=network-online.target
+After=network-online.target
+
+[Container]
+ContainerName=neth-checkin-prototype
+Image=localhost/neth-checkin-prototype:latest
+Pull=never
+# Only on localhost: Traefik publishes it with HTTPS.
+PublishPort=127.0.0.1:18080:80
+# EVENT_ID and API_TOKENS (root-only file).
+EnvironmentFile=/etc/neth-checkin-prototype/env
+# A directory, not the single file: a file replaced by rename is seen at once.
+Volume=/etc/neth-checkin-prototype/attendees:/attendees:ro,z
+# CodeIgniter writes PHP errors here.
+Volume=/var/log/neth-checkin-prototype:/app/writable/logs:z
+
+[Service]
+Restart=always
+TimeoutStartSec=120
+
+[Install]
+WantedBy=multi-user.target

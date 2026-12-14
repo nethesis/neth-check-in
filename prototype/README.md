@@ -7,8 +7,13 @@ every call.
 
 ## Run
 
+To run it as a service on a NethServer 8 node, see [deploy/README.md](deploy/README.md).
+
+From this directory. The image also serves the API contract, copied from its only
+copy at the repository root through a named build context:
+
 ```bash
-podman build -t neth-checkin-prototype -f Containerfile .
+podman build --build-context spec=.. -t neth-checkin-prototype -f Containerfile .
 ```
 
 Plain HTTP, for a test on your machine:
@@ -57,7 +62,12 @@ curl -H "Authorization: Bearer <token>" \
   "http://localhost:8080/api/v1/registrations?email=mario.rossi%40example.com&event_id=med2027"
 ```
 
-`GET /healthz` answers `ok` without a token.
+`GET /healthz` answers `ok` without a token. `GET /openapi.yaml` returns the API
+contract (`application/yaml`) without a token:
+
+```bash
+curl http://localhost:8080/openapi.yaml
+```
 
 ## Limits
 
@@ -69,4 +79,6 @@ curl -H "Authorization: Bearer <token>" \
 - An email used by several attendees answers with the earliest order only.
 - No rate limit (`429`) and no list of allowed addresses (`403`).
 - The container runs as root.
-- To load new data, replace the mounted file. No restart is needed.
+- To load new data, overwrite the mounted file in place (`cp`, `scp`). No restart
+  is needed. A file replaced by rename is not seen through a single-file mount:
+  mount its directory instead, as [deploy/](deploy/) does.

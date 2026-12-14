@@ -8,6 +8,9 @@ FROM docker.io/dunglas/frankenphp:1-php8.4
 RUN install-php-extensions intl
 COPY --from=vendor /app /app
 COPY app/ /app/app/
+# The API contract, served at /openapi.yaml. Its only copy is at the repository
+# root, given as a named build context: --build-context spec=..
+COPY --from=spec openapi.yaml /app/public/openapi.yaml
 RUN printf 'CI_ENVIRONMENT = production\napp.indexPage = ""\n' > /app/.env
 # SERVER_NAME=:80 serves plain HTTP. Set it to a public host name to get HTTPS
 # with an automatic certificate (then publish ports 80 and 443).
