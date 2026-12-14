@@ -1,0 +1,423 @@
+openapi: 3.1.0
+
+info:
+  title: neth-checkin registration lookup API
+  version: 1.0.0
+  summary: Verify that an email is registered to the event and get the registration data.
+  description: |
+    neth-checkin is the desk check-in application of the event. It holds the list
+    of attendees: people who signed up on Eventbrite and people added at the desk
+    on the day of the event (walk-ins).
+
+    This API has one operation. The backend of the event mobile app calls it once,
+    when a user activates the app, to verify that the user's email is registered
+    and to read the registration data.
+
+    ## The registration id
+
+    The `id` in the answer is the neth-checkin registration id. Use it as the
+    external id of the user in the mobile app.
+
+    - It is an integer assigned by the neth-checkin database.
+    - It is unique, it is never reused and it never changes.
+    - It is the same kind of id for Eventbrite sign-ups and for walk-ins.
+    - It is the number encoded in the QR code printed on the paper badge.
+
+    ## Email
+
+    - One email identifies at most one registration.
+    - Emails are compared without regard to case: `Mario.Rossi@Example.com` and
+      `mario.rossi@example.com` are the same email.
+    - The answer always carries the email in lower case.
+
+    ## "Not found" can be temporary
+
+    Eventbrite sign-ups are copied into neth-checkin by a periodic sync. A person
+    who signed up a few minutes ago may not be in neth-checkin yet, and the API
+    answers `404`. The same call can succeed a few minutes later.
+
+    When the API answers `404`, tell the user that the registration is not
+    available yet and ask them to try again in a few minutes. Do not treat `404`
+    as a permanent refusal and do not cache it.
+
+    ## Access
+
+    - The API is served over HTTPS only.
+    - Every call needs a bearer token (see the `bearerAuth` security scheme).
+    - Access can be limited to a list of source IP addresses agreed with us. A call
+      from another address gets `403`.
+    - Calls are rate limited. The expected traffic is one call per app activation:
+      a few hundred calls in total, a few per minute at peak. A call over the limit
+      gets `429` with a `Retry-After` header.
+
+    ## Errors
+
+    Every error answer has the same JSON body: a machine-readable `code` and a
+    `message` for developers. Decide what to do from the HTTP status and the
+    `code`. Do not parse the `message` and do not show it to end users: its text
+    can change.
+
+    ## Compatibility
+
+    New fields can be added to the answers without a new API version. Ignore the
+    fields you do not know.
+
+servers:
+  - url: https://{host}
+    description: The neth-checkin server. The host name is not final yet; we will tell you the real one.
+    variables:
+      host:
+        default: checkin.example.com
+        description: Host name of the neth-checkin server (placeholder).
+
+tags:
+  - name: registrations
+    description: Lookup of event registrations.
+
+security:
+  - bearerAuth: []
+
+paths:
+  /api/v1/registrations:
+    get:
+      operationId: getRegistrationByEmail
+      tags:
+        - registrations
+      summary: Look up a registration by email
+      description: |
+        Returns the registration that holds the given email for the given event.
+
+        The answer is one registration object, not a list: an email identifies at
+        most one registration.
+
+        The call only reads data. Repeating it is safe.
+
+        The API answers `404` with code `not_found` in all these cases, and does
+        not say which one applies:
+
+        - no registration has this email (this includes a person who signed up on
+          Eventbrite a few minutes ago and is not synced yet);
+        - the registration was cancelled;
+        - the email is shared by several registrations (for example one order with
+          several tickets) and this one is not yet corrected by the desk staff;
+        - `event_id` is not the event configured on the server.
+
+        All of them can change later, so a `404` can always be retried after a few
+        minutes.
+      parameters:
+        - $ref: '#/components/parameters/Email'
+        - $ref: '#/components/parameters/EventId'
+      responses:
+        '200':
+          description: The registration was found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Registration'
+              examples:
+                eventbrite:
+                  summary: A person who signed up on Eventbrite
+                  value:
+                    id: 1042
+                    first_name: Mario
+                    last_name: Rossi
+                    email: mario.rossi@example.com
+                    company: Example Srl
+                    ticket_type: Partner
+                    source: eventbrite
+                    privacy_consent: true
+                    sponsor_consent: false
+                walkin:
+                  summary: A person added at the desk (walk-in)
+                  value:
+                    id: 1317
+                    first_name: Anna
+                    last_name: Bianchi
+                    email: anna.bianchi@example.com
+                    company: Sample Spa
+                    ticket_type: null
+                    source: walkin
+                    privacy_consent: true
+                    sponsor_consent: true
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: |
+        Send the token in the `Authorization` header of every call:
+
+            Authorization: Bearer <token>
+
+        The token is an opaque string. It is not a JWT: do not decode it and do
+        not expect any meaning in it.
+
+        How to get a token: tokens are created inside the neth-checkin web
+        interface by a neth-checkin user. This API has no operation to create,
+        list or revoke tokens. We create the token for the mobile app backend
+        and send it to you over a safe channel. The value is shown only once
+        when the token is created, so store it as a secret.
+
+        A token gives read access to this API only. It has no expiry time: it
+        stops working when it is revoked in the web interface. From then on the
+        API answers `401` and you need a new token from us. More than one token
+        can be valid at the same time, so a token can be replaced without
+        downtime.
+
+  parameters:
+    Email:
+      name: email
+      in: query
+      required: true
+      description: |
+        Email of the user to verify. Compared without regard to case.
+
+        URL-encode the value. In particular, encode `+` as `%2B`: a plain `+` in
+        a query string is read as a space.
+      schema:
+        type: string
+        format: email
+        maxLength: 254
+      example: mario.rossi@example.com
+    EventId:
+      name: event_id
+      in: query
+      required: true
+      description: |
+        Identifier of the event edition. The value is agreed with us and
+        configured on the server; it lets the same API be used for future
+        editions. A value that is not the configured one gets `404`.
+      schema:
+        type: string
+        minLength: 1
+        maxLength: 64
+      example: med2027
+
+  headers:
+    RetryAfter:
+      description: Number of seconds to wait before the next call.
+      schema:
+        type: integer
+        minimum: 1
+      example: 30
+    WWWAuthenticate:
+      description: Authentication scheme required by the API.
+      schema:
+        type: string
+      example: Bearer
+
+  schemas:
+    Registration:
+      type: object
+      description: |
+        One registration to the event. All the fields are always present;
+        `company` and `ticket_type` can be `null`.
+      required:
+        - id
+        - first_name
+        - last_name
+        - email
+        - company
+        - ticket_type
+        - source
+        - privacy_consent
+        - sponsor_consent
+      properties:
+        id:
+          type: integer
+          format: int64
+          minimum: 1
+          description: |
+            The neth-checkin registration id. Unique, never reused, never
+            changed. It is the number encoded in the QR code on the paper badge.
+            Use it as the external id of the user.
+          examples:
+            - 1042
+        first_name:
+          type: string
+          description: First name.
+          examples:
+            - Mario
+        last_name:
+          type: string
+          description: Last name.
+          examples:
+            - Rossi
+        email:
+          type: string
+          format: email
+          description: |
+            Email of the registration, always in lower case. It can differ from
+            the `email` parameter of the call in letter case only.
+          examples:
+            - mario.rossi@example.com
+        company:
+          type:
+            - string
+            - 'null'
+          description: Company of the attendee. `null` when it is not known.
+          examples:
+            - Example Srl
+        ticket_type:
+          type:
+            - string
+            - 'null'
+          description: |
+            Name of the Eventbrite ticket, as written by the event organiser.
+            It is free text, not a fixed list. `null` for walk-ins.
+          examples:
+            - Partner
+        source:
+          type: string
+          enum:
+            - eventbrite
+            - walkin
+          description: |
+            Where the registration comes from:
+
+            - `eventbrite`: the person signed up on Eventbrite;
+            - `walkin`: the person was added at the desk on the day of the event.
+        privacy_consent:
+          type: boolean
+          description: The attendee accepted the privacy policy of the event.
+        sponsor_consent:
+          type: boolean
+          description: The attendee agreed to share their data with the sponsors of the event.
+
+    Error:
+      type: object
+      description: Body of every error answer.
+      required:
+        - code
+        - message
+      properties:
+        code:
+          type: string
+          enum:
+            - bad_request
+            - unauthorized
+            - forbidden
+            - not_found
+            - rate_limited
+            - internal_error
+          description: Machine-readable error code. One code for each HTTP error status.
+        message:
+          type: string
+          description: |
+            Short text in English for developers. Do not parse it and do not show
+            it to end users: it can change.
+
+  responses:
+    BadRequest:
+      description: |
+        A required parameter is missing or malformed: `email` or `event_id` is
+        absent or empty, or `email` is not a valid email address. Fix the call;
+        repeating it unchanged gives the same answer.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          examples:
+            missingParameter:
+              summary: A required parameter is missing
+              value:
+                code: bad_request
+                message: "Missing required parameter: event_id"
+            malformedEmail:
+              summary: The email is not a valid address
+              value:
+                code: bad_request
+                message: "Parameter email is not a valid email address"
+    Unauthorized:
+      description: |
+        The bearer token is missing, not valid or revoked. Check the
+        `Authorization` header; if it is correct, ask us for a new token.
+      headers:
+        WWW-Authenticate:
+          $ref: '#/components/headers/WWWAuthenticate'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          examples:
+            unauthorized:
+              summary: Missing, invalid or revoked token
+              value:
+                code: unauthorized
+                message: Missing or invalid bearer token
+    Forbidden:
+      description: |
+        The call comes from a source IP address that is not allowed. Tell us the
+        public addresses of your backend so that we can allow them.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          examples:
+            forbidden:
+              summary: Source IP address not allowed
+              value:
+                code: forbidden
+                message: Source IP address not allowed
+    NotFound:
+      description: |
+        No registration is available for this email and event. The answer does
+        not say why (see the operation description for the possible cases).
+
+        This can be temporary: a person who signed up on Eventbrite a few
+        minutes ago may not be synced yet. Ask the user to try again in a few
+        minutes.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          examples:
+            notFound:
+              summary: No registration available
+              value:
+                code: not_found
+                message: Registration not found
+    TooManyRequests:
+      description: |
+        Too many calls in a short time. Wait the number of seconds given in the
+        `Retry-After` header, then repeat the call.
+      headers:
+        Retry-After:
+          $ref: '#/components/headers/RetryAfter'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          examples:
+            rateLimited:
+              summary: Rate limit reached
+              value:
+                code: rate_limited
+                message: Too many requests, retry later
+    InternalError:
+      description: |
+        Unexpected error on the server. The call can be repeated after a short
+        wait. If the error stays, contact us.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          examples:
+            internalError:
+              summary: Unexpected server error
+              value:
+                code: internal_error
+                message: Internal server error
