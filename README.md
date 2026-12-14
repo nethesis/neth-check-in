@@ -45,14 +45,16 @@ Everything requires a login. The application is reachable from the internet.
 
 ## Lookup API
 
-One call, described in [`openapi.yaml`](openapi.yaml):
+Described in [`openapi.yaml`](openapi.yaml):
 
 ```
 GET /api/v1/registrations?email=<email>&event_id=<event id>
 Authorization: Bearer <token>
 ```
 
-It returns the registration, or `404` when the email is not registered. Each user
+It returns the registration, or `404` when the email is not registered. A second
+call, `GET /api/v1/registrations/all?event_id=<event id>` with the same token, lists
+every registration the first call would find; it is for testers, not for the app. Each user
 creates their own tokens from the web interface, and can have more than one.
 
 ## Label printer

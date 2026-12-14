@@ -245,6 +245,7 @@ The heart of the application. Every write to `attendees` goes through this packa
   - `(*Repo) UndoCheckIn(ctx, id, by int64) (Attendee, error)`
   - `(*Repo) Reinstate(ctx, id, by int64) (Attendee, error)`
   - `(*Repo) LookupByEmail(ctx, email string) (Attendee, error)` — holder only, not cancelled; else `ErrNotFound`
+  - `(*Repo) ListLookupable(ctx) ([]Attendee, error)` — every row `LookupByEmail` would return, ordered by id
   - `(*Repo) Stats(ctx) (Stats, error)`; `type Stats struct{ Registered, CheckedIn, Walkins, Cancelled, EmailConflicts int }` (`Registered` excludes cancelled)
   - `(*Repo) ExportForDesigner(ctx, by int64) (exportID int64, rows []Attendee, err error)` — not cancelled, `badge_export_id IS NULL`; marks them in the same transaction
 
@@ -298,6 +299,7 @@ func TestCheckInTwiceKeepsFirst(t *testing.T)           { /* user 1 then user 2 
 func TestCheckInCancelledNeedsConfirm(t *testing.T)     { /* false → ErrCancelled; true → checked in, Cancelled false, "cancelled" locked */ }
 func TestReinstateSurvivesSync(t *testing.T)            { /* Reinstate; upsert with Cancelled true → still not cancelled */ }
 func TestLookupByEmailIgnoresCase(t *testing.T)         { /* LookupByEmail(" Mario.Rossi@Example.COM ") finds the row */ }
+func TestListLookupableMatchesLookupByEmail(t *testing.T) { /* holders, a cancelled row, an email_conflict row → each listed row equals LookupByEmail(its email); the other two are not listed */ }
 func TestExportForDesignerOnlyNew(t *testing.T)         { /* first export returns 2 and marks them; add one; second export returns 1 */ }
 func TestStats(t *testing.T)                            { /* 3 eventbrite (1 cancelled, 1 checked in, 1 conflict) + 1 walk-in → {Registered:3, CheckedIn:2, Walkins:1, Cancelled:1, EmailConflicts:1} */ }
 func TestOnChangeCalledAfterWrite(t *testing.T)         { /* counter grows on CheckIn, Edit, CreateWalkin, UpsertFromEventbrite with changes */ }
@@ -477,7 +479,7 @@ func TestDeskCannotListAllTokens(t *testing.T)    { /* ?all=1 as desk → 403 */
 
 **Interfaces:**
 - Consumes: `auth.Tokens.Verify`, `attendee.Repo.LookupByEmail`, `config.Config{EventID, LookupAllowedIPs, TrustedProxies}`, `WriteError`.
-- Produces: `GET /api/v1/registrations` exactly as in `openapi.yaml`; `clientIP(r *http.Request, trusted []netip.Prefix) netip.Addr` (if the peer is in `trusted`, the right-most address of `X-Forwarded-For` that is not in `trusted`; else the peer).
+- Produces: `GET /api/v1/registrations` and `GET /api/v1/registrations/all` (with `attendee.Repo.ListLookupable`) exactly as in `openapi.yaml`; `clientIP(r *http.Request, trusted []netip.Prefix) netip.Addr` (if the peer is in `trusted`, the right-most address of `X-Forwarded-For` that is not in `trusted`; else the peer).
 
 Order of checks: source address (403) → token (401 with `WWW-Authenticate: Bearer`) → rate limit (429 with `Retry-After`) → parameters (400) → event id and lookup (404). Rate limit: 60 calls per minute per token, burst 20. Log one line per call: token id, token name, status; never the token, never the email.
 
@@ -489,9 +491,14 @@ func TestLookupFound(t *testing.T) {
 	// GET ?email=Mario.Rossi%40Example.COM&event_id=med2027 with a valid token → 200
 	// body == {"id":1001,"first_name":"Mario","last_name":"Rossi","email":"mario.rossi@example.com",
 	//          "company":"Example Srl","ticket_type":"Partner","source":"eventbrite",
-	//          "privacy_consent":true,"sponsor_consent":false}   (exactly these nine keys)
+	//          "privacy_consent":true,"sponsor_consent":false,
+	//          "checked_in":false,"checked_in_at":null}   (exactly these eleven keys)
 }
 func TestLookupWalkinHasNullTicketType(t *testing.T) {}
+func TestLookupCheckedInHasTime(t *testing.T)      { /* after a check-in: checked_in true, checked_in_at in RFC 3339 UTC */ }
+func TestLookupAfterUndoIsNotCheckedIn(t *testing.T) { /* check-in then undo → checked_in false, checked_in_at null */ }
+func TestListReturnsOnlyHolders(t *testing.T)      { /* /all excludes cancelled and email_conflict rows, ordered by id */ }
+func TestListWrongEventIs404(t *testing.T)         { /* /all?event_id=x → 404 not_found */ }
 func TestLookupPlusSign(t *testing.T)              { /* email=mario.rossi%2Bx%40example.com finds mario.rossi+x@example.com */ }
 func TestLookupNotFoundCases(t *testing.T)         { /* unknown email, cancelled, email_conflict, wrong event_id → all 404 {"code":"not_found"} with the same body */ }
 func TestLookupBadRequest(t *testing.T)            { /* missing email, missing event_id, email "abc" → 400 bad_request */ }

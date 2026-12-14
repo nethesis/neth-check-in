@@ -2,16 +2,20 @@ openapi: 3.1.0
 
 info:
   title: neth-checkin registration lookup API
-  version: 1.0.0
+  version: 1.1.0
   summary: Verify that an email is registered to the event and get the registration data.
   description: |
     neth-checkin is the desk check-in application of the event. It holds the list
     of attendees: people who signed up on Eventbrite and people added at the desk
     on the day of the event (walk-ins).
 
-    This API has one operation. The backend of the event mobile app calls it once,
-    when a user activates the app, to verify that the user's email is registered
-    and to read the registration data.
+    This API has two operations:
+
+    - the lookup by email. The backend of the event mobile app calls it once,
+      when a user activates the app, to verify that the user's email is
+      registered and to read the registration data;
+    - the list of all the registrations, for testing an integration and checking
+      data. It is not meant for the activation of users.
 
     ## The registration id
 
@@ -72,7 +76,7 @@ servers:
 
 tags:
   - name: registrations
-    description: Lookup of event registrations.
+    description: Lookup and list of event registrations.
 
 security:
   - bearerAuth: []
@@ -127,6 +131,8 @@ paths:
                     source: eventbrite
                     privacy_consent: true
                     sponsor_consent: false
+                    checked_in: false
+                    checked_in_at: null
                 walkin:
                   summary: A person added at the desk (walk-in)
                   value:
@@ -139,6 +145,83 @@ paths:
                     source: walkin
                     privacy_consent: true
                     sponsor_consent: true
+                    checked_in: true
+                    checked_in_at: '2027-02-26T08:41:07Z'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/registrations/all:
+    get:
+      operationId: listRegistrations
+      tags:
+        - registrations
+      summary: List all the registrations
+      description: |
+        Returns all the registrations of the event that the lookup by email
+        answers `200` for: one registration for each email, the same object that
+        the lookup returns. Not listed:
+
+        - cancelled registrations;
+        - registrations whose email is shared by several registrations and is not
+          yet corrected by the desk staff.
+
+        The list is ordered by `id`, ascending.
+
+        Use it to test an integration and to check data, for example to pick
+        emails to call the lookup with. To verify a user when they activate the
+        app, use the lookup by email: do not call this operation on every
+        activation. The list can be large (about 1000 registrations at most) and
+        it is not paginated.
+
+        The call only reads data. Repeating it is safe. Like the lookup, it
+        answers `404` with code `not_found` when `event_id` is not the event
+        configured on the server.
+      parameters:
+        - $ref: '#/components/parameters/EventId'
+      responses:
+        '200':
+          description: The registrations of the event. The list can be empty.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RegistrationList'
+              examples:
+                twoRegistrations:
+                  summary: Two registrations
+                  value:
+                    registrations:
+                      - id: 1042
+                        first_name: Mario
+                        last_name: Rossi
+                        email: mario.rossi@example.com
+                        company: Example Srl
+                        ticket_type: Partner
+                        source: eventbrite
+                        privacy_consent: true
+                        sponsor_consent: false
+                        checked_in: false
+                        checked_in_at: null
+                      - id: 1317
+                        first_name: Anna
+                        last_name: Bianchi
+                        email: anna.bianchi@example.com
+                        company: Sample Spa
+                        ticket_type: null
+                        source: walkin
+                        privacy_consent: true
+                        sponsor_consent: true
+                        checked_in: true
+                        checked_in_at: '2027-02-26T08:41:07Z'
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
@@ -224,7 +307,7 @@ components:
       type: object
       description: |
         One registration to the event. All the fields are always present;
-        `company` and `ticket_type` can be `null`.
+        `company`, `ticket_type` and `checked_in_at` can be `null`.
       required:
         - id
         - first_name
@@ -235,6 +318,8 @@ components:
         - source
         - privacy_consent
         - sponsor_consent
+        - checked_in
+        - checked_in_at
       properties:
         id:
           type: integer
@@ -296,6 +381,42 @@ components:
         sponsor_consent:
           type: boolean
           description: The attendee agreed to share their data with the sponsors of the event.
+        checked_in:
+          type: boolean
+          description: |
+            `true` when the attendee was checked in at the desk.
+
+            It is the state at the time of the call, and it changes during the
+            event. The desk staff can also undo a check-in, so `true` can become
+            `false` again. The API does not push changes: to know the current
+            state, call again (the lookup or the list).
+
+            A walk-in is created already checked in, so for `source: walkin` it
+            is normally `true`.
+        checked_in_at:
+          type:
+            - string
+            - 'null'
+          format: date-time
+          description: |
+            When the attendee was checked in, in RFC 3339 format and UTC.
+            `null` when `checked_in` is `false`. Like `checked_in`, it is the
+            state at the time of the call.
+          examples:
+            - '2027-02-26T08:41:07Z'
+
+    RegistrationList:
+      type: object
+      description: |
+        The registrations of the event, ordered by `id` ascending. It is an
+        object so that fields can be added later.
+      required:
+        - registrations
+      properties:
+        registrations:
+          type: array
+          items:
+            $ref: '#/components/schemas/Registration'
 
     Error:
       type: object
@@ -323,9 +444,9 @@ components:
   responses:
     BadRequest:
       description: |
-        A required parameter is missing or malformed: `email` or `event_id` is
-        absent or empty, or `email` is not a valid email address. Fix the call;
-        repeating it unchanged gives the same answer.
+        A required parameter is missing or malformed: `event_id` (or `email`,
+        for the lookup) is absent or empty, or `email` is not a valid email
+        address. Fix the call; repeating it unchanged gives the same answer.
       content:
         application/json:
           schema:
@@ -374,12 +495,13 @@ components:
                 message: Source IP address not allowed
     NotFound:
       description: |
-        No registration is available for this email and event. The answer does
-        not say why (see the operation description for the possible cases).
+        No registration is available for this email and event, or `event_id` is
+        not the configured event. The answer does not say why (see the operation
+        description for the possible cases).
 
-        This can be temporary: a person who signed up on Eventbrite a few
-        minutes ago may not be synced yet. Ask the user to try again in a few
-        minutes.
+        For the lookup this can be temporary: a person who signed up on
+        Eventbrite a few minutes ago may not be synced yet. Ask the user to try
+        again in a few minutes.
       content:
         application/json:
           schema:

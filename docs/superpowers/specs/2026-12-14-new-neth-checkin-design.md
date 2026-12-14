@@ -35,7 +35,8 @@ and uses an unmaintained frontend framework. Only its badge printing code is reu
 ## Non-goals
 
 - Writing anything to Eventbrite.
-- Webhooks towards the app backend, or a full export for it.
+- Webhooks towards the app backend. The list operation of the lookup API is for
+  testers, not a feed for the app.
 - Attendee type (Partner / Prospect / Sponsor), HubSpot import, rooms (`sala`).
 - CodeREADr push.
 - Eventbrite webhooks. The periodic sync is enough for now.
@@ -205,9 +206,17 @@ we send to the vendor and it wins over this section if they differ.
 - Authentication: bearer token (`Authorization: Bearer <token>`). Decided by the
   project owner.
 - Event id must equal the configured one, otherwise "not found".
-- Found: id, first name, last name, email, company, ticket type, source, the two consents.
+- Found: id, first name, last name, email, company, ticket type, source, the two consents,
+  and whether and when the attendee was checked in (`checked_in`, `checked_in_at`:
+  decided by the project owner on 2026-12-14).
 - Not found (404) when: no such email, attendee cancelled, or attendee has
   `email_conflict`.
+- `GET /api/v1/registrations/all?event_id=...`, same token: every registration the
+  lookup would find, ordered by id, as `{"registrations": [...]}`. Decided by the
+  project owner (requested 2026-12-14, for testers). Not meant to be called on every
+  activation.
+- **(call)** Whether the list stays enabled in production is to be decided: one token
+  then reads every attendee in one call.
 - Optional list of allowed source IPs.
 - Rate limited. Each call is logged with the token name, never the token itself.
 
