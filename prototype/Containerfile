@@ -16,5 +16,6 @@ RUN printf 'CI_ENVIRONMENT = production\napp.indexPage = ""\n' > /app/.env
 # with an automatic certificate (then publish ports 80 and 443).
 ENV SERVER_NAME=:80 \
     ATTENDEES_CSV=/attendees/attendees.csv \
+    CHECKINS_CSV=/attendees/checkins.csv \
     EVENT_ID=med2027
 EXPOSE 80 443 443/udp

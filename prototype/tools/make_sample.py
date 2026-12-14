@@ -14,9 +14,31 @@ Usage (from the repository root):
 
     python3 prototype/tools/make_sample.py > prototype/attendees.sample.csv
     python3 prototype/tools/make_sample.py prototype/attendees.sample.csv
+    python3 prototype/tools/make_sample.py prototype/attendees.sample.csv \
+        prototype/checkins.sample.csv
 
-The output is deterministic (fixed seed, standard library only): running it
-again gives the same bytes.
+The first two forms write the attendee export only; the third also writes the
+check-in file. The output is deterministic (fixed seed, standard library only):
+running it again gives the same bytes.
+
+Check-ins (second file, optional): Eventbrite has no check-in column, so the
+check-ins live in their own file and the attendee file stays a pure export.
+Header "barcode,checked_in_at", one line per checked-in attendee: the
+"Numero codice a barre" of the row and the time in RFC 3339 UTC, sorted by
+time. They are drawn from a separate random generator, so the attendee file
+is the same with or without them. Shape: 40% of the attendee rows, as if the
+file were read in the middle of the main morning; people of one order check
+in within a minute or two of each other; about a fifth on Thursday
+2027-02-25 15:30-19:00 Europe/Rome (pre-meeting), the rest on Friday
+2027-02-26 08:15-10:30 with a peak at 09:00-09:45 (UTC is one hour behind).
+Fixed cases for testers (the asserts below keep them true):
+- michelececcarelli+eventi@example.net is checked in (address with "+");
+- assistenza@bytesys.example.net (a shared mailbox) is not: none of its rows;
+- lucia.bianchi@linkwork.example.com (7 rows, same person): only the row
+  that holds the email (the earliest order) is checked in;
+- sergio.vitali@cloudsys.example.org (6 rows): only one row is checked in,
+  and it is not the one that holds the email, so the lookup answers
+  checked_in false for this address.
 
 Invented values:
 - names come from the lists below (common Italian names, written by hand);
@@ -55,6 +77,7 @@ import sys
 import unicodedata
 
 SEED = 20270225
+CHECKIN_SEED = SEED + 1  # separate stream: the attendee file does not depend on it
 
 HEADER = [
     "ID dell'ordine", "Data dell'ordine", "Nome del partecipante",
@@ -739,13 +762,107 @@ def generate():
     return out.getvalue().encode("utf-8")
 
 
+CHECKIN_SHARE = 0.4
+CHECKIN_SAME_ORDER = 0.85  # chance that each person of a checked-in order is there
+CHECKIN_THURSDAY = 0.2     # share of the orders that check in on Thursday
+UTC = datetime.timezone.utc
+# Windows in UTC (Europe/Rome is UTC+1 in February): (start, end).
+THURSDAY = (datetime.datetime(2027, 2, 25, 14, 30, tzinfo=UTC),
+            datetime.datetime(2027, 2, 25, 18, 0, tzinfo=UTC))
+FRIDAY = (datetime.datetime(2027, 2, 26, 7, 15, tzinfo=UTC),
+          datetime.datetime(2027, 2, 26, 9, 30, tzinfo=UTC))
+FRIDAY_PEAK = (datetime.datetime(2027, 2, 26, 8, 0, tzinfo=UTC),
+               datetime.datetime(2027, 2, 26, 8, 45, tzinfo=UTC))
+FRIDAY_PEAK_SHARE = 0.45
+SAME_ORDER_GAP = (20, 150)  # seconds after the first person of the order
+FIXED_IN = "michelececcarelli+eventi@example.net"
+FIXED_OUT = "assistenza@bytesys.example.net"
+SHARED_HOLDER_IN = "lucia.bianchi@linkwork.example.com"
+SHARED_OTHER_IN = "sergio.vitali@cloudsys.example.org"
+
+
+def make_checkins(data):
+    """Check-in file (bytes) for the attendee export `data` (bytes)."""
+    rng = random.Random(CHECKIN_SEED)
+    lines = list(csv.reader(io.StringIO(data.decode("utf-8"))))
+    col = {name: i for i, name in enumerate(lines[0])}
+    people = []
+    for pos, r in enumerate(lines[1:-1]):  # the last line is the total
+        people.append({
+            "pos": pos,
+            "order": r[col["ID dell'ordine"]],
+            "ordered": r[col["Data dell'ordine"]],
+            "email": r[col["E-mail del partecipante"]].strip().lower(),
+            "barcode": r[col["Numero codice a barre"]],
+        })
+    # Rows with the same email, earliest order first: the first one holds it.
+    by_email = {}
+    for p in sorted(people, key=lambda p: (p["ordered"], p["pos"])):
+        by_email.setdefault(p["email"], []).append(p)
+    orders = {}
+    for p in people:
+        orders.setdefault(p["order"], []).append(p)
+
+    forced_in = [by_email[FIXED_IN][0], by_email[SHARED_HOLDER_IN][0],
+                 by_email[SHARED_OTHER_IN][1]]
+    forced_out = {p["barcode"] for p in by_email[FIXED_OUT]}
+    forced_out |= {p["barcode"] for p in by_email[SHARED_HOLDER_IN][1:]}
+    forced_out |= {p["barcode"] for p in by_email[SHARED_OTHER_IN] if p is not forced_in[2]}
+    forced_bc = {p["barcode"] for p in forced_in}
+
+    target = round(len(people) * CHECKIN_SHARE)
+    order_ids = list(orders)
+    rng.shuffle(order_ids)
+    first = [p["order"] for p in forced_in]
+    order_ids = first + [o for o in order_ids if o not in first]
+
+    checkins = []
+    for oid in order_ids:
+        room = target - len(checkins)
+        if room <= 0:
+            break
+        here = [p for p in orders[oid] if p["barcode"] not in forced_out
+                and (p["barcode"] in forced_bc or rng.random() < CHECKIN_SAME_ORDER)]
+        here.sort(key=lambda p: p["barcode"] not in forced_bc)  # forced ones first
+        here = here[:room]
+        if not here:
+            continue
+        if rng.random() < CHECKIN_THURSDAY:
+            start, end = THURSDAY
+        elif rng.random() < FRIDAY_PEAK_SHARE:
+            start, end = FRIDAY_PEAK
+        else:
+            start, end = FRIDAY
+        span = int((end - start).total_seconds()) - SAME_ORDER_GAP[1]
+        t0 = start + datetime.timedelta(seconds=rng.randrange(span))
+        for i, p in enumerate(here):
+            gap = 0 if i == 0 else rng.randrange(*SAME_ORDER_GAP)
+            checkins.append((t0 + datetime.timedelta(seconds=gap), p["barcode"]))
+
+    done = {bc for _, bc in checkins}
+    assert len(checkins) == target == len(done)
+    assert forced_bc <= done and not forced_out & done
+    out = io.StringIO()
+    w = csv.writer(out, lineterminator="\n")
+    w.writerow(["barcode", "checked_in_at"])
+    for t, bc in sorted(checkins):
+        w.writerow([bc, t.strftime("%Y-%m-%dT%H:%M:%SZ")])
+    return out.getvalue().encode("utf-8")
+
+
 def main():
+    args = sys.argv[1:]
+    if len(args) > 2:
+        sys.exit("usage: make_sample.py [ATTENDEES.csv [CHECKINS.csv]]")
     data = generate()
-    if len(sys.argv) > 1:
-        with open(sys.argv[1], "wb") as f:
-            f.write(data)
-    else:
+    if not args:
         sys.stdout.buffer.write(data)
+        return
+    with open(args[0], "wb") as f:
+        f.write(data)
+    if len(args) == 2:
+        with open(args[1], "wb") as f:
+            f.write(make_checkins(data))
 
 
 if __name__ == "__main__":

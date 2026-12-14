@@ -53,6 +53,7 @@ The CSV holds personal data: mount it, never copy it into the image or the repos
 | `API_TOKENS` | none: every call is refused | accepted bearer tokens, separated by commas |
 | `EVENT_ID` | `med2027` | value accepted as `event_id` |
 | `ATTENDEES_CSV` | `/attendees/attendees.csv` | path of the Eventbrite export |
+| `CHECKINS_CSV` | `/attendees/checkins.csv` | path of the optional check-in file |
 | `SERVER_NAME` | `:80` (plain HTTP) | public host name, to turn HTTPS on |
 
 ## Try
@@ -60,6 +61,9 @@ The CSV holds personal data: mount it, never copy it into the image or the repos
 ```bash
 curl -H "Authorization: Bearer <token>" \
   "http://localhost:8080/api/v1/registrations?email=mario.rossi%40example.com&event_id=med2027"
+# all the registrations, ordered by id: {"registrations": [...]}
+curl -H "Authorization: Bearer <token>" \
+  "http://localhost:8080/api/v1/registrations/all?event_id=med2027"
 ```
 
 `GET /healthz` answers `ok` without a token. `GET /openapi.yaml` returns the API
@@ -75,6 +79,15 @@ curl http://localhost:8080/openapi.yaml
   changes if the export is replaced. Do not print it and do not keep it.
 - `company` is always `null` and both consents are always `false`: this export does
   not carry them.
+- There is no desk. Check-ins come from an optional second file, `CHECKINS_CSV`,
+  with the header `barcode,checked_in_at` and one line per check-in: the "Numero
+  codice a barre" of the attendee and a time in RFC 3339, e.g.
+  `1000221315720000368856001,2027-02-26T08:41:07Z`. Without the file nobody is
+  checked in. Append a line to simulate a check-in and remove it to undo it; no
+  restart is needed. A line that cannot be read gives 500. The check-ins in
+  `checkins.sample.csv` are invented and go with `attendees.sample.csv` only.
+- Sample data: `attendees.sample.csv` and `checkins.sample.csv`, made by
+  `python3 tools/make_sample.py attendees.sample.csv checkins.sample.csv`.
 - No walk-ins, no cancelled attendees.
 - An email used by several attendees answers with the earliest order only.
 - No rate limit (`429`) and no list of allowed addresses (`403`).

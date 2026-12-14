@@ -5,7 +5,8 @@ namespace App\Controllers;
 use CodeIgniter\HTTP\ResponseInterface;
 
 /**
- * Quick prototype of GET /api/v1/registrations (see openapi.yaml).
+ * Quick prototype of GET /api/v1/registrations and /api/v1/registrations/all
+ * (see openapi.yaml).
  * It reads the Eventbrite CSV export on every call. No database.
  */
 class Registrations extends BaseController
@@ -28,11 +29,11 @@ class Registrations extends BaseController
         return $this->error(404, 'not_found', 'Not found');
     }
 
+    /** GET /api/v1/registrations?email=...&event_id=... */
     public function index(): ResponseInterface
     {
         if (! $this->tokenIsValid()) {
-            return $this->error(401, 'unauthorized', 'Missing or invalid bearer token')
-                ->setHeader('WWW-Authenticate', 'Bearer');
+            return $this->unauthorized();
         }
 
         $email   = strtolower(trim((string) $this->request->getGet('email')));
@@ -47,23 +48,70 @@ class Registrations extends BaseController
         if (strlen($email) > 254 || filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
             return $this->error(400, 'bad_request', 'Parameter email is not a valid email address');
         }
-        if (! hash_equals((string) getenv('EVENT_ID'), $eventId)) {
+        if (! $this->isConfiguredEvent($eventId)) {
             return $this->error(404, 'not_found', 'Registration not found');
         }
 
-        try {
-            $holders = $this->loadHolders();
-        } catch (\Throwable $e) {
-            log_message('error', 'cannot read attendees: ' . $e->getMessage());
-
+        $holders = $this->holdersOrNull();
+        if ($holders === null) {
             return $this->error(500, 'internal_error', 'Internal server error');
         }
-
         if (! isset($holders[$email])) {
             return $this->error(404, 'not_found', 'Registration not found');
         }
 
         return $this->response->setJSON($holders[$email]);
+    }
+
+    /**
+     * GET /api/v1/registrations/all?event_id=...
+     * Every registration the lookup answers 200 for, ordered by id.
+     */
+    public function all(): ResponseInterface
+    {
+        if (! $this->tokenIsValid()) {
+            return $this->unauthorized();
+        }
+
+        $eventId = trim((string) $this->request->getGet('event_id'));
+        if ($eventId === '') {
+            return $this->error(400, 'bad_request', 'Missing required parameter: event_id');
+        }
+        if (! $this->isConfiguredEvent($eventId)) {
+            return $this->error(404, 'not_found', 'Event not found');
+        }
+
+        $holders = $this->holdersOrNull();
+        if ($holders === null) {
+            return $this->error(500, 'internal_error', 'Internal server error');
+        }
+        $list = array_values($holders);
+        usort($list, static fn ($a, $b) => $a['id'] <=> $b['id']);
+
+        return $this->response->setJSON(['registrations' => $list]);
+    }
+
+    private function unauthorized(): ResponseInterface
+    {
+        return $this->error(401, 'unauthorized', 'Missing or invalid bearer token')
+            ->setHeader('WWW-Authenticate', 'Bearer');
+    }
+
+    private function isConfiguredEvent(string $eventId): bool
+    {
+        return hash_equals((string) getenv('EVENT_ID'), $eventId);
+    }
+
+    /** The holders by email, or null (logged) if the file cannot be read. */
+    private function holdersOrNull(): ?array
+    {
+        try {
+            return $this->loadHolders();
+        } catch (\Throwable $e) {
+            log_message('error', 'cannot read the attendee or check-in file: ' . $e->getMessage());
+
+            return null;
+        }
     }
 
     private function tokenIsValid(): bool
@@ -91,10 +139,12 @@ class Registrations extends BaseController
      *
      * PROTOTYPE LIMITS: the id is 1001 + the position of the row in the file, so it
      * changes if the export is replaced by one with different rows. Company and
-     * consents are not in this export.
+     * consents are not in this export. Check-ins come from the optional check-in
+     * file, joined on the barcode.
      */
     private function loadHolders(): array
     {
+        $checkins = $this->loadCheckins();
         $path = (string) getenv('ATTENDEES_CSV');
         $file = fopen($path, 'rb');
         if ($file === false) {
@@ -125,7 +175,8 @@ class Registrations extends BaseController
             $position++;
             $email = strtolower(trim((string) ($line[$col[self::COL_EMAIL]] ?? '')));
             // The last line of the export is a total, without attendee: skip it.
-            if ($email === '' || trim((string) ($line[$col[self::COL_BARCODE]] ?? '')) === '') {
+            $barcode = trim((string) ($line[$col[self::COL_BARCODE]] ?? ''));
+            if ($email === '' || $barcode === '') {
                 continue;
             }
             $ticket = trim((string) ($line[$col[self::COL_TICKET]] ?? ''));
@@ -141,6 +192,8 @@ class Registrations extends BaseController
                     'source'          => 'eventbrite',
                     'privacy_consent' => false,
                     'sponsor_consent' => false,
+                    'checked_in'      => isset($checkins[$barcode]),
+                    'checked_in_at'   => $checkins[$barcode] ?? null,
                 ],
             ];
         }
@@ -155,6 +208,67 @@ class Registrations extends BaseController
         }
 
         return $holders;
+    }
+
+    /**
+     * Barcode => check-in time (RFC 3339 UTC, with "Z"), from the optional file
+     * CHECKINS_CSV: header "barcode,checked_in_at", one line per check-in. No file
+     * means nobody is checked in. A line that cannot be read makes the whole file
+     * an error. If a barcode appears twice, the earliest time is kept.
+     */
+    private function loadCheckins(): array
+    {
+        $path = (string) (getenv('CHECKINS_CSV') ?: '/attendees/checkins.csv');
+        if (! file_exists($path)) {
+            return [];
+        }
+        $file = fopen($path, 'rb');
+        if ($file === false) {
+            throw new \RuntimeException('cannot open ' . $path);
+        }
+
+        try {
+            $header = fgetcsv($file, null, ',', '"', '');
+            if ($header === false) {
+                return []; // empty file: nobody checked in
+            }
+            $header[0] = preg_replace('/^\xEF\xBB\xBF/', '', (string) $header[0]);
+            if (array_map('trim', $header) !== ['barcode', 'checked_in_at']) {
+                throw new \RuntimeException($path . ': the header must be "barcode,checked_in_at"');
+            }
+
+            $utc      = new \DateTimeZone('UTC');
+            $checkins = [];
+            $number   = 1;
+
+            while (($line = fgetcsv($file, null, ',', '"', '')) !== false) {
+                $number++;
+                if ($line === [null]) {
+                    continue; // empty line
+                }
+                $barcode = trim((string) ($line[0] ?? ''));
+                $time    = trim((string) ($line[1] ?? ''));
+                if (count($line) !== 2 || $barcode === '') {
+                    throw new \RuntimeException($path . ' line ' . $number . ': expected "barcode,checked_in_at"');
+                }
+                if (! preg_match('/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?(Z|[+-]\d\d:\d\d)$/i', $time)) {
+                    throw new \RuntimeException($path . ' line ' . $number . ': checked_in_at is not an RFC 3339 time');
+                }
+                $at     = new \DateTimeImmutable($time);
+                $errors = \DateTimeImmutable::getLastErrors();
+                if ($errors !== false && ($errors['warning_count'] > 0 || $errors['error_count'] > 0)) {
+                    throw new \RuntimeException($path . ' line ' . $number . ': checked_in_at is not a valid date');
+                }
+                $at = $at->setTimezone($utc)->format('Y-m-d\TH:i:s\Z');
+                if (! isset($checkins[$barcode]) || $at < $checkins[$barcode]) {
+                    $checkins[$barcode] = $at;
+                }
+            }
+
+            return $checkins;
+        } finally {
+            fclose($file);
+        }
     }
 
     private function error(int $status, string $code, string $message): ResponseInterface

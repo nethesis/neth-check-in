@@ -12,6 +12,7 @@ Let's Encrypt certificate. The examples use `checkin.example.com`.
 | `/etc/containers/systemd/neth-checkin-prototype.container` | the unit ([`neth-checkin-prototype.container`](neth-checkin-prototype.container)); systemd generates `neth-checkin-prototype.service` from it |
 | `/etc/neth-checkin-prototype/env` | `EVENT_ID` and `API_TOKENS` (root only, mode 0600), see [`env.example`](env.example) |
 | `/etc/neth-checkin-prototype/attendees/attendees.csv` | the Eventbrite export, read on every call |
+| `/etc/neth-checkin-prototype/attendees/checkins.csv` | optional check-ins (`barcode,checked_in_at`), read on every call |
 | `/var/log/neth-checkin-prototype/` | PHP (CodeIgniter) error log |
 | image `localhost/neth-checkin-prototype:latest` | built on the node |
 | Traefik route `checkin` | `https://checkin.example.com` → `http://127.0.0.1:18080`, HTTP redirected to HTTPS |
@@ -78,15 +79,28 @@ tail -f /var/log/neth-checkin-prototype/*.log   # PHP errors, e.g. the CSV canno
 ## Replace the attendee file
 
 By default the node serves `prototype/attendees.sample.csv`: about 200 invented
-attendees in the Eventbrite format. To regenerate it, from the repository root:
-`python3 prototype/tools/make_sample.py > prototype/attendees.sample.csv`.
+attendees in the Eventbrite format, with the invented check-ins of
+`prototype/checkins.sample.csv`. To regenerate both, from the repository root:
+`python3 prototype/tools/make_sample.py prototype/attendees.sample.csv prototype/checkins.sample.csv`.
 
-The file is read on every call: no restart is needed. Copy it straight to its
-place:
+The files are read on every call: no restart is needed. Copy the export straight
+to its place, and remove the sample check-ins: they belong to the sample only.
 
 ```bash
 scp export.csv root@node.example.com:/etc/neth-checkin-prototype/attendees/attendees.csv
+ssh root@node.example.com rm -f /etc/neth-checkin-prototype/attendees/checkins.csv
 ```
+
+Without `checkins.csv` nobody is checked in. To simulate a check-in by hand, add a
+line with the barcode of the attendee ("Numero codice a barre") and a time in
+RFC 3339; remove the line to undo it:
+
+```bash
+echo '1000221315720000368856001,2027-02-26T08:41:07Z' >> /etc/neth-checkin-prototype/attendees/checkins.csv
+```
+
+A line that cannot be read makes the API answer 500 until it is fixed; the PHP
+log says which line.
 
 `scp` and `rsync` to that path both work. Do not `mv` a file there from another
 directory of the node: it keeps its SELinux label and the API answers 500
@@ -114,6 +128,8 @@ curl https://checkin.example.com/openapi.yaml                 # the API contract
 TOKEN=$(sed -n 's/^API_TOKENS=//p' /etc/neth-checkin-prototype/env | cut -d, -f1)
 curl -H "Authorization: Bearer $TOKEN" \
   "https://checkin.example.com/api/v1/registrations?email=mario.rossi%40example.com&event_id=med2027"
+curl -H "Authorization: Bearer $TOKEN" \
+  "https://checkin.example.com/api/v1/registrations/all?event_id=med2027"   # all, ordered by id
 curl -I http://checkin.example.com/healthz                    # 301 to https
 curl http://127.0.0.1:18080/healthz                           # on the node, without Traefik
 ```

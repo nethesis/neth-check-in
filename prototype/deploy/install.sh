@@ -8,7 +8,8 @@
 #   ./prototype/deploy/install.sh checkin.example.com [port]
 #
 # Variables: ROUTE (Traefik route name, default: first label of the host name),
-# DATA (sample attendee file, used only when no attendee file exists yet),
+# DATA (sample attendee file, used only when no attendee file exists yet; the
+# sample check-ins are added only when the attendee file is the sample),
 # SPEC_DIR (directory of openapi.yaml, default: the parent of the prototype
 # directory, as in the repository).
 set -euo pipefail
@@ -43,6 +44,12 @@ chmod 0600 "$CONF/env"
 if [ ! -e "$CONF/attendees/attendees.csv" ]; then
     echo "Installing $DATA as the attendee file"
     install -m 0644 "$DATA" "$CONF/attendees/attendees.csv"
+fi
+# The sample check-ins go only with the sample attendees, never with a real export.
+if [ ! -e "$CONF/attendees/checkins.csv" ] &&
+    cmp -s "$CONF/attendees/attendees.csv" "$SRC/attendees.sample.csv"; then
+    echo "Installing the sample check-ins"
+    install -m 0644 "$SRC/checkins.sample.csv" "$CONF/attendees/checkins.csv"
 fi
 
 restart=no
