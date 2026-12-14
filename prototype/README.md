@@ -1,0 +1,72 @@
+# Lookup API prototype
+
+A quick prototype of the API in [`../openapi.yaml`](../openapi.yaml), so that the
+vendor can start to integrate. It is **not** the real application: CodeIgniter 4 on
+FrankenPHP, one container, no database. It reads an Eventbrite CSV export on
+every call.
+
+## Run
+
+```bash
+podman build -t neth-checkin-prototype -f Containerfile .
+```
+
+Plain HTTP, for a test on your machine:
+
+```bash
+podman run -d --name neth-checkin-prototype -p 8080:80 \
+  -e API_TOKENS="$(openssl rand -hex 32)" \
+  -e EVENT_ID=med2027 \
+  -v /path/to/export.csv:/attendees/attendees.csv:ro,Z \
+  neth-checkin-prototype
+```
+
+HTTPS on a public server. The host name must already point to the server, and ports
+80 and 443 must be reachable: the certificate is requested by itself at start.
+
+```bash
+podman run -d --name neth-checkin-prototype \
+  -p 80:80 -p 443:443 -p 443:443/udp \
+  -e SERVER_NAME=checkin.example.com \
+  -e API_TOKENS="$(openssl rand -hex 32)" \
+  -e EVENT_ID=med2027 \
+  -v /path/to/export.csv:/attendees/attendees.csv:ro,Z \
+  -v neth-checkin-caddy:/data \
+  neth-checkin-prototype
+```
+
+The volume on `/data` keeps the certificate between restarts. As a normal user,
+podman cannot publish ports below 1024: run it as root, or lower
+`net.ipv4.ip_unprivileged_port_start`.
+
+Read the token back with `podman exec neth-checkin-prototype printenv API_TOKENS`.
+
+The CSV holds personal data: mount it, never copy it into the image or the repository.
+
+| Variable | Default | Meaning |
+| --- | --- | --- |
+| `API_TOKENS` | none: every call is refused | accepted bearer tokens, separated by commas |
+| `EVENT_ID` | `med2027` | value accepted as `event_id` |
+| `ATTENDEES_CSV` | `/attendees/attendees.csv` | path of the Eventbrite export |
+| `SERVER_NAME` | `:80` (plain HTTP) | public host name, to turn HTTPS on |
+
+## Try
+
+```bash
+curl -H "Authorization: Bearer <token>" \
+  "http://localhost:8080/api/v1/registrations?email=mario.rossi%40example.com&event_id=med2027"
+```
+
+`GET /healthz` answers `ok` without a token.
+
+## Limits
+
+- **The `id` is not final.** It is 1001 plus the position of the row in the file. It
+  changes if the export is replaced. Do not print it and do not keep it.
+- `company` is always `null` and both consents are always `false`: this export does
+  not carry them.
+- No walk-ins, no cancelled attendees.
+- An email used by several attendees answers with the earliest order only.
+- No rate limit (`429`) and no list of allowed addresses (`403`).
+- The container runs as root.
+- To load new data, replace the mounted file. No restart is needed.

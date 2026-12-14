@@ -1,0 +1,17 @@
+# Quick prototype of the lookup API (see ../openapi.yaml). Not the real application.
+FROM docker.io/library/composer:2 AS vendor
+RUN composer create-project --no-dev --no-interaction --prefer-dist --ignore-platform-reqs \
+    codeigniter4/appstarter:^4.6 /app
+
+# FrankenPHP: PHP inside the Caddy web server. Document root is /app/public.
+FROM docker.io/dunglas/frankenphp:1-php8.4
+RUN install-php-extensions intl
+COPY --from=vendor /app /app
+COPY app/ /app/app/
+RUN printf 'CI_ENVIRONMENT = production\napp.indexPage = ""\n' > /app/.env
+# SERVER_NAME=:80 serves plain HTTP. Set it to a public host name to get HTTPS
+# with an automatic certificate (then publish ports 80 and 443).
+ENV SERVER_NAME=:80 \
+    ATTENDEES_CSV=/attendees/attendees.csv \
+    EVENT_ID=med2027
+EXPOSE 80 443 443/udp
