@@ -91,6 +91,13 @@ personal data. Never commit them, never send their content to an outside service
 and never delete them: they are not in git and cannot be recovered. Use invented
 data in tests, examples and documents.
 
+Personal data is never committed, also not lists built from it (such as the
+shared-email list in `data/`). `.gitignore` excludes `data/`, the root `*.csv`,
+`*.sql` and `*.json` and key files. `tools/check-personal-data.sh` refuses a
+commit with those files or with email addresses outside `example.com`,
+`example.org` and `example.net`. Install it once per clone with
+`ln -s ../../tools/check-personal-data.sh .git/hooks/pre-commit`.
+
 `load.py`, `export.py`, `nuovo.md` and `todo` are untracked working files of the
 project owner. Leave them alone.
 

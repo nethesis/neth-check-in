@@ -3,6 +3,8 @@
 /*.sql
 /*.json
 /data/
+auth.key
+*.key
 *.db
 *.db-shm
 *.db-wal
