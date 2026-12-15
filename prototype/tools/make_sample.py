@@ -1,32 +1,39 @@
 #!/usr/bin/env python3
-"""Generate a synthetic Eventbrite attendee export for tests and demos.
+"""Generate synthetic Eventbrite attendees for tests and demos.
 
-Every person, email, phone, order id, barcode and event id in the output is
-invented. The file has the same layout as a real Eventbrite "Attendees"
-export in Italian (28 columns, no BOM, LF line endings, no quoting, a final
-"TOTALI" line) and the same shape: row count, tickets per order, shared
-email addresses, buyer/attendee relations, order date spread, fill rate of
-each column and a similar amount of messy input. The shape numbers below
-were measured once on a real export and written here by hand; this script
+Every person, email, company, VAT number, order id, attendee id, barcode and
+event id in the output is invented. The file has the shape of the JSON
+written by tools/eventbrite_attendees.py (the Eventbrite API attendees, one
+JSON array, listed by attendee id) and the shape of the real data: attendee
+count, tickets per order, shared email addresses, order date spread, fill
+rate of each field and a similar amount of messy input. The shape numbers
+below were measured once on real data and written here by hand; this script
 reads no input file.
 
 Usage (from the repository root):
 
-    python3 prototype/tools/make_sample.py > prototype/attendees.sample.csv
-    python3 prototype/tools/make_sample.py prototype/attendees.sample.csv
-    python3 prototype/tools/make_sample.py prototype/attendees.sample.csv \
+    python3 prototype/tools/make_sample.py > prototype/attendees.sample.json
+    python3 prototype/tools/make_sample.py prototype/attendees.sample.json
+    python3 prototype/tools/make_sample.py prototype/attendees.sample.json \
         prototype/checkins.sample.csv
 
-The first two forms write the attendee export only; the third also writes the
-check-in file. The output is deterministic (fixed seed, standard library only):
-running it again gives the same bytes.
+The first two forms write the attendees only; the third also writes the
+check-in file. The output is deterministic (fixed seeds, standard library
+only): running it again gives the same bytes.
+
+Each attendee has id, created (order time, RFC 3339 UTC), status, cancelled,
+refunded, ticket_class_name, order_id, profile (name, email, company when
+known), one barcode and the answers to the six questions the prototype reads
+(role, VAT number, four consents); an unanswered question has no "answer"
+key, as in the API. No phones, no city or province.
 
 Check-ins (second file, optional): Eventbrite has no check-in column, so the
 check-ins live in their own file and the attendee file stays a pure export.
 Header "barcode,checked_in_at", one line per checked-in attendee: the
-"Numero codice a barre" of the row and the time in RFC 3339 UTC, sorted by
+barcode of the attendee and the time in RFC 3339 UTC, sorted by
 time. They are drawn from a separate random generator, so the attendee file
-is the same with or without them. Shape: 40% of the attendee rows, as if the
+is the same with or without them. Cancelled attendees are never checked
+in. Shape: 40% of the attending attendees, as if the
 file were read in the middle of the main morning; people of one order check
 in within a minute or two of each other; about a fifth on Thursday
 2027-02-25 15:30-19:00 Europe/Rome (pre-meeting), the rest on Friday
@@ -45,66 +52,47 @@ Invented values:
 - emails use only the reserved domains example.com, example.org and
   example.net, bare (personal "webmail" addresses) or with an invented
   company subdomain such as studio-ferri.example.org;
-- phones always contain the subscriber block 5550NNN (for example
-  3335550123, +39 347 5550123); mobile prefixes 3xx, landline area codes
-  0xxx, one Czech +420 5550NNNNN; a few malformed values (555, 550, 555012,
-  ...) like those typed by real people;
+- companies come from the email's company subdomain (bytesys.example.net
+  gives "Bytesys", plus a random legal form) or from the company words;
+- VAT numbers are 11 random digits, 10% typed in a messy way;
 - order ids are 11 digits from 10000000000 up, increasing with the order
   date; attendee ids are 11 digits from 20000000000 up; a barcode is
   order id + attendee id + "001" (25 digits), as in Eventbrite;
 - the event id is the invented 13-digit 1000020270225.
 
-Shape of the data (measured on the real export):
-- 202 attendee rows in 165 orders, plus the total line;
+Shape of the data (measured on the real export, then on the API output):
+- 202 attending attendees in 165 orders, plus 7 cancelled single-ticket
+  orders: 4 "Not Attending" (cancelled and refunded), 3 "Deleted";
 - tickets per order: 146 x 1, 11 x 2, 3 x 3, 2 x 4, 1 x 5, 2 x 6;
-- 17 email addresses (case-insensitive) are used by more than one row,
-  50 rows in all, group sizes 7, 6, 4, 4, 4, 3 and 11 x 2. Most groups are
-  the same person registered more than once (in one order or in several);
-  five groups are different people sharing one address (company mailbox);
-  one group uses three spellings of the same address (upper/lower case);
-- the buyer is the attendee (same name and email) in 161 rows, same email
-  in 167 rows;
+- 17 email addresses (case-insensitive) are used by more than one attendee,
+  50 attendees in all, group sizes 7, 6, 4, 4, 4, 3 and 11 x 2. Most groups
+  are the same person registered more than once (in one order or in
+  several); five groups are different people sharing one address (company
+  mailbox); one group uses three spellings of the same address;
 - order dates from 2026-10-20 to 2026-12-10, per-day counts below;
-- phone filled in 171 rows; buyer city in 172, buyer province in 176;
-  buyer country IT in 198 rows, one row each for SM, GB, ES, CZ.
+- 18% of attendees answered no question and have no company;
+- role among the others: Tecnico 40%, Titolare 37%, Commerciale 23%;
+- the consent questions were added on 2026-11-25: only attendees created
+  from that day answer them. Privacy always "S\u00ec"; photo "Autorizzo"
+  94%, marketing "Autorizzo" 88%, sponsor "Acconsento" 75%, otherwise the
+  negative answer.
 """
 
-import csv
 import datetime
-import io
+import json
 import random
+import re
 import sys
 import unicodedata
+import zoneinfo
 
 SEED = 20270225
 CHECKIN_SEED = SEED + 1  # separate stream: the attendee file does not depend on it
 
-HEADER = [
-    "ID dell'ordine", "Data dell'ordine", "Nome del partecipante",
-    "Cognome del partecipante", "E-mail del partecipante",
-    "Numero di telefono", "Nome dell'evento", "ID evento",
-    "Data di inizio dell'evento", "Ora di inizio dell'evento",
-    "Fuso orario dell'evento", "Località dell'evento",
-    "Quantità di biglietti", "Fascia del biglietto", "Tipo di biglietto",
-    "Valuta", "Prezzo del biglietto", "Numero codice a barre",
-    "Nome dell'acquirente", "Cognome dell'acquirente",
-    "E-mail dell'acquirente", "Città dell'acquirente",
-    "Stato dell'acquirente", "Paese dell'acquirente",
-    "Posizione del posto a sedere 1", "Posizione del posto a sedere 2",
-    "Posizione del posto a sedere 3", "Ospite",
-]
-
-# Constant, non-personal values of the event (same in every row).
-EVENT_NAME = "Meeting Eroi Digitali 2027 - Nethesis"
+# Constant values of the event (same for every attendee).
 EVENT_ID = "1000020270225"  # invented, 13 digits like the real one
-EVENT_DATE = "2027-02-25"
-EVENT_TIME = "17:00:00"
-EVENT_TZ = "Europe/Rome"
-EVENT_VENUE = "Palacongressi di Rimini - IEG Expo"
 TICKET_TYPE = "Meeting Eroi Digitali"
-CURRENCY = "EUR"
-PRICE = "0.00"
-GUEST = "No"
+TICKET_CLASS_ID = "1000000001"  # invented
 
 ORDER_ID_BASE = 10_000_000_000
 ORDER_ID_PER_SECOND = 72  # real ids span ~318.5 million over the 51 days
@@ -131,31 +119,11 @@ HOUR_WEIGHTS = {
     15: 10, 16: 20, 17: 14, 18: 10, 19: 4, 20: 1, 21: 4, 22: 1,
 }
 
-# Phone formats and how many rows use each (202 rows, 31 empty).
-PHONE_FORMATS = [
-    ("mobile", 112),        # 3335550123
-    ("landline", 2),        # 0721555012
-    ("plus39", 29),         # +393335550123
-    ("plus39_space", 6),    # +39 3335550123
-    ("mobile_space", 5),    # 333 5550123
-    ("landline11", 4),      # 05415550123
-    ("short9", 3),          # 333555012
-    ("plus39_3_7", 2),      # +39 333 5550123
-    ("plus39_3_3_4", 2),    # +39 333 555 0123
-    ("junk3", 2),           # 555
-    ("junk6", 1),           # 555012
-    ("junk8", 1),           # 55501234
-    ("junk16", 1),          # 3335550123333555
-    ("empty", 31),
-]
-# +420 (Czech) is one more "+ and 12 digits" row: it goes to the CZ buyer.
-
 MOBILE_PREFIXES = [
     "320", "328", "329", "333", "335", "338", "339", "340", "342", "345",
     "346", "347", "348", "349", "366", "380", "388", "389", "391", "392",
     "393",
 ]
-AREA_CODES = ["0721", "0541", "0547", "0543", "0544", "0731", "0733", "0734"]
 
 MALE_NAMES = [
     "Alessandro", "Andrea", "Antonio", "Davide", "Emanuele", "Fabio",
@@ -219,44 +187,6 @@ GENERIC_LOCALS = [
 ]
 WEBMAIL = ["example.com", "example.net", "example.org"]
 
-# Real Italian places (not personal data), with province code.
-CITIES = [
-    ("Pesaro", "PU"), ("Fano", "PU"), ("Urbino", "PU"), ("Rimini", "RN"),
-    ("Riccione", "RN"), ("Santarcangelo di Romagna", "RN"),
-    ("Sant'Agata Feltria", "RN"), ("Cesena", "FC"), ("Forlì", "FC"),
-    ("Ravenna", "RA"), ("Faenza", "RA"), ("Bologna", "BO"), ("Imola", "BO"),
-    ("Casalecchio di Reno", "BO"), ("San Lazzaro di Savena", "BO"),
-    ("Modena", "MO"), ("Carpi", "MO"), ("Reggio nell'Emilia", "RE"),
-    ("Parma", "PR"), ("Piacenza", "PC"), ("Ferrara", "FE"),
-    ("Ancona", "AN"), ("Jesi", "AN"), ("Senigallia", "AN"),
-    ("Macerata", "MC"), ("Civitanova Marche", "MC"), ("Fermo", "FM"),
-    ("Sant'Elpidio a Mare", "FM"), ("Porto San Giorgio", "FM"),
-    ("Ascoli Piceno", "AP"), ("San Benedetto del Tronto", "AP"),
-    ("Milano", "MI"), ("Sesto San Giovanni", "MI"), ("Monza", "MB"),
-    ("Bergamo", "BG"), ("Brescia", "BS"), ("Como", "CO"), ("Cantù", "CO"),
-    ("Varese", "VA"), ("Lecco", "LC"), ("Cremona", "CR"), ("Mantova", "MN"),
-    ("Pavia", "PV"), ("Torino", "TO"), ("Novara", "NO"),
-    ("Alessandria", "AL"), ("Cuneo", "CN"), ("Genova", "GE"),
-    ("La Spezia", "SP"), ("Verona", "VR"), ("Vicenza", "VI"),
-    ("Padova", "PD"), ("Treviso", "TV"), ("Venezia", "VE"),
-    ("Trento", "TN"), ("Bolzano", "BZ"), ("Udine", "UD"), ("Trieste", "TS"),
-    ("Firenze", "FI"), ("Prato", "PO"), ("Pisa", "PI"), ("Livorno", "LI"),
-    ("Lucca", "LU"), ("Arezzo", "AR"), ("Siena", "SI"), ("Perugia", "PG"),
-    ("Terni", "TR"), ("Roma", "RM"), ("Latina", "LT"), ("Viterbo", "VT"),
-    ("Pescara", "PE"), ("Chieti", "CH"), ("L'Aquila", "AQ"),
-    ("Teramo", "TE"), ("Napoli", "NA"), ("Salerno", "SA"),
-    ("Caserta", "CE"), ("Bari", "BA"), ("Lecce", "LE"), ("Foggia", "FG"),
-    ("Taranto", "TA"), ("Potenza", "PZ"), ("Cosenza", "CS"),
-    ("Reggio Calabria", "RC"), ("Palermo", "PA"), ("Catania", "CT"),
-    ("Messina", "ME"), ("Cagliari", "CA"), ("Sassari", "SS"),
-    ("Campobasso", "CB"),
-]
-# Cities near the venue and the organiser come up more often.
-NEAR_PROVINCES = ["PU", "RN", "FC", "RA", "BO", "AN", "MC", "FM", "AP"]
-FOREIGN = [  # (country, city, state): one single-ticket order each
-    ("SM", "Serravalle", "07"), ("GB", "Manchester", "MAN"),
-    ("ES", "", ""), ("CZ", "Brno", "64"),
-]
 # One-letter "names" typed instead of a real name (8 rows, 3 distinct).
 PLACEHOLDERS = [("k", "k")] * 5 + [("Q", "Q")] * 2 + [("j", "w")]
 
@@ -310,6 +240,8 @@ class Generator:
         first, last = self.placeholders.pop(0) if initials else self.draw_name()
         p = {
             "first": first, "last": last, "style": "title", "pad": None,
+            # Not written any more, but drawn so that the random stream, and
+            # with it every name and email, stays as it was.
             "phone": self.new_phone(),
         }
         p["email"] = email if email is not None else self.make_email(
@@ -554,7 +486,7 @@ def build(gen, rng):
     blocks.append((True, 1, six_for_others))
 
     # -- other multi-ticket orders: buyer plus colleagues ------------------
-    def buyer_and_colleagues(n, initials=0, private=0, same_phone=False):
+    def buyer_and_colleagues(n, initials=0, private=0):
         def build_it(domain):
             b = gen.person(domain)
             rows = [row(b)]
@@ -565,15 +497,12 @@ def build(gen, rng):
                     c = gen.person(rng.choice(WEBMAIL))
                 else:
                     c = gen.person(domain)
-                if same_phone:  # colleague left the buyer's phone
-                    c["phone"] = b["phone"]
                 rows.append(row(c))
             return [order(buyer_of(b), rows)]
         return build_it
 
     for i in range(8):
-        blocks.append((False, 1, buyer_and_colleagues(
-            2, initials=1 if i < 2 else 0, same_phone=2 <= i < 6)))
+        blocks.append((False, 1, buyer_and_colleagues(2, initials=1 if i < 2 else 0)))
     blocks.append((False, 1, buyer_and_colleagues(3, private=1)))
     blocks.append((False, 1, buyer_and_colleagues(3)))
     blocks.append((False, 1, buyer_and_colleagues(4, private=1)))
@@ -611,9 +540,6 @@ def messy(orders, gen, rng):
     people[18]["email"] += " "  # an email typed with a trailing space
     for p in people[19:21]:  # emails typed with capitals
         p["email"] = mixed_case_email(p["email"])
-    for o, place in zip(picks[21:25], FOREIGN):  # foreign buyers
-        o["foreign"] = place
-    picks[24]["czech_phone"] = True
     # accents, apostrophes (one typographic), multi-word and double surnames
     gen.rename(people[25], first="Niccolò")
     gen.rename(people[26], last="D'Amico")
@@ -641,27 +567,6 @@ def messy(orders, gen, rng):
         o["buyer"] = buyer_of(p)
 
 
-def phone_text(base, fmt):
-    prefix, rest = base[:3], base[3:]
-    area = AREA_CODES[int(rest) % len(AREA_CODES)]
-    return {
-        "mobile": base,
-        "landline": area + rest[:6],
-        "plus39": "+39" + base,
-        "plus39_space": "+39 " + base,
-        "mobile_space": prefix + " " + rest,
-        "landline11": area + rest,
-        "short9": base[:-1],
-        "plus39_3_7": "+39 " + prefix + " " + rest,
-        "plus39_3_3_4": "+39 " + prefix + " " + rest[:3] + " " + rest[3:],
-        "junk3": ["555", "550"][int(rest) % 2],
-        "junk6": "555" + rest[-3:],
-        "junk8": "5550" + rest[-3:] + "1",
-        "junk16": base + base[:6],
-        "empty": "",
-    }[fmt]
-
-
 def order_times(rng):
     hours = list(HOUR_WEIGHTS)
     weights = [HOUR_WEIGHTS[h] for h in hours]
@@ -681,18 +586,136 @@ def order_times(rng):
     return sorted(out)
 
 
-def location(o, rng):
-    if "foreign" in o:
-        country, city, state = o["foreign"]
-        return city, state, country
-    city, prov = rng.choice(CITIES)
-    if rng.random() < 0.45:
-        city, prov = rng.choice([c for c in CITIES if c[1] in NEAR_PROVINCES])
-    if o.get("no_place") == "both":
-        return "", "", "IT"
-    if o.get("no_place") == "city":
-        return "", prov, "IT"
-    return city, prov, "IT"
+# ---- fields that only the Eventbrite API carries ---------------------------
+#
+# Shares measured on the real API output (213 attendees, 2026-12-15).
+
+EXTRA_SEED = SEED + 2  # own stream: the people above do not depend on it
+ROME = zoneinfo.ZoneInfo("Europe/Rome")
+NO_ANSWERS_SHARE = 0.18  # answered nothing and have no company
+ROLES = [("Tecnico", 40), ("Titolare", 37), ("Commerciale", 23)]
+VAT_MESSY_SHARE = 0.10
+VAT_MESSY = ["0", "IT{}", "IT {}", "RSSMRA80A01H501U", "personale", "{} "]
+CONSENTS_FROM = datetime.datetime(2026, 11, 25)  # questions added that day
+COMPANY_SUFFIXES = ["Srl", "S.r.l.", "Spa", "Snc", "Sas", ""]
+# Cancelled attendees added on top: (status, cancelled, refunded, count).
+CANCELLED = [("Not Attending", True, True, 4), ("Deleted", True, False, 3)]
+
+# Custom questions, with the ids and texts of the real form (not personal).
+Q_ROLE = ("324124247", "Ruolo aziendale", "multiple_choice")
+Q_VAT = ("324124248", "P.IVA Aziendale / personale", "text")
+Q_PRIVACY = ("324896668", "Ho preso visione dell’Informativa Privacy su "
+             "https://www.nethesis.it/info/informativa-meeting", "multiple_choice")
+Q_PHOTO = ("324896716", "Autorizzo Nethesis alla raccolta e utilizzo delle mie "
+           "immagini raccolte durante l’evento per le finalità di cui "
+           "all’informativa privacy (finalità e)", "multiple_choice")
+Q_MARKETING = ("324896743", "Accetto di ricevere comunicazioni commerciali da "
+               "Nethesis, con tracciamento delle interazioni tramite tracking "
+               "pixel, come da Informativa (finalità b e c).", "multiple_choice")
+Q_SPONSOR = ("324896768", "Acconsento che Nethesis possa comunicare dati a TERZI "
+             "per finalità commerciali e di marketing da parte di questi "
+             "ultimi (finalità d).", "multiple_choice")
+QUESTIONS = [Q_ROLE, Q_VAT, Q_PRIVACY, Q_PHOTO, Q_MARKETING, Q_SPONSOR]
+# (question, positive answer, negative answer, share of positive answers)
+CONSENTS = [
+    (Q_PRIVACY, "Sì", None, 1.0),
+    (Q_PHOTO, "Autorizzo", "Non autorizzo", 0.94),
+    (Q_MARKETING, "Autorizzo", "Non autorizzo", 0.88),
+    (Q_SPONSOR, "Acconsento", "Non acconsento", 0.75),
+]
+
+
+def company_name(domain, rng):
+    """An invented company name, from the email domain when it is a company's."""
+    if is_webmail(domain):
+        words = rng.choice(COMPANY_HEADS) + rng.choice(COMPANY_TAILS)
+    else:
+        words = domain.split(".")[0].replace("-", " ")
+    name = " ".join(w[:1].upper() + w[1:] for w in words.split())
+    suffix = rng.choice(COMPANY_SUFFIXES)
+    return (name + " " + suffix).strip()
+
+
+def vat_number(rng):
+    digits = "%011d" % rng.randrange(10 ** 11)
+    if rng.random() < VAT_MESSY_SHARE:
+        return rng.choice(VAT_MESSY).format(digits)
+    return digits
+
+
+def utc_text(local):
+    """A naive Europe/Rome time as Eventbrite gives it: RFC 3339 UTC with Z."""
+    return local.replace(tzinfo=ROME).astimezone(datetime.timezone.utc) \
+        .strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def attendee(att_id, order_id, local_time, first, last, email):
+    created = utc_text(local_time)
+    return {
+        "id": str(att_id),
+        "changed": created,
+        "created": created,
+        "quantity": 1,
+        "ticket_class_id": TICKET_CLASS_ID,
+        "ticket_class_name": TICKET_TYPE,
+        "profile": {"first_name": first, "last_name": last,
+                    "name": first + " " + last, "email": email},
+        "barcodes": [{
+            "barcode": "%d%d001" % (order_id, att_id),
+            "status": "unused", "checkin_type": 0,
+            "created": created, "changed": created, "is_printed": False,
+        }],
+        "answers": [{"question_id": q, "question": text, "type": kind}
+                    for q, text, kind in QUESTIONS],
+        "checked_in": False,
+        "cancelled": False,
+        "refunded": False,
+        "status": "Attending",
+        "event_id": EVENT_ID,
+        "order_id": str(order_id),
+        "_local": local_time,  # removed before writing
+    }
+
+
+def answer(a, question, value):
+    for q in a["answers"]:
+        if q["question_id"] == question[0]:
+            q["answer"] = value
+
+
+def fill_answers(attendees, rng):
+    """Company, role, VAT number and consents, in the measured shares."""
+    silent = set(rng.sample(range(len(attendees)), round(len(attendees) * NO_ANSWERS_SHARE)))
+    roles, weights = zip(*ROLES)
+    for i, a in enumerate(attendees):
+        if i in silent:
+            continue
+        domain = a["profile"]["email"].strip().split("@")[1].lower()
+        a["profile"]["company"] = company_name(domain, rng)
+        answer(a, Q_ROLE, rng.choices(roles, weights)[0])
+        answer(a, Q_VAT, vat_number(rng))
+        if a["_local"] >= CONSENTS_FROM:
+            for question, yes, no, share in CONSENTS:
+                answer(a, question, yes if rng.random() < share else no)
+
+
+def cancelled_attendees(gen, rng, times, used_ids):
+    """New single-ticket orders, then cancelled on Eventbrite."""
+    out = []
+    t0 = times[0].replace(hour=0, minute=0, second=0)
+    for status, cancelled, refunded, count in CANCELLED:
+        for _ in range(count):
+            t = rng.choice(times) + datetime.timedelta(minutes=rng.randrange(1, 59))
+            sec = int((t - t0).total_seconds())
+            att_id = ATTENDEE_ID_BASE + sec * ATTENDEE_ID_PER_SECOND + 11
+            assert att_id not in used_ids
+            used_ids.add(att_id)
+            order_id = ORDER_ID_BASE + sec * ORDER_ID_PER_SECOND + 71
+            p = gen.person(gen.company())
+            a = attendee(att_id, order_id, t, p["first"], p["last"], p["email"])
+            a.update(status=status, cancelled=cancelled, refunded=refunded)
+            out.append(a)
+    return out
 
 
 def generate():
@@ -702,64 +725,48 @@ def generate():
     messy(orders, gen, rng)
     assert len(orders) == sum(c for _, c in DAY_COUNTS)
     rng.shuffle(orders)
-    # Buyer place left empty: 25 Italian single-ticket orders (plus the
-    # Spanish one) have neither city nor province, 4 have no city.
-    singles = [o for o in orders if len(o["rows"]) == 1 and "foreign" not in o]
-    for i, o in enumerate(rng.sample(singles, 29)):
-        o["no_place"] = "both" if i < 25 else "city"
     times = order_times(rng)
     t0 = times[0].replace(hour=0, minute=0, second=0)
 
-    n_rows = sum(len(o["rows"]) for o in orders)
-    formats = []
-    for fmt, count in PHONE_FORMATS:
-        formats += [fmt] * count
-    assert len(formats) == n_rows - 1  # the Czech phone is the last one
-    rng.shuffle(formats)
-
-    out = io.StringIO()
-    w = csv.writer(out, lineterminator="\n")
-    w.writerow(HEADER)
-    total = 0
-    phone_seen = {}  # phone base -> first format used
+    attendees = []
+    used_ids = set()
     for o, t in zip(orders, times):
         sec = int((t - t0).total_seconds())
         order_id = ORDER_ID_BASE + sec * ORDER_ID_PER_SECOND + rng.randrange(ORDER_ID_PER_SECOND)
         att_id = ATTENDEE_ID_BASE + sec * ATTENDEE_ID_PER_SECOND
-        city, state, country = location(o, rng)
-        rows = list(enumerate(o["rows"]))
-        if len(rows) > 1 and rng.random() < 0.4:
-            rng.shuffle(rows)
-        for i, r in rows:
-            if o.get("czech_phone"):
-                phone = "+420" + r["p"]["phone"][3:] + "%02d" % rng.randrange(100)
-            else:
-                # The same person (or a colleague who left the buyer's
-                # number) often types the number the same way again.
-                base = r["p"]["phone"]
-                fmt = formats.pop()
-                if base in phone_seen and phone_seen[base] != fmt \
-                        and phone_seen[base] in formats and rng.random() < 0.6:
-                    formats[formats.index(phone_seen[base])] = fmt
-                    fmt = phone_seen[base]
-                phone_seen.setdefault(base, fmt)
-                phone = phone_text(base, fmt)
-            barcode = "%d%d001" % (order_id, att_id + i)
-            assert len(barcode) == 25
-            bf, bl, be = o["buyer"]
-            w.writerow([
-                order_id, t.strftime("%Y-%m-%d %H:%M:%S"), r["first"], r["last"],
-                r["email"], phone, EVENT_NAME, EVENT_ID, EVENT_DATE, EVENT_TIME,
-                EVENT_TZ, EVENT_VENUE, "1", "", TICKET_TYPE, CURRENCY, PRICE,
-                barcode, bf, bl, be, city, state, country, "", "", "", GUEST,
-            ])
-            total += 1
-    totals = [""] * len(HEADER)
-    totals[0] = "TOTALI"
-    totals[HEADER.index("Quantità di biglietti")] = str(total)
-    totals[HEADER.index("Prezzo del biglietto")] = PRICE
-    w.writerow(totals)
-    return out.getvalue().encode("utf-8")
+        for i, r in enumerate(o["rows"]):
+            used_ids.add(att_id + i)
+            attendees.append(attendee(att_id + i, order_id, t, r["first"], r["last"], r["email"]))
+            assert len(attendees[-1]["barcodes"][0]["barcode"]) == 25
+
+    extra = random.Random(EXTRA_SEED)
+    attendees += cancelled_attendees(gen, extra, times, used_ids)
+    fill_answers(attendees, extra)
+    attendees.sort(key=lambda a: int(a["id"]))  # the API lists them by id
+    check_shape(attendees)
+    for a in attendees:
+        del a["_local"]
+    return (json.dumps(attendees, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+
+
+def check_shape(attendees):
+    n = len(attendees)
+    assert n == 202 + sum(c for *_, c in CANCELLED), n
+    assert len({a["id"] for a in attendees}) == n
+    assert len({a["barcodes"][0]["barcode"] for a in attendees}) == n
+    for a in attendees:
+        assert re.search(r"@([a-z0-9-]+\.)?example\.(com|net|org)$", a["profile"]["email"].strip().lower())
+
+    def answered(a, q):
+        return any(x["question_id"] == q[0] and "answer" in x for x in a["answers"])
+    with_company = sum("company" in a["profile"] for a in attendees)
+    assert with_company == n - round(n * NO_ANSWERS_SHARE)
+    assert all(answered(a, Q_ROLE) == ("company" in a["profile"]) for a in attendees)
+    consents = [a for a in attendees if answered(a, Q_PRIVACY)]
+    assert len(consents) >= 10, len(consents)
+    assert all(a["_local"] >= CONSENTS_FROM for a in consents)
+    assert sum(a["cancelled"] for a in attendees) == sum(c for *_, c in CANCELLED)
+
 
 
 CHECKIN_SHARE = 0.4
@@ -782,23 +789,24 @@ SHARED_OTHER_IN = "sergio.vitali@cloudsys.example.org"
 
 
 def make_checkins(data):
-    """Check-in file (bytes) for the attendee export `data` (bytes)."""
+    """Check-in file (bytes) for the attendee JSON `data` (bytes)."""
     rng = random.Random(CHECKIN_SEED)
-    lines = list(csv.reader(io.StringIO(data.decode("utf-8"))))
-    col = {name: i for i, name in enumerate(lines[0])}
-    people = []
-    for pos, r in enumerate(lines[1:-1]):  # the last line is the total
-        people.append({
-            "pos": pos,
-            "order": r[col["ID dell'ordine"]],
-            "ordered": r[col["Data dell'ordine"]],
-            "email": r[col["E-mail del partecipante"]].strip().lower(),
-            "barcode": r[col["Numero codice a barre"]],
+    everyone = []
+    for a in json.loads(data):
+        everyone.append({
+            "id": int(a["id"]),
+            "order": a["order_id"],
+            "created": a["created"],
+            "email": a["profile"]["email"].strip().lower(),
+            "barcode": a["barcodes"][0]["barcode"],
+            "cancelled": a["cancelled"] or a["refunded"]
+                         or a["status"] in ("Not Attending", "Deleted"),
         })
-    # Rows with the same email, earliest order first: the first one holds it.
+    # Attendees with the same email, earliest first: the first one holds it.
     by_email = {}
-    for p in sorted(people, key=lambda p: (p["ordered"], p["pos"])):
+    for p in sorted(everyone, key=lambda p: (p["created"], p["id"])):
         by_email.setdefault(p["email"], []).append(p)
+    people = [p for p in everyone if not p["cancelled"]]  # never checked in
     orders = {}
     for p in people:
         orders.setdefault(p["order"], []).append(p)
@@ -842,18 +850,16 @@ def make_checkins(data):
     done = {bc for _, bc in checkins}
     assert len(checkins) == target == len(done)
     assert forced_bc <= done and not forced_out & done
-    out = io.StringIO()
-    w = csv.writer(out, lineterminator="\n")
-    w.writerow(["barcode", "checked_in_at"])
+    lines = ["barcode,checked_in_at"]
     for t, bc in sorted(checkins):
-        w.writerow([bc, t.strftime("%Y-%m-%dT%H:%M:%SZ")])
-    return out.getvalue().encode("utf-8")
+        lines.append(bc + "," + t.strftime("%Y-%m-%dT%H:%M:%SZ"))
+    return ("\n".join(lines) + "\n").encode("utf-8")
 
 
 def main():
     args = sys.argv[1:]
     if len(args) > 2:
-        sys.exit("usage: make_sample.py [ATTENDEES.csv [CHECKINS.csv]]")
+        sys.exit("usage: make_sample.py [ATTENDEES.json [CHECKINS.csv]]")
     data = generate()
     if not args:
         sys.stdout.buffer.write(data)
