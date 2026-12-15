@@ -203,7 +203,6 @@ class Registrations extends BaseController
                 'company'                => $this->textOrNull($profile['company'] ?? null),
                 'company_role'           => $this->textOrNull($answers[self::Q_ROLE] ?? null),
                 'vat_number'             => $this->textOrNull($answers[self::Q_VAT] ?? null),
-                'ticket_type'            => $this->textOrNull($a['ticket_class_name'] ?? null),
                 'source'                 => 'eventbrite',
                 'privacy_consent'        => $consent(self::Q_PRIVACY),
                 'sponsor_consent'        => $consent(self::Q_SPONSOR),

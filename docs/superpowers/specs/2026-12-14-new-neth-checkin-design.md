@@ -97,6 +97,8 @@ One table. Fields:
 - `eventbrite_attendee_id`: the attendee id from the Eventbrite API. Unique when
   present. This is the key the sync matches on.
 - `eventbrite_order_id`, `eventbrite_barcode`, `ticket_type`: kept for reference.
+  `ticket_type` is not in the lookup API: `source` already tells Eventbrite from
+  walk-in (decided by the project owner on 2026-12-15).
 - `first_name`, `last_name`, `company`, `email`. On Eventbrite `company` is the
   standard profile field (`profile.company`), not a custom question.
 - `company_role`, `vat_number`: text, can be empty. From the Eventbrite answers
@@ -213,7 +215,7 @@ we send to the vendor and it wins over this section if they differ.
 - Authentication: bearer token (`Authorization: Bearer <token>`). Decided by the
   project owner.
 - Event id must equal the configured one, otherwise "not found".
-- Found: id, first name, last name, email, company, ticket type, source, the two consents,
+- Found: id, first name, last name, email, company, source, the two consents,
   and whether and when the attendee was checked in (`checked_in`, `checked_in_at`:
   decided by the project owner on 2026-12-14). Added by the project owner on
   2026-12-15: company role, VAT number, photo and marketing consents, registration

@@ -487,14 +487,13 @@ Order of checks: source address (403) → token (401 with `WWW-Authenticate: Bea
 
 ```go
 func TestLookupFound(t *testing.T) {
-	// attendee Mario Rossi, mario.rossi@example.com, Example Srl, ticket "Partner"
+	// attendee Mario Rossi, mario.rossi@example.com, Example Srl
 	// GET ?email=Mario.Rossi%40Example.COM&event_id=med2027 with a valid token → 200
 	// body == {"id":1001,"first_name":"Mario","last_name":"Rossi","email":"mario.rossi@example.com",
-	//          "company":"Example Srl","ticket_type":"Partner","source":"eventbrite",
+	//          "company":"Example Srl","source":"eventbrite",
 	//          "privacy_consent":true,"sponsor_consent":false,
-	//          "checked_in":false,"checked_in_at":null}   (exactly these eleven keys)
+	//          "checked_in":false,"checked_in_at":null}   (exactly these ten keys)
 }
-func TestLookupWalkinHasNullTicketType(t *testing.T) {}
 func TestLookupCheckedInHasTime(t *testing.T)      { /* after a check-in: checked_in true, checked_in_at in RFC 3339 UTC */ }
 func TestLookupAfterUndoIsNotCheckedIn(t *testing.T) { /* check-in then undo → checked_in false, checked_in_at null */ }
 func TestListReturnsOnlyHolders(t *testing.T)      { /* /all excludes cancelled and email_conflict rows, ordered by id */ }

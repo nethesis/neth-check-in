@@ -58,7 +58,6 @@ class RegistrationsTest(unittest.TestCase):
             "company": "Example Srl",
             "company_role": "Tecnico",
             "vat_number": "01234567890",
-            "ticket_type": "Meeting Eroi Digitali",
             "source": "eventbrite",
             "privacy_consent": True,
             "sponsor_consent": True,

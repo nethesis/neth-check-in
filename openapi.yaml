@@ -129,7 +129,6 @@ paths:
                     company: Example Srl
                     company_role: Tecnico
                     vat_number: '01234567890'
-                    ticket_type: Partner
                     source: eventbrite
                     privacy_consent: true
                     sponsor_consent: false
@@ -151,7 +150,6 @@ paths:
                     company: Sample Spa
                     company_role: null
                     vat_number: null
-                    ticket_type: null
                     source: walkin
                     privacy_consent: true
                     sponsor_consent: true
@@ -223,7 +221,6 @@ paths:
                         company: Example Srl
                         company_role: Tecnico
                         vat_number: '01234567890'
-                        ticket_type: Partner
                         source: eventbrite
                         privacy_consent: true
                         sponsor_consent: false
@@ -242,7 +239,6 @@ paths:
                         company: Sample Spa
                         company_role: null
                         vat_number: null
-                        ticket_type: null
                         source: walkin
                         privacy_consent: true
                         sponsor_consent: true
@@ -339,7 +335,7 @@ components:
       type: object
       description: |
         One registration to the event. All the fields are always present;
-        `company`, `company_role`, `vat_number`, `ticket_type`,
+        `company`, `company_role`, `vat_number`,
         `eventbrite_attendee_id`, `eventbrite_order_id`, `eventbrite_barcode`
         and `checked_in_at` can be `null`.
       required:
@@ -350,7 +346,6 @@ components:
         - company
         - company_role
         - vat_number
-        - ticket_type
         - source
         - privacy_consent
         - sponsor_consent
@@ -417,15 +412,6 @@ components:
             not validated: it can be malformed. `null` when it is not known.
           examples:
             - '01234567890'
-        ticket_type:
-          type:
-            - string
-            - 'null'
-          description: |
-            Name of the Eventbrite ticket, as written by the event organiser.
-            It is free text, not a fixed list. `null` for walk-ins.
-          examples:
-            - Partner
         source:
           type: string
           enum:
