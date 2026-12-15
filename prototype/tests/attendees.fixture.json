@@ -1,0 +1,583 @@
+[
+  {
+    "id": "30000000001",
+    "changed": "2026-11-01T09:00:00Z",
+    "created": "2026-11-01T09:00:00Z",
+    "quantity": 1,
+    "ticket_class_id": "1000001",
+    "ticket_class_name": "Meeting Eroi Digitali",
+    "profile": {
+      "first_name": "Anna",
+      "last_name": "Verdi",
+      "name": "Anna Verdi",
+      "email": "anna.verdi@example.com",
+      "company": "Example Srl"
+    },
+    "barcodes": [
+      {
+        "barcode": "B1",
+        "status": "unused",
+        "checkin_type": 0,
+        "created": "2026-11-01T09:00:00Z",
+        "changed": "2026-11-01T09:00:00Z",
+        "is_printed": false
+      }
+    ],
+    "answers": [
+      {
+        "question_id": "324124247",
+        "question": "Ruolo in azienda",
+        "type": "multiple_choice",
+        "answer": "Tecnico"
+      },
+      {
+        "question_id": "324124248",
+        "question": "P.IVA Aziendale / personale",
+        "type": "text",
+        "answer": "01234567890"
+      },
+      {
+        "question_id": "324896668",
+        "question": "Ho preso visione dell’Informativa Privacy su https://www.nethesis.it/info/informativa-meeting",
+        "type": "multiple_choice",
+        "answer": "Sì"
+      },
+      {
+        "question_id": "324896716",
+        "question": "Autorizzo Nethesis alla raccolta e utilizzo delle mie immagini raccolte durante l’evento per le finalità di cui all’informativa privacy (finalità e)",
+        "type": "multiple_choice",
+        "answer": "Autorizzo"
+      },
+      {
+        "question_id": "324896743",
+        "question": "Accetto di ricevere comunicazioni commerciali da Nethesis, con tracciamento delle interazioni tramite tracking pixel, come da Informativa (finalità b e c).",
+        "type": "multiple_choice",
+        "answer": "Autorizzo"
+      },
+      {
+        "question_id": "324896768",
+        "question": "Acconsento che Nethesis possa comunicare dati a TERZI per finalità commerciali e di marketing da parte di questi ultimi (finalità d).",
+        "type": "multiple_choice",
+        "answer": "Acconsento"
+      }
+    ],
+    "checked_in": false,
+    "cancelled": false,
+    "refunded": false,
+    "status": "Attending",
+    "event_id": "1000020270225",
+    "order_id": "O1"
+  },
+  {
+    "id": "30000000002",
+    "changed": "2026-10-25T08:00:00Z",
+    "created": "2026-10-25T08:00:00Z",
+    "quantity": 1,
+    "ticket_class_id": "1000001",
+    "ticket_class_name": "Meeting Eroi Digitali",
+    "profile": {
+      "first_name": "Marco",
+      "last_name": "Neri",
+      "name": "Marco Neri",
+      "email": " MARCO.NERI@example.org "
+    },
+    "barcodes": [
+      {
+        "barcode": "B2",
+        "status": "unused",
+        "checkin_type": 0,
+        "created": "2026-10-25T08:00:00Z",
+        "changed": "2026-10-25T08:00:00Z",
+        "is_printed": false
+      }
+    ],
+    "answers": [
+      {
+        "question_id": "324124247",
+        "question": "Ruolo aziendale",
+        "type": "multiple_choice"
+      },
+      {
+        "question_id": "324124248",
+        "question": "P.IVA Aziendale / personale",
+        "type": "text"
+      },
+      {
+        "question_id": "324896668",
+        "question": "Ho preso visione dell’Informativa Privacy su https://www.nethesis.it/info/informativa-meeting",
+        "type": "multiple_choice"
+      },
+      {
+        "question_id": "324896716",
+        "question": "Autorizzo Nethesis alla raccolta e utilizzo delle mie immagini raccolte durante l’evento per le finalità di cui all’informativa privacy (finalità e)",
+        "type": "multiple_choice"
+      },
+      {
+        "question_id": "324896743",
+        "question": "Accetto di ricevere comunicazioni commerciali da Nethesis, con tracciamento delle interazioni tramite tracking pixel, come da Informativa (finalità b e c).",
+        "type": "multiple_choice"
+      },
+      {
+        "question_id": "324896768",
+        "question": "Acconsento che Nethesis possa comunicare dati a TERZI per finalità commerciali e di marketing da parte di questi ultimi (finalità d).",
+        "type": "multiple_choice"
+      }
+    ],
+    "checked_in": false,
+    "cancelled": false,
+    "refunded": false,
+    "status": "Attending",
+    "event_id": "1000020270225",
+    "order_id": "O2"
+  },
+  {
+    "id": "30000000003",
+    "changed": "2026-11-02T09:00:00Z",
+    "created": "2026-11-02T09:00:00Z",
+    "quantity": 1,
+    "ticket_class_id": "1000001",
+    "ticket_class_name": "Meeting Eroi Digitali",
+    "profile": {
+      "first_name": "Anna",
+      "last_name": "Verdi",
+      "name": "Anna Verdi",
+      "email": "anna.verdi@example.com",
+      "company": "Example Srl"
+    },
+    "barcodes": [
+      {
+        "barcode": "B3",
+        "status": "unused",
+        "checkin_type": 0,
+        "created": "2026-11-02T09:00:00Z",
+        "changed": "2026-11-02T09:00:00Z",
+        "is_printed": false
+      }
+    ],
+    "answers": [
+      {
+        "question_id": "324124247",
+        "question": "Ruolo aziendale",
+        "type": "multiple_choice",
+        "answer": "Titolare"
+      },
+      {
+        "question_id": "324124248",
+        "question": "P.IVA Aziendale / personale",
+        "type": "text",
+        "answer": "01234567891"
+      },
+      {
+        "question_id": "324896668",
+        "question": "Ho preso visione dell’Informativa Privacy su https://www.nethesis.it/info/informativa-meeting",
+        "type": "multiple_choice"
+      },
+      {
+        "question_id": "324896716",
+        "question": "Autorizzo Nethesis alla raccolta e utilizzo delle mie immagini raccolte durante l’evento per le finalità di cui all’informativa privacy (finalità e)",
+        "type": "multiple_choice"
+      },
+      {
+        "question_id": "324896743",
+        "question": "Accetto di ricevere comunicazioni commerciali da Nethesis, con tracciamento delle interazioni tramite tracking pixel, come da Informativa (finalità b e c).",
+        "type": "multiple_choice"
+      },
+      {
+        "question_id": "324896768",
+        "question": "Acconsento che Nethesis possa comunicare dati a TERZI per finalità commerciali e di marketing da parte di questi ultimi (finalità d).",
+        "type": "multiple_choice"
+      }
+    ],
+    "checked_in": false,
+    "cancelled": false,
+    "refunded": false,
+    "status": "Attending",
+    "event_id": "1000020270225",
+    "order_id": "O3"
+  },
+  {
+    "id": "30000000004",
+    "changed": "2026-11-03T09:00:00Z",
+    "created": "2026-11-03T09:00:00Z",
+    "quantity": 1,
+    "ticket_class_id": "1000001",
+    "ticket_class_name": "Meeting Eroi Digitali",
+    "profile": {
+      "first_name": "Paolo",
+      "last_name": "Gialli",
+      "name": "Paolo Gialli",
+      "email": "paolo.gialli@example.net",
+      "company": "Demo Snc"
+    },
+    "barcodes": [
+      {
+        "barcode": "B4",
+        "status": "unused",
+        "checkin_type": 0,
+        "created": "2026-11-03T09:00:00Z",
+        "changed": "2026-11-03T09:00:00Z",
+        "is_printed": false
+      }
+    ],
+    "answers": [
+      {
+        "question_id": "324124247",
+        "question": "Ruolo aziendale",
+        "type": "multiple_choice",
+        "answer": "Titolare"
+      },
+      {
+        "question_id": "324124248",
+        "question": "P.IVA Aziendale / personale",
+        "type": "text",
+        "answer": "01234567891"
+      },
+      {
+        "question_id": "324896668",
+        "question": "Ho preso visione dell’Informativa Privacy su https://www.nethesis.it/info/informativa-meeting",
+        "type": "multiple_choice"
+      },
+      {
+        "question_id": "324896716",
+        "question": "Autorizzo Nethesis alla raccolta e utilizzo delle mie immagini raccolte durante l’evento per le finalità di cui all’informativa privacy (finalità e)",
+        "type": "multiple_choice"
+      },
+      {
+        "question_id": "324896743",
+        "question": "Accetto di ricevere comunicazioni commerciali da Nethesis, con tracciamento delle interazioni tramite tracking pixel, come da Informativa (finalità b e c).",
+        "type": "multiple_choice"
+      },
+      {
+        "question_id": "324896768",
+        "question": "Acconsento che Nethesis possa comunicare dati a TERZI per finalità commerciali e di marketing da parte di questi ultimi (finalità d).",
+        "type": "multiple_choice"
+      }
+    ],
+    "checked_in": false,
+    "cancelled": true,
+    "refunded": true,
+    "status": "Not Attending",
+    "event_id": "1000020270225",
+    "order_id": "O4"
+  },
+  {
+    "id": "30000000005",
+    "changed": "2026-11-04T09:00:00Z",
+    "created": "2026-11-04T09:00:00Z",
+    "quantity": 1,
+    "ticket_class_id": "1000001",
+    "ticket_class_name": "Meeting Eroi Digitali",
+    "profile": {
+      "first_name": "Sara",
+      "last_name": "Blu",
+      "name": "Sara Blu",
+      "email": "sara.blu@example.com",
+      "company": "Demo Snc"
+    },
+    "barcodes": [
+      {
+        "barcode": "B5",
+        "status": "unused",
+        "checkin_type": 0,
+        "created": "2026-11-04T09:00:00Z",
+        "changed": "2026-11-04T09:00:00Z",
+        "is_printed": false
+      }
+    ],
+    "answers": [
+      {
+        "question_id": "324124247",
+        "question": "Ruolo aziendale",
+        "type": "multiple_choice",
+        "answer": "Titolare"
+      },
+      {
+        "question_id": "324124248",
+        "question": "P.IVA Aziendale / personale",
+        "type": "text",
+        "answer": "01234567891"
+      },
+      {
+        "question_id": "324896668",
+        "question": "Ho preso visione dell’Informativa Privacy su https://www.nethesis.it/info/informativa-meeting",
+        "type": "multiple_choice"
+      },
+      {
+        "question_id": "324896716",
+        "question": "Autorizzo Nethesis alla raccolta e utilizzo delle mie immagini raccolte durante l’evento per le finalità di cui all’informativa privacy (finalità e)",
+        "type": "multiple_choice"
+      },
+      {
+        "question_id": "324896743",
+        "question": "Accetto di ricevere comunicazioni commerciali da Nethesis, con tracciamento delle interazioni tramite tracking pixel, come da Informativa (finalità b e c).",
+        "type": "multiple_choice"
+      },
+      {
+        "question_id": "324896768",
+        "question": "Acconsento che Nethesis possa comunicare dati a TERZI per finalità commerciali e di marketing da parte di questi ultimi (finalità d).",
+        "type": "multiple_choice"
+      }
+    ],
+    "checked_in": false,
+    "cancelled": true,
+    "refunded": false,
+    "status": "Deleted",
+    "event_id": "1000020270225",
+    "order_id": "O5"
+  },
+  {
+    "id": "30000000006",
+    "changed": "2026-11-05T09:00:00Z",
+    "created": "2026-11-05T09:00:00Z",
+    "quantity": 1,
+    "ticket_class_id": "1000001",
+    "ticket_class_name": "Meeting Eroi Digitali",
+    "profile": {
+      "first_name": "Sara",
+      "last_name": "Blu",
+      "name": "Sara Blu",
+      "email": "sara.blu@example.com",
+      "company": "Demo Snc"
+    },
+    "barcodes": [
+      {
+        "barcode": "B6",
+        "status": "unused",
+        "checkin_type": 0,
+        "created": "2026-11-05T09:00:00Z",
+        "changed": "2026-11-05T09:00:00Z",
+        "is_printed": false
+      }
+    ],
+    "answers": [
+      {
+        "question_id": "324124247",
+        "question": "Ruolo aziendale",
+        "type": "multiple_choice",
+        "answer": "Titolare"
+      },
+      {
+        "question_id": "324124248",
+        "question": "P.IVA Aziendale / personale",
+        "type": "text",
+        "answer": "01234567891"
+      },
+      {
+        "question_id": "324896668",
+        "question": "Ho preso visione dell’Informativa Privacy su https://www.nethesis.it/info/informativa-meeting",
+        "type": "multiple_choice"
+      },
+      {
+        "question_id": "324896716",
+        "question": "Autorizzo Nethesis alla raccolta e utilizzo delle mie immagini raccolte durante l’evento per le finalità di cui all’informativa privacy (finalità e)",
+        "type": "multiple_choice"
+      },
+      {
+        "question_id": "324896743",
+        "question": "Accetto di ricevere comunicazioni commerciali da Nethesis, con tracciamento delle interazioni tramite tracking pixel, come da Informativa (finalità b e c).",
+        "type": "multiple_choice"
+      },
+      {
+        "question_id": "324896768",
+        "question": "Acconsento che Nethesis possa comunicare dati a TERZI per finalità commerciali e di marketing da parte di questi ultimi (finalità d).",
+        "type": "multiple_choice"
+      }
+    ],
+    "checked_in": false,
+    "cancelled": false,
+    "refunded": false,
+    "status": "Attending",
+    "event_id": "1000020270225",
+    "order_id": "O6"
+  },
+  {
+    "id": "30000000007",
+    "changed": "2026-11-06T09:00:00Z",
+    "created": "2026-11-06T09:00:00Z",
+    "quantity": 1,
+    "ticket_class_id": "1000001",
+    "ticket_class_name": "Meeting Eroi Digitali",
+    "profile": {
+      "first_name": "Luca",
+      "last_name": "Rosa",
+      "name": "Luca Rosa",
+      "email": "luca.rosa@example.com",
+      "company": "  Sample Spa  "
+    },
+    "barcodes": [
+      {
+        "barcode": "B7",
+        "status": "unused",
+        "checkin_type": 0,
+        "created": "2026-11-06T09:00:00Z",
+        "changed": "2026-11-06T09:00:00Z",
+        "is_printed": false
+      }
+    ],
+    "answers": [
+      {
+        "question_id": "324124247",
+        "question": "Ruolo aziendale",
+        "type": "multiple_choice",
+        "answer": "Titolare"
+      },
+      {
+        "question_id": "324124248",
+        "question": "P.IVA Aziendale / personale",
+        "type": "text",
+        "answer": "  "
+      },
+      {
+        "question_id": "324896668",
+        "question": "Ho preso visione dell’Informativa Privacy su https://www.nethesis.it/info/informativa-meeting",
+        "type": "multiple_choice",
+        "answer": "Sì"
+      },
+      {
+        "question_id": "324896716",
+        "question": "Autorizzo Nethesis alla raccolta e utilizzo delle mie immagini raccolte durante l’evento per le finalità di cui all’informativa privacy (finalità e)",
+        "type": "multiple_choice",
+        "answer": "Non autorizzo"
+      },
+      {
+        "question_id": "324896743",
+        "question": "Accetto di ricevere comunicazioni commerciali da Nethesis, con tracciamento delle interazioni tramite tracking pixel, come da Informativa (finalità b e c).",
+        "type": "multiple_choice",
+        "answer": "Non autorizzo"
+      },
+      {
+        "question_id": "324896768",
+        "question": "Acconsento che Nethesis possa comunicare dati a TERZI per finalità commerciali e di marketing da parte di questi ultimi (finalità d).",
+        "type": "multiple_choice",
+        "answer": "Non acconsento"
+      }
+    ],
+    "checked_in": false,
+    "cancelled": false,
+    "refunded": false,
+    "status": "Attending",
+    "event_id": "1000020270225",
+    "order_id": "O7"
+  },
+  {
+    "id": "30000000008",
+    "changed": "2026-11-07T09:00:00Z",
+    "created": "2026-11-07T09:00:00Z",
+    "quantity": 1,
+    "ticket_class_id": "1000001",
+    "ticket_class_name": "Meeting Eroi Digitali",
+    "profile": {
+      "first_name": "Nadia",
+      "last_name": "Viola",
+      "name": "Nadia Viola",
+      "email": "nadia.viola@example.com",
+      "company": "Example Srl"
+    },
+    "barcodes": [],
+    "answers": [
+      {
+        "question_id": "324124247",
+        "question": "Ruolo aziendale",
+        "type": "multiple_choice",
+        "answer": "Titolare"
+      },
+      {
+        "question_id": "324124248",
+        "question": "P.IVA Aziendale / personale",
+        "type": "text",
+        "answer": "01234567891"
+      },
+      {
+        "question_id": "324896668",
+        "question": "Ho preso visione dell’Informativa Privacy su https://www.nethesis.it/info/informativa-meeting",
+        "type": "multiple_choice"
+      },
+      {
+        "question_id": "324896716",
+        "question": "Autorizzo Nethesis alla raccolta e utilizzo delle mie immagini raccolte durante l’evento per le finalità di cui all’informativa privacy (finalità e)",
+        "type": "multiple_choice"
+      },
+      {
+        "question_id": "324896743",
+        "question": "Accetto di ricevere comunicazioni commerciali da Nethesis, con tracciamento delle interazioni tramite tracking pixel, come da Informativa (finalità b e c).",
+        "type": "multiple_choice"
+      },
+      {
+        "question_id": "324896768",
+        "question": "Acconsento che Nethesis possa comunicare dati a TERZI per finalità commerciali e di marketing da parte di questi ultimi (finalità d).",
+        "type": "multiple_choice"
+      }
+    ],
+    "checked_in": false,
+    "cancelled": false,
+    "refunded": false,
+    "status": "Attending",
+    "event_id": "1000020270225",
+    "order_id": "O8"
+  },
+  {
+    "id": "30000000009",
+    "changed": "2026-11-08T09:00:00Z",
+    "created": "2026-11-08T09:00:00Z",
+    "quantity": 1,
+    "ticket_class_id": "1000001",
+    "ticket_class_name": "Meeting Eroi Digitali",
+    "profile": {
+      "first_name": "Elena",
+      "last_name": "Grigi",
+      "name": "Elena Grigi",
+      "email": "",
+      "company": "Example Srl"
+    },
+    "barcodes": [
+      {
+        "barcode": "B9",
+        "status": "unused",
+        "checkin_type": 0,
+        "created": "2026-11-08T09:00:00Z",
+        "changed": "2026-11-08T09:00:00Z",
+        "is_printed": false
+      }
+    ],
+    "answers": [
+      {
+        "question_id": "324124247",
+        "question": "Ruolo aziendale",
+        "type": "multiple_choice",
+        "answer": "Titolare"
+      },
+      {
+        "question_id": "324124248",
+        "question": "P.IVA Aziendale / personale",
+        "type": "text",
+        "answer": "01234567891"
+      },
+      {
+        "question_id": "324896668",
+        "question": "Ho preso visione dell’Informativa Privacy su https://www.nethesis.it/info/informativa-meeting",
+        "type": "multiple_choice"
+      },
+      {
+        "question_id": "324896716",
+        "question": "Autorizzo Nethesis alla raccolta e utilizzo delle mie immagini raccolte durante l’evento per le finalità di cui all’informativa privacy (finalità e)",
+        "type": "multiple_choice"
+      },
+      {
+        "question_id": "324896743",
+        "question": "Accetto di ricevere comunicazioni commerciali da Nethesis, con tracciamento delle interazioni tramite tracking pixel, come da Informativa (finalità b e c).",
+        "type": "multiple_choice"
+      },
+      {
+        "question_id": "324896768",
+        "question": "Acconsento che Nethesis possa comunicare dati a TERZI per finalità commerciali e di marketing da parte di questi ultimi (finalità d).",
+        "type": "multiple_choice"
+      }
+    ],
+    "checked_in": false,
+    "cancelled": false,
+    "refunded": false,
+    "status": "Attending",
+    "event_id": "1000020270225",
+    "order_id": "O9"
+  }
+]
