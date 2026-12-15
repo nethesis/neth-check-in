@@ -29,11 +29,14 @@ still on `master`. Do not bring it back or adapt it.
 
 - `docs/superpowers/specs/`: design documents.
 - `openapi.yaml`: lookup API contract.
-- `docs/superpowers/plans/`: the build plan that implements the design.
+- `docs/superpowers/plans/`: build plans. `2026-12-14-new-neth-checkin.md` is written
+  for the old Go stack and is replaced: do not execute it. A new plan for the PHP
+  stack is still to be written.
 - `prototype/`: throwaway prototype of the lookup API (CodeIgniter 4 on FrankenPHP,
   reads the attendee JSON written by `tools/eventbrite_attendees.py`). Tests:
-  `prototype/tests/run.sh` (needs podman). Not the base of the real application.
-  Delete it when the real lookup is in production.
+  `prototype/tests/run.sh` (needs podman). Same framework as the real application,
+  but not its base: reuse its lookup logic and tests only by copying them. Delete it
+  when the real lookup is in production.
 - `tools/eventbrite_attendees.py`: downloads the attendees of an event from the
   Eventbrite API as raw JSON (token in `EVENTBRITE_TOKEN`). Its output is personal
   data: write it under `data/`.
@@ -57,8 +60,22 @@ still on `master`. Do not bring it back or adapt it.
 
 ## Planned stack
 
-Go server, SQLite, Vue 3 + Tailwind + `@nethesis/vue-components`, one container
-image. Labels are built in the browser with jsPDF (62×50 mm, two pages per badge).
+Changed by the project owner on 2026-12-15 (it replaces Go + SQLite + container):
+
+- PHP with CodeIgniter 4 and MariaDB/MySQL, on shared PHP hosting: most probably
+  SiteGround, or another PHP/MariaDB host. No long-running process, no container,
+  no root access: the app must run as plain PHP behind Apache/Nginx.
+- The Eventbrite sync runs as a cron job (Eventbrite webhooks can make it faster;
+  they are not signed, so the endpoint needs a secret URL and must re-fetch from the
+  API). Secrets live in the app's `.env`, outside the web root.
+- Vue 3 + Tailwind + `@nethesis/vue-components`, built once and served as static
+  files. Labels are built in the browser with jsPDF (62×50 mm, two pages per badge).
+- On SiteGround, check before the vendor goes live: the anti-bot challenge can
+  answer API calls with HTTP 202 and `sg-captcha: challenge`, the dynamic cache must
+  be off for the app, and the `Authorization` header must reach PHP.
+- The design doc still describes the Go stack in places; the attendee rules in it
+  are stack-independent and stay valid.
+
 Interface text is in Italian; code, comments and documents are in English.
 
 ## Vendor
