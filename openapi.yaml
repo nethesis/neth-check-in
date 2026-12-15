@@ -152,9 +152,9 @@ paths:
                     vat_number: null
                     source: walkin
                     privacy_consent: true
-                    sponsor_consent: true
-                    photo_consent: true
-                    marketing_consent: true
+                    sponsor_consent: false
+                    photo_consent: false
+                    marketing_consent: false
                     registered_at: '2027-02-26T08:41:07Z'
                     eventbrite_attendee_id: null
                     eventbrite_order_id: null
@@ -241,9 +241,9 @@ paths:
                         vat_number: null
                         source: walkin
                         privacy_consent: true
-                        sponsor_consent: true
-                        photo_consent: true
-                        marketing_consent: true
+                        sponsor_consent: false
+                        photo_consent: false
+                        marketing_consent: false
                         registered_at: '2027-02-26T08:41:07Z'
                         eventbrite_attendee_id: null
                         eventbrite_order_id: null

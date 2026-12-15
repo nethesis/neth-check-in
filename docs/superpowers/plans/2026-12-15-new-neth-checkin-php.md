@@ -184,7 +184,7 @@ The heart of the application. Every write to `attendees` goes through `AttendeeR
   - `Normalize::email(string $s): string` (trim, lower-case); `Normalize::name(string $s): string` (trim, collapse spaces; a word all upper-case or all lower-case becomes capitalised, also after `-` and `'`; mixed-case words stay as typed — port of `normalize_name` in `legacy/import/eventbrite_hubspot_merge.py`; read that file for the exact rule)
   - `final class Attendee` (readonly properties matching the columns, `bool $badgePreprinted`, `array $lockedFields`); `toLookup(): array` returns exactly the 18 keys of `openapi.yaml` `Registration`; `toDesk(): array` returns every column in snake_case plus `badge_preprinted`
   - `final class Incoming` (readonly: `eventbriteAttendeeId, orderId, barcode, ticketType, firstName, lastName, email, ?company, ?companyRole, ?vatNumber, createdAt (DateTimeImmutable UTC), privacyConsent, sponsorConsent, photoConsent, marketingConsent, cancelled`)
-  - `final class Walkin` (readonly: `firstName, lastName, ?company, email, privacyConsent, sponsorConsent, photoConsent, marketingConsent`)
+  - `final class Walkin` (readonly: `firstName, lastName, ?company, email`)
   - `AttendeeRepo::__construct(BaseConnection $db, ?\Closure $now = null)`
   - `list(): Attendee[]`; `get(int $id): Attendee` throws `NotFound`
   - `upsertFromEventbrite(Incoming[] $in): array{inserted:int, updated:int, cancelled:int}` — one transaction; `$in` is the complete list of the event
@@ -203,7 +203,7 @@ Rules (from the spec sections "Eventbrite sync", "Duplicate emails", "Cancelled 
 - **Known row:** update every field not in `locked_fields`. A new incoming email (not locked) goes through the holder rule. Never promote another row to holder.
 - **Cancelled:** `Incoming->cancelled`, or a stored Eventbrite row missing from `$in`, sets `cancelled = 1` unless `cancelled` is locked. A row present and active again goes back to `0`.
 - **Edit:** each changed field is added to `locked_fields`. An email held by another row → `EmailTaken`, nothing changes.
-- **Walk-in:** `source = 'walkin'`, `registered_at` now, checked in now by `$by`. Email held by any row → `EmailTaken`.
+- **Walk-in:** `source = 'walkin'`, `registered_at` now, checked in now by `$by`, `privacy_consent = 1` (the signed paper consent, for neth-checkin only), sponsor, photo and marketing consents `0`. Email held by any row → `EmailTaken`.
 - **Check-in:** already checked in → row unchanged (first time and user kept). Cancelled and not confirmed → `Cancelled`; confirmed → reinstate (lock `cancelled`) and check in. One `UPDATE ... WHERE id = ? AND checked_in_at IS NULL`, so that two desks cannot both win.
 - **Reinstate:** `cancelled = 0`, lock `cancelled`.
 
@@ -227,7 +227,7 @@ testEmptyEmailIsConflictAndNotFound           // two incoming with "" → both i
 testEditEmailClearsConflict                   // "email" in lockedFields
 testEditEmailTaken
 testWalkinEmailTaken                          // "X@Example.com" vs held x@example.com → EmailTaken, existing->id
-testWalkinIsCheckedIn
+testWalkinIsCheckedIn                         // and privacy_consent true, the other three false
 testCheckInTwiceKeepsFirst
 testCheckInCancelledNeedsConfirm
 testReinstateSurvivesSync
@@ -429,7 +429,7 @@ testResponsesMatchOpenApi // every status and error code the controller can prod
   - `GET /api/ui/attendees` → `{"version":int,"attendees":[...]}`
   - `GET /api/ui/version` → `{"version":int}` (cheap: one row read; the page polls it)
   - `GET /api/ui/attendees/{id}` → attendee, 404
-  - `POST /api/ui/attendees` (walk-in: `first_name,last_name,company,email,privacy_consent,sponsor_consent,photo_consent,marketing_consent`) → 201; 409 `{"code":"email_taken","message":...,"existing":{...}}`; 400 when a name or the email is empty or the email is not valid
+  - `POST /api/ui/attendees` (walk-in: `first_name,last_name,company,email,paper_consent`) → 201; 409 `{"code":"email_taken","message":...,"existing":{...}}`; 400 when a name or the email is empty, the email is not valid, or `paper_consent` is not `true`
   - `PATCH /api/ui/attendees/{id}` (`first_name,last_name,company,email`, all optional) → 200; 409 `email_taken`
   - `POST /api/ui/attendees/{id}/checkin` (`{"confirm_cancelled":bool}`) → 200; 409 `{"code":"cancelled"}`
   - `DELETE /api/ui/attendees/{id}/checkin` → 200; `POST /api/ui/attendees/{id}/reinstate` → 200
@@ -442,7 +442,7 @@ testResponsesMatchOpenApi // every status and error code the controller can prod
 testListNeedsSession
 testWalkinCreatedAndCheckedIn          // checked_in_by == session user
 testWalkinEmailTakenShowsExisting      // also when the holder is cancelled
-testWalkinValidation
+testWalkinValidation                   // also paper_consent missing or false → 400
 testEditLocksAndAnswers
 testCheckinAndUndo
 testCheckinCancelledAsksConfirm
@@ -541,7 +541,7 @@ test('guard keeps desk user out of /admin/utenti')
   - `filterAttendees(list, query)` — every word of the query found, ignoring case and accents, in first name, last name, company or email
   - `matchScannedId(list, query)` — the attendee whose `id` equals a digits-only query, else `null`
 
-Behaviour: as in the spec "Desk": one search box focused on open and after every dialog (USB scanner types into it; Enter with digits opens that attendee or says the code is unknown); row marks checked in / badge printed / email to fix / cancelled; "Check-in" prints when `badge_preprinted` is false and asks confirmation for a cancelled attendee; attendee dialog edits the four fields, prints again, undoes, reinstates; walk-in dialog with the four fields and four consents, `email_taken` shows the existing attendee; a change from another desk updates the rows without losing the search text.
+Behaviour: as in the spec "Desk": one search box focused on open and after every dialog (USB scanner types into it; Enter with digits opens that attendee or says the code is unknown); row marks checked in / badge printed / email to fix / cancelled; "Check-in" prints when `badge_preprinted` is false and asks confirmation for a cancelled attendee; attendee dialog edits the four fields, prints again, undoes, reinstates; walk-in dialog with the four fields and a required checkbox "Consenso cartaceo firmato" (no other consent), `email_taken` shows the existing attendee, saving prints the label without QR code; a change from another desk updates the rows without losing the search text.
 
 - [ ] **Step 1: Write the failing tests**
 
@@ -573,16 +573,16 @@ Unchanged from the spec: port `legacy/badge/`.
 - Delete at the end: `legacy/badge/` and its lines in `legacy/README.md`
 
 **Interfaces:**
-- Produces: `buildBadge({ id, first_name, last_name, company }) → jsPDF`; `printBadge(attendee)`; `fitText(pdf, text, maxWidthMm) → string` (cut and ended with `..` when too wide)
+- Produces: `buildBadge({ id, source, first_name, last_name, company }) → jsPDF` (no QR code when `source` is `walkin`; the text keeps its position); `printBadge(attendee)`; `fitText(pdf, text, maxWidthMm) → string` (cut and ended with `..` when too wide)
 
-Fixed values from the old code: page 62×50 mm landscape, two identical pages; `qrcode(0, 'H')` with data `String(id)` at x 2, y 0, 24 mm; first name (3, 29) and last name (3, 36) Changa 21 pt; company (3, 42) Cuprum 12 pt; maximum text width 56 mm; no type marks, no room. Fonts become ES modules from `legacy/badge/fonts/Changa.js` and `Cuprum.js` (not `Roboto-Regular.js`).
+Fixed values from the old code: page 62×50 mm landscape, two identical pages; `qrcode(0, 'H')` with data `String(id)` at x 2, y 0, 24 mm; first name (3, 29) and last name (3, 36) Changa 21 pt; company (3, 42) Cuprum 12 pt; maximum text width 56 mm; no type marks, no room; walk-ins get no QR code (they consented to neth-checkin only). Fonts become ES modules from `legacy/badge/fonts/Changa.js` and `Cuprum.js` (not `Roboto-Regular.js`).
 
 - [ ] **Step 1: Write the failing tests**
 
 ```js
 test('badge has two pages of 62x50 mm')
 test('QR code encodes the id')
-test('walk-in gets a QR code too')
+test('walk-in badge has no QR code')        // source 'walkin' → qrcode never called, names still printed
 test('long company is cut inside 56 mm')
 test('long name is cut inside 56 mm')       // 'Degli Esposti-Brambilla Della Rovere'
 test('accented letters are in the fonts')   // 'Niccolò Müller'
@@ -650,5 +650,5 @@ Behaviour: **Numeri** five counters refreshed with the version poll, CSV downloa
 - Choosing the host and putting the application online with real data: needs the hosting account. The deadline is the designer export (around 10 February 2027).
 - Agreement with the vendor on `openapi.yaml`. If the contract changes, Task 8 changes with it.
 - Eventbrite webhooks (a non-goal of the spec). If added later: they are not signed, so use a secret URL and re-fetch from the API.
-- Wording of the consents on the walk-in form: placeholder text until marketing sends it.
+- Text of the paper consent signed by walk-ins: with marketing; the form only confirms it was signed.
 - An id that is hard to guess (kept as an idea in the spec).

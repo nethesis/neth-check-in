@@ -189,9 +189,13 @@ Pages, all behind login:
   attendee by id.
 - **Check-in**: one click. If the badge is not pre-printed, the label print opens.
   Staff can undo a check-in and can print again at any time.
-- **Walk-in**: form with name, surname, company, email, the two consents. Saved as
-  already checked in, then the label prints. Refused if the email is already used;
-  the existing attendee is shown instead.
+- **Walk-in**: form with name, surname, company, email. The walk-in signs a paper
+  consent to the processing of their data by neth-checkin only (decided by the
+  project owner on 2026-12-15). **(call)** The form has a required checkbox
+  confirming the paper was signed. Stored as `privacy_consent` true and the sponsor,
+  photo and marketing consents false. Saved as already checked in, then the label
+  prints without QR code. Refused if the email is already used; the existing
+  attendee is shown instead. The lookup returns walk-ins by email, like everybody.
 - **Edit**: name, surname, company, email.
 - **Numbers**: registered, checked in, walk-ins, cancelled, emails still in conflict.
   **(call)** Plus a CSV download of all attendees, for after the event.
@@ -204,7 +208,8 @@ Changes:
 
 - content is name, surname, company and the QR code with the attendee `id`
 - no type marks (no underline, no `(S)`), no room
-- walk-ins get a QR code too
+- walk-ins get no QR code: they gave no consent beyond neth-checkin (decided by the
+  project owner on 2026-12-15)
 
 The PDF opens with the browser print dialog, as today.
 
@@ -289,4 +294,4 @@ Decided by the project owner: accounts inside the application.
 
 - Final shape of the lookup answer: with the vendor.
 - Whether the app needs an id that is hard to guess: with the vendor.
-- Wording of the consents for walk-ins: with marketing.
+- Text of the paper consent for walk-ins: with marketing.
