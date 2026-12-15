@@ -517,8 +517,8 @@
   },
   {
     "id": "30000000009",
-    "changed": "2026-11-08T09:00:00Z",
-    "created": "2026-11-08T09:00:00Z",
+    "changed": "2026-11-01T10:00:00Z",
+    "created": "2026-11-01T10:00:00Z",
     "quantity": 1,
     "ticket_class_id": "1000001",
     "ticket_class_name": "Meeting Eroi Digitali",
@@ -534,8 +534,8 @@
         "barcode": "B9",
         "status": "unused",
         "checkin_type": 0,
-        "created": "2026-11-08T09:00:00Z",
-        "changed": "2026-11-08T09:00:00Z",
+        "created": "2026-11-01T10:00:00Z",
+        "changed": "2026-11-01T10:00:00Z",
         "is_printed": false
       }
     ],

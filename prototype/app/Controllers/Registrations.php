@@ -161,7 +161,8 @@ class Registrations extends BaseController
             throw new \RuntimeException('cannot open ' . $path);
         }
         $attendees = json_decode($text, true, 64, JSON_THROW_ON_ERROR);
-        if (! is_array($attendees) || ! array_is_list($attendees)) {
+        // "{}" also decodes to an empty PHP list: check the JSON itself.
+        if (! str_starts_with(ltrim($text), '[') || ! is_array($attendees) || ! array_is_list($attendees)) {
             throw new \RuntimeException($path . ': not a JSON array');
         }
         foreach ($attendees as $a) {

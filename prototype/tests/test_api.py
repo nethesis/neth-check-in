@@ -47,7 +47,7 @@ class RegistrationsTest(unittest.TestCase):
     def test_list_ids(self):
         status, body = call("/api/v1/registrations/all")
         self.assertEqual(status, 200, body)
-        self.assertEqual([r["id"] for r in body["registrations"]], [1001, 1002, 1007, 1008])
+        self.assertEqual([r["id"] for r in body["registrations"]], [1001, 1002, 1008, 1009])
 
     def test_full_record(self):
         self.assertEqual(self.found("anna.verdi@example.com"), {
@@ -109,13 +109,19 @@ class RegistrationsTest(unittest.TestCase):
         self.assertIsNone(body["eventbrite_barcode"])
         self.assertIs(body["checked_in"], False)
 
+    def test_object_file_gives_500(self):
+        self.replace_file_and_expect_500("{}")
+
     def test_malformed_file_gives_500(self):
+        self.replace_file_and_expect_500("[{")
+
+    def replace_file_and_expect_500(self, text):
         path = os.path.join(DATA_DIR, "attendees.json")
         backup = path + ".bak"
         shutil.copy(path, backup)
         try:
             with open(path, "w") as f:
-                f.write("[{")
+                f.write(text)
             self.assertEqual(call("/api/v1/registrations/all")[0], 500)
             self.assertEqual(lookup("anna.verdi@example.com")[0], 500)
         finally:
