@@ -31,8 +31,9 @@ still on `master`. Do not bring it back or adapt it.
 - `openapi.yaml`: lookup API contract.
 - `docs/superpowers/plans/`: the build plan that implements the design.
 - `prototype/`: throwaway prototype of the lookup API (CodeIgniter 4 on FrankenPHP,
-  reads a mounted CSV). Not the base of the real application. Delete it when the
-  real lookup is in production.
+  reads the attendee JSON written by `tools/eventbrite_attendees.py`). Tests:
+  `prototype/tests/run.sh` (needs podman). Not the base of the real application.
+  Delete it when the real lookup is in production.
 - `tools/eventbrite_attendees.py`: downloads the attendees of an event from the
   Eventbrite API as raw JSON (token in `EVENTBRITE_TOKEN`). Its output is personal
   data: write it under `data/`.

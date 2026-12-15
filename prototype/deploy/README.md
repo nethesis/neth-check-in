@@ -11,7 +11,7 @@ Let's Encrypt certificate. The examples use `checkin.example.com`.
 | `/root/neth-check-in/` | source, with the repository layout: `openapi.yaml` and `prototype/` (with this `deploy/`) |
 | `/etc/containers/systemd/neth-checkin-prototype.container` | the unit ([`neth-checkin-prototype.container`](neth-checkin-prototype.container)); systemd generates `neth-checkin-prototype.service` from it |
 | `/etc/neth-checkin-prototype/env` | `EVENT_ID` and `API_TOKENS` (root only, mode 0600), see [`env.example`](env.example) |
-| `/etc/neth-checkin-prototype/attendees/attendees.csv` | the Eventbrite export, read on every call |
+| `/etc/neth-checkin-prototype/attendees/attendees.json` | the attendees from the Eventbrite API, read on every call |
 | `/etc/neth-checkin-prototype/attendees/checkins.csv` | optional check-ins (`barcode,checked_in_at`), read on every call |
 | `/var/log/neth-checkin-prototype/` | PHP (CodeIgniter) error log |
 | image `localhost/neth-checkin-prototype:latest` | built on the node |
@@ -46,7 +46,7 @@ podman build --build-context spec=/root/neth-check-in -t localhost/neth-checkin-
 so that `openapi.yaml` is copied into the image from its only copy; set
 `SPEC_DIR=...` if it is elsewhere. Then it creates
 `/etc/neth-checkin-prototype/env` with a new token if it does not exist,
-installs `../attendees.sample.csv` if there is no attendee file yet, installs and
+installs `../attendees.sample.json` if there is no attendee file yet, installs and
 starts the unit, and adds the route with:
 
 ```bash
@@ -73,30 +73,41 @@ systemctl status neth-checkin-prototype
 
 ```bash
 journalctl -u neth-checkin-prototype -f        # web server (FrankenPHP/Caddy)
-tail -f /var/log/neth-checkin-prototype/*.log   # PHP errors, e.g. the CSV cannot be read
+tail -f /var/log/neth-checkin-prototype/*.log   # PHP errors, e.g. the attendee file cannot be read
 ```
 
 ## Replace the attendee file
 
-By default the node serves `prototype/attendees.sample.csv`: about 200 invented
-attendees in the Eventbrite format, with the invented check-ins of
+By default the node serves `prototype/attendees.sample.json`: about 200 invented
+attendees in the shape of the Eventbrite API, with the invented check-ins of
 `prototype/checkins.sample.csv`. To regenerate both, from the repository root:
-`python3 prototype/tools/make_sample.py prototype/attendees.sample.csv prototype/checkins.sample.csv`.
+`python3 prototype/tools/make_sample.py prototype/attendees.sample.json prototype/checkins.sample.csv`.
 
-The files are read on every call: no restart is needed. Copy the export straight
-to its place, and remove the sample check-ins: they belong to the sample only.
+The files are read on every call: no restart is needed. To serve real data,
+download it with the Eventbrite private token, copy it straight to its place, and
+remove the sample check-ins: they belong to the sample only.
 
 ```bash
-scp export.csv root@node.example.com:/etc/neth-checkin-prototype/attendees/attendees.csv
+# on your machine, from the repository root
+export EVENTBRITE_TOKEN=...
+python3 tools/eventbrite_attendees.py <EVENT_ID> data/attendees.json
+scp data/attendees.json root@node.example.com:/etc/neth-checkin-prototype/attendees/attendees.json
 ssh root@node.example.com rm -f /etc/neth-checkin-prototype/attendees/checkins.csv
 ```
 
+### Upgrade from the CSV version
+
+Earlier versions read `attendees.csv`. On such a node, `install.sh` installs the
+sample JSON next to it, moves the old `checkins.csv` to `checkins.csv.old` (its
+barcodes belong to the old file), installs the sample check-ins, and says that
+`attendees.csv` can be removed. It deletes nothing.
+
 Without `checkins.csv` nobody is checked in. To simulate a check-in by hand, add a
-line with the barcode of the attendee ("Numero codice a barre") and a time in
+line with the barcode of the attendee (`barcodes[0].barcode`) and a time in
 RFC 3339; remove the line to undo it:
 
 ```bash
-echo '1000221315720000368856001,2027-02-26T08:41:07Z' >> /etc/neth-checkin-prototype/attendees/checkins.csv
+echo '1000380834420000634716001,2027-02-26T08:41:07Z' >> /etc/neth-checkin-prototype/attendees/checkins.csv
 ```
 
 A line that cannot be read makes the API answer 500 until it is fixed; the PHP
@@ -106,7 +117,7 @@ log says which line.
 directory of the node: it keeps its SELinux label and the API answers 500
 (`Permission denied` in the PHP log). To fix it, run
 `systemctl restart neth-checkin-prototype` (it relabels the directory) or
-`chcon -t container_file_t /etc/neth-checkin-prototype/attendees/attendees.csv`.
+`chcon -t container_file_t /etc/neth-checkin-prototype/attendees/attendees.json`.
 Do not use `restorecon`: it sets the default `/etc` label, which the container
 cannot read either.
 

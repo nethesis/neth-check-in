@@ -8,7 +8,7 @@
 #   ./prototype/deploy/install.sh checkin.example.com [port]
 #
 # Variables: ROUTE (Traefik route name, default: first label of the host name),
-# DATA (sample attendee file, used only when no attendee file exists yet; the
+# DATA (sample attendee JSON, used only when no attendee file exists yet; the
 # sample check-ins are added only when the attendee file is the sample),
 # SPEC_DIR (directory of openapi.yaml, default: the parent of the prototype
 # directory, as in the repository).
@@ -24,7 +24,7 @@ LOGS=/var/log/$NAME
 UNIT=/etc/containers/systemd/$NAME.container
 DEPLOY=$(cd "$(dirname "$0")" && pwd)
 SRC=$(dirname "$DEPLOY")
-DATA=${DATA:-$SRC/attendees.sample.csv}
+DATA=${DATA:-$SRC/attendees.sample.json}
 SPEC_DIR=${SPEC_DIR:-$(dirname "$SRC")}
 
 if [ ! -f "$SPEC_DIR/openapi.yaml" ]; then
@@ -41,13 +41,21 @@ if [ ! -e "$CONF/env" ]; then
     (umask 077; sed "s/^API_TOKENS=.*/API_TOKENS=$(openssl rand -hex 32)/" "$DEPLOY/env.example" > "$CONF/env")
 fi
 chmod 0600 "$CONF/env"
-if [ ! -e "$CONF/attendees/attendees.csv" ]; then
+if [ ! -e "$CONF/attendees/attendees.json" ]; then
     echo "Installing $DATA as the attendee file"
-    install -m 0644 "$DATA" "$CONF/attendees/attendees.csv"
+    install -m 0644 "$DATA" "$CONF/attendees/attendees.json"
+    # Check-ins left from the old CSV export do not match the new barcodes.
+    if [ -e "$CONF/attendees/checkins.csv" ]; then
+        echo "Moving the old check-ins to $CONF/attendees/checkins.csv.old"
+        mv "$CONF/attendees/checkins.csv" "$CONF/attendees/checkins.csv.old"
+    fi
 fi
-# The sample check-ins go only with the sample attendees, never with a real export.
+if [ -e "$CONF/attendees/attendees.csv" ]; then
+    echo "NOTE: $CONF/attendees/attendees.csv is no longer read and can be removed"
+fi
+# The sample check-ins go only with the sample attendees, never with real data.
 if [ ! -e "$CONF/attendees/checkins.csv" ] &&
-    cmp -s "$CONF/attendees/attendees.csv" "$SRC/attendees.sample.csv"; then
+    cmp -s "$CONF/attendees/attendees.json" "$SRC/attendees.sample.json"; then
     echo "Installing the sample check-ins"
     install -m 0644 "$SRC/checkins.sample.csv" "$CONF/attendees/checkins.csv"
 fi
