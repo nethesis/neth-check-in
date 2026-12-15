@@ -39,11 +39,11 @@ in within a minute or two of each other; about a fifth on Thursday
 2027-02-25 15:30-19:00 Europe/Rome (pre-meeting), the rest on Friday
 2027-02-26 08:15-10:30 with a peak at 09:00-09:45 (UTC is one hour behind).
 Fixed cases for testers (the asserts below keep them true):
-- michelececcarelli+eventi@example.net is checked in (address with "+");
-- assistenza@bytesys.example.net (a shared mailbox) is not: none of its rows;
-- lucia.bianchi@linkwork.example.com (7 rows, same person): only the row
+- giovanni.ferraro+eventi@example.net is checked in (address with "+");
+- helpdesk@webconsulting.example.net (a shared mailbox) is not: none of its rows;
+- fabio.distefano@netpoint.example.com (7 rows, same person): only the row
   that holds the email (the earliest order) is checked in;
-- sergio.vitali@cloudsys.example.org (6 rows): only one row is checked in,
+- laura.grasso@cloudsys.example.org (6 rows): only one row is checked in,
   and it is not the one that holds the email, so the lookup answers
   checked_in false for this address.
 
@@ -119,11 +119,6 @@ HOUR_WEIGHTS = {
     15: 10, 16: 20, 17: 14, 18: 10, 19: 4, 20: 1, 21: 4, 22: 1,
 }
 
-MOBILE_PREFIXES = [
-    "320", "328", "329", "333", "335", "338", "339", "340", "342", "345",
-    "346", "347", "348", "349", "366", "380", "388", "389", "391", "392",
-    "393",
-]
 
 MALE_NAMES = [
     "Alessandro", "Andrea", "Antonio", "Davide", "Emanuele", "Fabio",
@@ -204,7 +199,6 @@ class Generator:
         self.rng = random.Random(seed)
         self.used_names = set()   # (first, last) lower-case, distinct people
         self.used_emails = set()  # lower-case
-        self.used_phones = set()
         self.used_slugs = set()
         self.company_generic = {}  # domain -> generic locals already used
         self.placeholders = list(PLACEHOLDERS)
@@ -229,20 +223,10 @@ class Generator:
         p["first"], p["last"] = self.draw_name(first, last)
         p["email"] = self.make_email(p["first"], p["last"], p["email"].split("@")[1])
 
-    def new_phone(self):
-        while True:
-            base = self.rng.choice(MOBILE_PREFIXES) + "5550" + "%03d" % self.rng.randrange(1000)
-            if base not in self.used_phones:
-                self.used_phones.add(base)
-                return base
-
     def person(self, domain, initials=False, email=None, personal=False):
         first, last = self.placeholders.pop(0) if initials else self.draw_name()
         p = {
             "first": first, "last": last, "style": "title", "pad": None,
-            # Not written any more, but drawn so that the random stream, and
-            # with it every name and email, stays as it was.
-            "phone": self.new_phone(),
         }
         p["email"] = email if email is not None else self.make_email(
             first, last, domain, personal=personal or initials and is_webmail(domain))
@@ -782,10 +766,10 @@ FRIDAY_PEAK = (datetime.datetime(2027, 2, 26, 8, 0, tzinfo=UTC),
                datetime.datetime(2027, 2, 26, 8, 45, tzinfo=UTC))
 FRIDAY_PEAK_SHARE = 0.45
 SAME_ORDER_GAP = (20, 150)  # seconds after the first person of the order
-FIXED_IN = "michelececcarelli+eventi@example.net"
-FIXED_OUT = "assistenza@bytesys.example.net"
-SHARED_HOLDER_IN = "lucia.bianchi@linkwork.example.com"
-SHARED_OTHER_IN = "sergio.vitali@cloudsys.example.org"
+FIXED_IN = "giovanni.ferraro+eventi@example.net"
+FIXED_OUT = "helpdesk@webconsulting.example.net"
+SHARED_HOLDER_IN = "fabio.distefano@netpoint.example.com"
+SHARED_OTHER_IN = "laura.grasso@cloudsys.example.org"
 
 
 def make_checkins(data):

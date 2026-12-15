@@ -7,11 +7,11 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Edoardo",
-      "last_name": "Serra",
-      "name": "Edoardo Serra",
-      "email": "assistenza@bytesys.example.net",
-      "company": "Bytesys"
+      "first_name": "Giorgio",
+      "last_name": "Negri",
+      "name": "Giorgio Negri",
+      "email": "helpdesk@webconsulting.example.net",
+      "company": "Webconsulting"
     },
     "barcodes": [
       {
@@ -72,10 +72,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Francesco",
-      "last_name": "Bianchi",
-      "name": "Francesco Bianchi",
-      "email": "Supporto@linkgroup.example.org",
+      "first_name": "Claudio",
+      "last_name": "Serra",
+      "name": "Claudio Serra",
+      "email": "Segreteria@linkgroup.example.org",
       "company": "Linkgroup Sas"
     },
     "barcodes": [
@@ -137,10 +137,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Cristiano",
-      "last_name": "Serra",
-      "name": "Cristiano Serra",
-      "email": "c.serra@smartservice.example.net",
+      "first_name": "Pier Paolo",
+      "last_name": "Mariani",
+      "name": "Pier Paolo Mariani",
+      "email": "mariani@smartservice.example.net",
       "company": "Smartservice Snc"
     },
     "barcodes": [
@@ -202,10 +202,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Davide",
-      "last_name": "Longo",
-      "name": "Davide Longo",
-      "email": "davide@studio-zanella.example.org",
+      "first_name": "Roberto",
+      "last_name": "Grasso",
+      "name": "Roberto Grasso",
+      "email": "roberto.grasso@studio-zanella.example.org",
       "company": "Studio Zanella"
     },
     "barcodes": [
@@ -267,10 +267,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Valerio",
-      "last_name": "Amato",
-      "name": "Valerio Amato",
-      "email": "valerio.amato@studio-zanella.example.org",
+      "first_name": "Emanuele",
+      "last_name": "Battaglia",
+      "name": "Emanuele Battaglia",
+      "email": "emanuele.battaglia@studio-zanella.example.org",
       "company": "Studio Zanella"
     },
     "barcodes": [
@@ -332,10 +332,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Sara",
-      "last_name": "Donati",
-      "name": "Sara Donati",
-      "email": "tecnico@studio-zanella.example.org",
+      "first_name": "Samuele",
+      "last_name": "Lucchesi",
+      "name": "Samuele Lucchesi",
+      "email": "samuele.lucchesi@studio-zanella.example.org",
       "company": "Studio Zanella"
     },
     "barcodes": [
@@ -397,11 +397,11 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Lucia",
-      "last_name": "Bianchi",
-      "name": "Lucia Bianchi",
-      "email": "Lucia.Bianchi@linkwork.example.com",
-      "company": "Linkwork Sas"
+      "first_name": "Fabio",
+      "last_name": "Di Stefano",
+      "name": "Fabio Di Stefano",
+      "email": "Fabio.Distefano@netpoint.example.com",
+      "company": "Netpoint Sas"
     },
     "barcodes": [
       {
@@ -462,10 +462,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Sara",
-      "last_name": "Costa",
-      "name": "Sara Costa",
-      "email": "sara.costa@omnisolutions.example.net",
+      "first_name": "Valerio",
+      "last_name": "Giordano",
+      "name": "Valerio Giordano",
+      "email": "acquisti@omnisolutions.example.net",
       "company": "Omnisolutions"
     },
     "barcodes": [
@@ -527,10 +527,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Simona",
+      "first_name": "Cristina",
       "last_name": "Caruso",
-      "name": "Simona Caruso",
-      "email": "simona.caruso@example.net",
+      "name": "Cristina Caruso",
+      "email": "cristina.caruso@example.net",
       "company": "Bytesys S.r.l."
     },
     "barcodes": [
@@ -592,10 +592,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Sara",
-      "last_name": "Marini",
-      "name": "Sara Marini",
-      "email": "sara@omnisolutions.example.net",
+      "first_name": "Fabio",
+      "last_name": "Bianco",
+      "name": "Fabio Bianco",
+      "email": "fabio@omnisolutions.example.net",
       "company": "Omnisolutions Spa"
     },
     "barcodes": [
@@ -657,10 +657,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Elisabetta",
-      "last_name": "Monti",
-      "name": "Elisabetta Monti",
-      "email": "gianluca@alfatech.example.net",
+      "first_name": "Giovanni",
+      "last_name": "Pellegrino",
+      "name": "Giovanni Pellegrino",
+      "email": "ufficio.tecnico@alfatech.example.net",
       "company": "Alfatech Spa"
     },
     "barcodes": [
@@ -722,10 +722,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "giovanni",
-      "last_name": "ferraro",
-      "name": "giovanni ferraro",
-      "email": "acquisti@digitconsulting.example.org",
+      "first_name": "paolo",
+      "last_name": "caputo",
+      "name": "paolo caputo",
+      "email": "p.caputo@digitconsulting.example.org",
       "company": "Digitconsulting Srl"
     },
     "barcodes": [
@@ -787,11 +787,11 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Irene",
-      "last_name": "Testa",
-      "name": "Irene Testa",
-      "email": "irene.testa@linklab.example.com",
-      "company": "Linklab S.r.l."
+      "first_name": "Elisabetta",
+      "last_name": "Monti",
+      "name": "Elisabetta Monti",
+      "email": "elisabetta@alfaconsulting.example.net",
+      "company": "Alfaconsulting S.r.l."
     },
     "barcodes": [
       {
@@ -852,10 +852,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Antonio",
-      "last_name": "Pozzi",
-      "name": "Antonio Pozzi",
-      "email": "antonio@digitteam.example.net",
+      "first_name": "Paola",
+      "last_name": "Mariani",
+      "name": "Paola Mariani",
+      "email": "paola.mariani@digitteam.example.net",
       "company": "Digitteam"
     },
     "barcodes": [
@@ -917,10 +917,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Mirko",
-      "last_name": "Conte",
-      "name": "Mirko Conte",
-      "email": "mirko.conte@digitteam.example.net",
+      "first_name": "Sara",
+      "last_name": "Montanari",
+      "name": "Sara Montanari",
+      "email": "montanari@digitteam.example.net",
       "company": "Digitteam S.r.l."
     },
     "barcodes": [
@@ -982,10 +982,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Michele",
-      "last_name": "Mancini",
-      "name": "Michele Mancini",
-      "email": "mancini@smartconsulting.example.org"
+      "first_name": "Mattia",
+      "last_name": "Monti",
+      "name": "Mattia Monti",
+      "email": "mattia.monti@smartconsulting.example.org"
     },
     "barcodes": [
       {
@@ -1044,10 +1044,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Massimo",
-      "last_name": "Ferraro",
-      "name": "Massimo Ferraro",
-      "email": "massimo@infoservice.example.org",
+      "first_name": "Daniele",
+      "last_name": "Palumbo",
+      "name": "Daniele Palumbo",
+      "email": "daniele.palumbo@infoservice.example.org",
       "company": "Infoservice S.r.l."
     },
     "barcodes": [
@@ -1109,11 +1109,11 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Igor",
-      "last_name": "Russo",
-      "name": "Igor Russo",
-      "email": "igor.russo@studioservice.example.net",
-      "company": "Studioservice Spa"
+      "first_name": "Umberto",
+      "last_name": "Bernardi",
+      "name": "Umberto Bernardi",
+      "email": "umberto.bernardi@tecnosys.example.com",
+      "company": "Tecnosys Spa"
     },
     "barcodes": [
       {
@@ -1174,10 +1174,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Lucia",
-      "last_name": "Bianchi",
-      "name": "Lucia Bianchi",
-      "email": "lucia.bianchi@linkwork.example.com"
+      "first_name": "Fabio",
+      "last_name": "Di Stefano",
+      "name": "Fabio Di Stefano",
+      "email": "fabio.distefano@netpoint.example.com"
     },
     "barcodes": [
       {
@@ -1236,10 +1236,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Michele",
-      "last_name": "Ceccarelli",
-      "name": "Michele Ceccarelli",
-      "email": "michelececcarelli+eventi@example.net"
+      "first_name": "Giovanni",
+      "last_name": "Ferraro",
+      "name": "Giovanni Ferraro",
+      "email": "giovanni.ferraro+eventi@example.net"
     },
     "barcodes": [
       {
@@ -1298,11 +1298,11 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Franco",
-      "last_name": "Gallo",
-      "name": "Franco Gallo",
-      "email": "ufficio@logicinformatica.example.net",
-      "company": "Logicinformatica Srl"
+      "first_name": "Roberto",
+      "last_name": "Mattei",
+      "name": "Roberto Mattei",
+      "email": "mattei.roberto@omnipoint.example.net",
+      "company": "Omnipoint Srl"
     },
     "barcodes": [
       {
@@ -1363,10 +1363,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "PIER PAOLO",
-      "last_name": "MONTANARI",
-      "name": "PIER PAOLO MONTANARI",
-      "email": "montanari@tecnonet.example.net",
+      "first_name": "SIMONA",
+      "last_name": "TARANTINO",
+      "name": "SIMONA TARANTINO",
+      "email": "simona@tecnonet.example.net",
       "company": "Tecnonet Spa"
     },
     "barcodes": [
@@ -1428,10 +1428,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Monica",
-      "last_name": "Guidi",
-      "name": "Monica Guidi",
-      "email": "commerciale@digitoffice.example.com",
+      "first_name": "Riccardo",
+      "last_name": "Leone",
+      "name": "Riccardo Leone",
+      "email": "riccardo.leone@digitoffice.example.com",
       "company": "Digitoffice S.r.l."
     },
     "barcodes": [
@@ -1496,7 +1496,7 @@
       "first_name": "Q",
       "last_name": "Q",
       "name": "Q Q",
-      "email": "assistenza@digitoffice.example.com",
+      "email": "q@digitoffice.example.com",
       "company": "Digitoffice Spa"
     },
     "barcodes": [
@@ -1558,10 +1558,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Paolo",
-      "last_name": "Zanetti",
-      "name": "Paolo Zanetti",
-      "email": "paolo.zanetti@example.com",
+      "first_name": "Gianni",
+      "last_name": "Martino",
+      "name": "Gianni Martino",
+      "email": "g.martino@example.com",
       "company": "Webgroup"
     },
     "barcodes": [
@@ -1623,10 +1623,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Antonio",
-      "last_name": "De Rosa",
-      "name": "Antonio De Rosa",
-      "email": "a.derosa@studioconsulting.example.org",
+      "first_name": "Daniela",
+      "last_name": "Caruso",
+      "name": "Daniela Caruso",
+      "email": "daniela.caruso@studioconsulting.example.org",
       "company": "Studioconsulting Spa"
     },
     "barcodes": [
@@ -1688,10 +1688,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Renato",
-      "last_name": "Martino",
-      "name": "Renato Martino",
-      "email": "r.martino@logiclab.example.com",
+      "first_name": "Cristina",
+      "last_name": "Costa",
+      "name": "Cristina Costa",
+      "email": "c.costa@logiclab.example.com",
       "company": "Logiclab S.r.l."
     },
     "barcodes": [
@@ -1753,11 +1753,11 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Mattia",
-      "last_name": "Giuliani",
-      "name": "Mattia Giuliani",
-      "email": "francesco.lombardo@web-service.example.com",
-      "company": "Web Service S.r.l."
+      "first_name": "Massimo",
+      "last_name": "Pace",
+      "name": "Massimo Pace",
+      "email": "umberto.giuliani@digitsys.example.net",
+      "company": "Digitsys S.r.l."
     },
     "barcodes": [
       {
@@ -1818,10 +1818,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Edoardo",
-      "last_name": "Greco",
-      "name": "Edoardo Greco",
-      "email": "acquisti@web-service.example.com"
+      "first_name": "Francesco",
+      "last_name": "Basile",
+      "name": "Francesco Basile",
+      "email": "it@digitsys.example.net"
     },
     "barcodes": [
       {
@@ -1880,11 +1880,11 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Alberto",
-      "last_name": "Tosi",
-      "name": "Alberto Tosi",
-      "email": "acquisti@web-service.example.com",
-      "company": "Web Service Snc"
+      "first_name": "Gianni",
+      "last_name": "Costa",
+      "name": "Gianni Costa",
+      "email": "it@digitsys.example.net",
+      "company": "Digitsys Snc"
     },
     "barcodes": [
       {
@@ -1945,11 +1945,11 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Luca",
-      "last_name": "Martinelli",
-      "name": "Luca Martinelli",
-      "email": "acquisti@web-service.example.com",
-      "company": "Web Service Snc"
+      "first_name": "Simone",
+      "last_name": "Piras",
+      "name": "Simone Piras",
+      "email": "it@digitsys.example.net",
+      "company": "Digitsys Snc"
     },
     "barcodes": [
       {
@@ -2010,11 +2010,11 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Enrico",
-      "last_name": "Moretti",
-      "name": "Enrico Moretti",
-      "email": "acquisti@web-service.example.com",
-      "company": "Web Service Spa"
+      "first_name": "Michele",
+      "last_name": "Morelli",
+      "name": "Michele Morelli",
+      "email": "it@digitsys.example.net",
+      "company": "Digitsys Spa"
     },
     "barcodes": [
       {
@@ -2078,7 +2078,7 @@
       "first_name": "Laura",
       "last_name": "Mancini",
       "name": "Laura Mancini",
-      "email": "helpdesk@adriaticapoint.example.net",
+      "email": "l.mancini@adriaticapoint.example.net",
       "company": "Adriaticapoint Spa"
     },
     "barcodes": [
@@ -2140,10 +2140,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Leonardo",
-      "last_name": "Pagani",
-      "name": "Leonardo Pagani",
-      "email": "pagani@reteteam.example.com",
+      "first_name": "Simona",
+      "last_name": "Piras",
+      "name": "Simona Piras",
+      "email": "simona@reteteam.example.com",
       "company": "Reteteam S.r.l."
     },
     "barcodes": [
@@ -2205,10 +2205,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Filippo",
-      "last_name": "Guerra",
-      "name": "Filippo Guerra",
-      "email": "filippo.guerra@deltanet.example.com"
+      "first_name": "Gianluca",
+      "last_name": "Marchi",
+      "name": "Gianluca Marchi",
+      "email": "marchi.gianluca@studio-guidi.example.net"
     },
     "barcodes": [
       {
@@ -2267,11 +2267,11 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Fabio",
-      "last_name": "Venturi",
-      "name": "Fabio Venturi",
-      "email": "fabio@deltanet.example.com",
-      "company": "Deltanet Sas"
+      "first_name": "Giuseppe",
+      "last_name": "La Rosa",
+      "name": "Giuseppe La Rosa",
+      "email": "g.larosa@studio-guidi.example.net",
+      "company": "Studio Guidi Sas"
     },
     "barcodes": [
       {
@@ -2332,10 +2332,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Matteo",
-      "last_name": "Ferri",
-      "name": "Matteo Ferri",
-      "email": "matteo.ferri@studiolab.example.org",
+      "first_name": "Anna",
+      "last_name": "Gatti",
+      "name": "Anna Gatti",
+      "email": "anna.gatti@studiolab.example.org",
       "company": "Studiolab Srl"
     },
     "barcodes": [
@@ -2397,10 +2397,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Giovanni",
-      "last_name": "Neri",
-      "name": "Giovanni Neri",
-      "email": "g.neri@datasolutions.example.com",
+      "first_name": "Massimo",
+      "last_name": "Tarantino",
+      "name": "Massimo Tarantino",
+      "email": "it@datasolutions.example.com",
       "company": "Datasolutions Sas"
     },
     "barcodes": [
@@ -2462,10 +2462,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Ruggero",
-      "last_name": "Marini",
-      "name": "Ruggero Marini",
-      "email": "assistenza@bytesys.example.net"
+      "first_name": "Stefano",
+      "last_name": "Rinaldi",
+      "name": "Stefano Rinaldi",
+      "email": "helpdesk@webconsulting.example.net"
     },
     "barcodes": [
       {
@@ -2524,11 +2524,11 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Alberto",
-      "last_name": "Ruggiero",
-      "name": "Alberto Ruggiero",
-      "email": "alberto.ruggiero@datawork.example.org",
-      "company": "Datawork Sas"
+      "first_name": "Stefano",
+      "last_name": "Bonetti",
+      "name": "Stefano Bonetti",
+      "email": "bonetti@deltaservice.example.net",
+      "company": "Deltaservice Sas"
     },
     "barcodes": [
       {
@@ -2589,11 +2589,11 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Daniele",
-      "last_name": "Lucchesi",
-      "name": "Daniele Lucchesi",
-      "email": "danielelucchesi@webservice.example.com",
-      "company": "Webservice S.r.l."
+      "first_name": "Serena",
+      "last_name": "Rinaldi",
+      "name": "Serena Rinaldi",
+      "email": "serena@netlab.example.net",
+      "company": "Netlab S.r.l."
     },
     "barcodes": [
       {
@@ -2654,10 +2654,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Ruggero",
-      "last_name": "Villa",
-      "name": "Ruggero Villa",
-      "email": "assistenza@digitservice.example.org"
+      "first_name": "Serena",
+      "last_name": "Mariani",
+      "name": "Serena Mariani",
+      "email": "mariani.serena@digitservice.example.org"
     },
     "barcodes": [
       {
@@ -2716,10 +2716,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Emanuele",
-      "last_name": "Negri",
-      "name": "Emanuele Negri",
-      "email": "negri@tecnonet.example.net",
+      "first_name": "Samuele",
+      "last_name": "Fontana",
+      "name": "Samuele Fontana",
+      "email": "samuele.fontana@tecnonet.example.net",
       "company": "Tecnonet S.r.l."
     },
     "barcodes": [
@@ -2781,10 +2781,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Gianni",
-      "last_name": "Lombardi",
-      "name": "Gianni Lombardi",
-      "email": "g.lombardi@sistemiteam.example.org",
+      "first_name": "Gianluca",
+      "last_name": "Palmieri",
+      "name": "Gianluca Palmieri",
+      "email": "helpdesk@sistemiteam.example.org",
       "company": "Sistemiteam Snc"
     },
     "barcodes": [
@@ -2846,10 +2846,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "VALENTINA",
-      "last_name": "MAGNANI",
-      "name": "VALENTINA MAGNANI",
-      "email": "v.magnani@tecnoteam.example.net",
+      "first_name": "FABRIZIO",
+      "last_name": "PALUMBO",
+      "name": "FABRIZIO PALUMBO",
+      "email": "fabrizio@tecnoteam.example.net",
       "company": "Tecnoteam Sas"
     },
     "barcodes": [
@@ -2911,10 +2911,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Simone",
-      "last_name": "Caputo",
-      "name": "Simone Caputo",
-      "email": "simone@tecnoconsulting.example.net"
+      "first_name": "Daniele",
+      "last_name": "Bonfanti",
+      "name": "Daniele Bonfanti",
+      "email": "d.bonfanti@tecnoconsulting.example.net"
     },
     "barcodes": [
       {
@@ -2973,10 +2973,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Massimo",
+      "first_name": "Mattia",
       "last_name": "Dell’Orto",
-      "name": "Massimo Dell’Orto",
-      "email": "massimo@smartnet.example.org",
+      "name": "Mattia Dell’Orto",
+      "email": "mattia.dellorto@smartnet.example.org",
       "company": "Smartnet S.r.l."
     },
     "barcodes": [
@@ -3038,10 +3038,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Omar",
-      "last_name": "Orlando",
-      "name": "Omar Orlando",
-      "email": "orlando@centropoint.example.com",
+      "first_name": "Walter",
+      "last_name": "Sorrentino",
+      "name": "Walter Sorrentino",
+      "email": "walter.sorrentino@centropoint.example.com",
       "company": "Centropoint Sas"
     },
     "barcodes": [
@@ -3103,10 +3103,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Silvia",
-      "last_name": "Brambilla",
-      "name": "Silvia Brambilla",
-      "email": "amministrazione@alfaservice.example.org",
+      "first_name": "Veronica",
+      "last_name": "Benedetti",
+      "name": "Veronica Benedetti",
+      "email": "veronica@alfaservice.example.org",
       "company": "Alfaservice"
     },
     "barcodes": [
@@ -3168,10 +3168,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Emanuele",
-      "last_name": "Paoletti",
-      "name": "Emanuele Paoletti",
-      "email": "emanuele.paoletti@cloudnet.example.com",
+      "first_name": "Fabrizio",
+      "last_name": "Serra",
+      "name": "Fabrizio Serra",
+      "email": "assistenza@cloudnet.example.com",
       "company": "Cloudnet Sas"
     },
     "barcodes": [
@@ -3233,11 +3233,11 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Riccardo",
-      "last_name": "Zanetti",
-      "name": "Riccardo Zanetti",
-      "email": "assistenza@bytesys.example.net",
-      "company": "Bytesys Snc"
+      "first_name": "Gian Marco",
+      "last_name": "Rossetti",
+      "name": "Gian Marco Rossetti",
+      "email": "helpdesk@webconsulting.example.net",
+      "company": "Webconsulting Snc"
     },
     "barcodes": [
       {
@@ -3298,10 +3298,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "OMAR",
-      "last_name": "BRAMBILLA",
-      "name": "OMAR BRAMBILLA",
-      "email": "ufficio@serverinformatica.example.net",
+      "first_name": "LEONARDO",
+      "last_name": "ZANETTI",
+      "name": "LEONARDO ZANETTI",
+      "email": "zanetti@serverinformatica.example.net",
       "company": "Serverinformatica Srl"
     },
     "barcodes": [
@@ -3363,10 +3363,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Mattia",
-      "last_name": "Monti",
-      "name": "Mattia Monti",
-      "email": "m.monti@studioteam.example.com",
+      "first_name": "Alessandro",
+      "last_name": "Lombardo",
+      "name": "Alessandro Lombardo",
+      "email": "alessandro.lombardo@studioteam.example.com",
       "company": "Studioteam Sas"
     },
     "barcodes": [
@@ -3428,10 +3428,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Maria Grazia",
-      "last_name": "Bruno",
-      "name": "Maria Grazia Bruno",
-      "email": "mariagrazia.bruno@tecnoteam.example.net"
+      "first_name": "Ivan",
+      "last_name": "Coppola",
+      "name": "Ivan Coppola",
+      "email": "coppola@tecnoteam.example.net"
     },
     "barcodes": [
       {
@@ -3490,10 +3490,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "DANIELE",
-      "last_name": "MARINI",
-      "name": "DANIELE MARINI",
-      "email": "daniele@puntonet.example.net"
+      "first_name": "LEONARDO",
+      "last_name": "COSTA",
+      "name": "LEONARDO COSTA",
+      "email": "leonardo.costa@puntonet.example.net"
     },
     "barcodes": [
       {
@@ -3552,10 +3552,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Diego",
-      "last_name": "Conti",
-      "name": "Diego Conti",
-      "email": "diego.conti@alfainformatica.example.org",
+      "first_name": "Federica",
+      "last_name": "Giuliani",
+      "name": "Federica Giuliani",
+      "email": "federicagiuliani@alfainformatica.example.org",
       "company": "Alfainformatica"
     },
     "barcodes": [
@@ -3617,10 +3617,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Francesca",
-      "last_name": "Palumbo",
-      "name": "Francesca Palumbo",
-      "email": "francescapalumbo@infooffice.example.net",
+      "first_name": "Ivan",
+      "last_name": "Parisi",
+      "name": "Ivan Parisi",
+      "email": "parisi.ivan@infooffice.example.net",
       "company": "Infooffice Spa"
     },
     "barcodes": [
@@ -3682,10 +3682,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Federico",
+      "first_name": "Omar",
       "last_name": "D'Amico",
-      "name": "Federico D'Amico",
-      "email": "federico.damico@example.com",
+      "name": "Omar D'Amico",
+      "email": "omar.damico@example.com",
       "company": "Deltagroup Spa"
     },
     "barcodes": [
@@ -3747,10 +3747,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Valerio",
-      "last_name": "Russo",
-      "name": "Valerio Russo",
-      "email": "valerio.russo@studio-ruggiero.example.net",
+      "first_name": "Marta",
+      "last_name": "Bruno",
+      "name": "Marta Bruno",
+      "email": "marta.bruno@studio-ruggiero.example.net",
       "company": "Studio Ruggiero Sas"
     },
     "barcodes": [
@@ -3812,10 +3812,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Valerio",
-      "last_name": "Russo",
-      "name": "Valerio Russo",
-      "email": "valerio.russo@studio-ruggiero.example.net",
+      "first_name": "Marta",
+      "last_name": "Bruno",
+      "name": "Marta Bruno",
+      "email": "marta.bruno@studio-ruggiero.example.net",
       "company": "Studio Ruggiero Srl"
     },
     "barcodes": [
@@ -3877,10 +3877,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Valerio",
-      "last_name": "Russo",
-      "name": "Valerio Russo",
-      "email": "valerio.russo@studio-ruggiero.example.net",
+      "first_name": "Marta",
+      "last_name": "Bruno",
+      "name": "Marta Bruno",
+      "email": "marta.bruno@studio-ruggiero.example.net",
       "company": "Studio Ruggiero Sas"
     },
     "barcodes": [
@@ -3942,10 +3942,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Valerio",
-      "last_name": "Russo",
-      "name": "Valerio Russo",
-      "email": "valerio.russo@studio-ruggiero.example.net"
+      "first_name": "Marta",
+      "last_name": "Bruno",
+      "name": "Marta Bruno",
+      "email": "marta.bruno@studio-ruggiero.example.net"
     },
     "barcodes": [
       {
@@ -4004,11 +4004,11 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Walter",
-      "last_name": "De Rosa",
-      "name": "Walter De Rosa",
-      "email": "walter@logicit.example.com",
-      "company": "Logicit Srl"
+      "first_name": "Gian Marco",
+      "last_name": "Negri",
+      "name": "Gian Marco Negri",
+      "email": "gianmarco.negri@deltalab.example.org",
+      "company": "Deltalab Srl"
     },
     "barcodes": [
       {
@@ -4069,11 +4069,11 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Simone",
-      "last_name": "Sorrentino",
-      "name": "Simone Sorrentino",
-      "email": "assistenza@bytesys.example.net",
-      "company": "Bytesys Snc"
+      "first_name": "Giorgio",
+      "last_name": "Fontana",
+      "name": "Giorgio Fontana",
+      "email": "helpdesk@webconsulting.example.net",
+      "company": "Webconsulting Snc"
     },
     "barcodes": [
       {
@@ -4134,10 +4134,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "GIANNI",
-      "last_name": "ROTA",
-      "name": "GIANNI ROTA",
-      "email": "gianni.rota@adriaticainformatica.example.net",
+      "first_name": "TOMMASO",
+      "last_name": "FERRARI",
+      "name": "TOMMASO FERRARI",
+      "email": "tommaso@adriaticainformatica.example.net",
       "company": "Adriaticainformatica Sas"
     },
     "barcodes": [
@@ -4199,10 +4199,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Elena",
+      "first_name": "Ruggero",
       "last_name": "Cantù",
-      "name": "Elena Cantù",
-      "email": "cantu@smartwork.example.org",
+      "name": "Ruggero Cantù",
+      "email": "ruggero@smartwork.example.org",
       "company": "Smartwork Sas"
     },
     "barcodes": [
@@ -4264,10 +4264,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Paola",
-      "last_name": "Lucchesi",
-      "name": "Paola Lucchesi",
-      "email": "lucchesi@reteit.example.net",
+      "first_name": "Michele",
+      "last_name": "Caputo",
+      "name": "Michele Caputo",
+      "email": "michele.caputo@reteit.example.net",
       "company": "Reteit Snc"
     },
     "barcodes": [
@@ -4329,10 +4329,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Massimo",
-      "last_name": "Leone",
-      "name": "Massimo Leone",
-      "email": "leone@smartit.example.com",
+      "first_name": "Riccardo",
+      "last_name": "Bonfanti",
+      "name": "Riccardo Bonfanti",
+      "email": "r.bonfanti@smartit.example.com",
       "company": "Smartit"
     },
     "barcodes": [
@@ -4394,10 +4394,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "ELISABETTA",
-      "last_name": "CONTI",
-      "name": "ELISABETTA CONTI",
-      "email": "elisabetta.conti@datasys.example.com"
+      "first_name": "VINCENZO",
+      "last_name": "RINALDI",
+      "name": "VINCENZO RINALDI",
+      "email": "info@datasys.example.com"
     },
     "barcodes": [
       {
@@ -4456,10 +4456,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Fabrizio",
-      "last_name": "Gallo",
-      "name": "Fabrizio Gallo",
-      "email": "fabrizio@studiogroup.example.org"
+      "first_name": "Alessia",
+      "last_name": "Messina",
+      "name": "Alessia Messina",
+      "email": "tecnico@deltanet.example.com"
     },
     "barcodes": [
       {
@@ -4518,10 +4518,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Walter",
-      "last_name": "Caputo",
-      "name": "Walter Caputo",
-      "email": "walter@digitlab.example.org",
+      "first_name": "Cristiano",
+      "last_name": "Pellegrini",
+      "name": "Cristiano Pellegrini",
+      "email": "c.pellegrini@digitlab.example.org",
       "company": "Digitlab Sas"
     },
     "barcodes": [
@@ -4583,10 +4583,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Umberto",
-      "last_name": "Pagano",
-      "name": "Umberto Pagano",
-      "email": "pagano@serverpoint.example.org",
+      "first_name": "Loris",
+      "last_name": "Cavalli",
+      "name": "Loris Cavalli",
+      "email": "amministrazione@serverpoint.example.org",
       "company": "Serverpoint S.r.l."
     },
     "barcodes": [
@@ -4648,10 +4648,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Claudio",
-      "last_name": "Grasso",
-      "name": "Claudio Grasso",
-      "email": "claudio.grasso70@example.com",
+      "first_name": "Giovanni",
+      "last_name": "Russo",
+      "name": "Giovanni Russo",
+      "email": "giovanni.russo70@example.com",
       "company": "Linktech Sas"
     },
     "barcodes": [
@@ -4713,10 +4713,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Michele",
-      "last_name": "Morelli",
-      "name": "Michele Morelli",
-      "email": "morelli@logicwork.example.net",
+      "first_name": "Diego",
+      "last_name": "Mazza",
+      "name": "Diego Mazza",
+      "email": "diego.mazza@logicwork.example.net",
       "company": "Logicwork Snc"
     },
     "barcodes": [
@@ -4778,10 +4778,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "DAVIDE",
-      "last_name": "LOMBARDO",
-      "name": "DAVIDE LOMBARDO",
-      "email": "davide.lombardo@netteam.example.net",
+      "first_name": "GIORGIO",
+      "last_name": "VITALE",
+      "name": "GIORGIO VITALE",
+      "email": "giorgio.vitale@netteam.example.net",
       "company": "Netteam Spa"
     },
     "barcodes": [
@@ -4843,10 +4843,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Francesco",
-      "last_name": "Mazza",
-      "name": "Francesco Mazza",
-      "email": "francesco.mazza@netservice.example.net ",
+      "first_name": "Mirko",
+      "last_name": "Bassi",
+      "name": "Mirko Bassi",
+      "email": "m.bassi@netservice.example.net ",
       "company": "Netservice Srl"
     },
     "barcodes": [
@@ -4909,9 +4909,9 @@
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
       "first_name": "Niccolò",
-      "last_name": "Galli",
-      "name": "Niccolò Galli",
-      "email": "niccolo.galli@tecnonet.example.net",
+      "last_name": "Greco",
+      "name": "Niccolò Greco",
+      "email": "n.greco@tecnonet.example.net",
       "company": "Tecnonet Srl"
     },
     "barcodes": [
@@ -4973,10 +4973,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Umberto",
-      "last_name": "Pagani",
-      "name": "Umberto Pagani",
-      "email": "umberto.pagani@sistemisys.example.org",
+      "first_name": "Franco",
+      "last_name": "Rocchi",
+      "name": "Franco Rocchi",
+      "email": "franco@sistemisys.example.org",
       "company": "Sistemisys S.r.l."
     },
     "barcodes": [
@@ -5038,10 +5038,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Valerio",
-      "last_name": "Silvestri",
-      "name": "Valerio Silvestri",
-      "email": "valerio.silvestri@sistemisys.example.org",
+      "first_name": "Stefano",
+      "last_name": "Pellegrini",
+      "name": "Stefano Pellegrini",
+      "email": "pellegrini@sistemisys.example.org",
       "company": "Sistemisys Spa"
     },
     "barcodes": [
@@ -5103,11 +5103,11 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Igor",
-      "last_name": "Russo",
-      "name": "Igor Russo",
-      "email": "igor.russo@studioservice.example.net",
-      "company": "Studioservice Sas"
+      "first_name": "Umberto",
+      "last_name": "Bernardi",
+      "name": "Umberto Bernardi",
+      "email": "umberto.bernardi@tecnosys.example.com",
+      "company": "Tecnosys Sas"
     },
     "barcodes": [
       {
@@ -5168,10 +5168,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Cristina",
-      "last_name": "Longo",
-      "name": "Cristina Longo",
-      "email": "cristina.longo@example.net"
+      "first_name": "Manuel",
+      "last_name": "Marchetti",
+      "name": "Manuel Marchetti",
+      "email": "manuel.marchetti@example.net"
     },
     "barcodes": [
       {
@@ -5230,10 +5230,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Daniela",
-      "last_name": "Battaglia",
-      "name": "Daniela Battaglia",
-      "email": "daniela@omnitech.example.com",
+      "first_name": "Mirko",
+      "last_name": "Parisi",
+      "name": "Mirko Parisi",
+      "email": "mirko@omnitech.example.com",
       "company": "Omnitech S.r.l."
     },
     "barcodes": [
@@ -5298,7 +5298,7 @@
       "first_name": "Q",
       "last_name": "Q",
       "name": "Q Q",
-      "email": "tecnico@serverservice.example.com",
+      "email": "q.q@serverservice.example.com",
       "company": "Serverservice Sas"
     },
     "barcodes": [
@@ -5360,10 +5360,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Ruggero",
-      "last_name": "Longo",
-      "name": "Ruggero Longo",
-      "email": "ruggero.longo@tecnoinformatica.example.com",
+      "first_name": "Irene",
+      "last_name": "Esposito",
+      "name": "Irene Esposito",
+      "email": "i.esposito@tecnoinformatica.example.com",
       "company": "Tecnoinformatica Snc"
     },
     "barcodes": [
@@ -5425,11 +5425,11 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Valerio",
-      "last_name": "Riva",
-      "name": "Valerio Riva",
-      "email": "supporto@centroconsulting.example.org",
-      "company": "Centroconsulting Sas"
+      "first_name": "Alessia",
+      "last_name": "Carbone",
+      "name": "Alessia Carbone",
+      "email": "commerciale@serverconsulting.example.com",
+      "company": "Serverconsulting Sas"
     },
     "barcodes": [
       {
@@ -5490,10 +5490,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Antonio",
-      "last_name": "Cattaneo",
-      "name": "Antonio Cattaneo",
-      "email": "supporto@centroconsulting.example.org"
+      "first_name": "Lorenzo",
+      "last_name": "Zanella",
+      "name": "Lorenzo Zanella",
+      "email": "commerciale@serverconsulting.example.com"
     },
     "barcodes": [
       {
@@ -5552,10 +5552,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Claudio",
-      "last_name": "Sanna",
-      "name": "Claudio Sanna",
-      "email": "claudio.sanna85@example.net",
+      "first_name": "Diego",
+      "last_name": "Marchetti",
+      "name": "Diego Marchetti",
+      "email": "diego.marchetti85@example.net",
       "company": "Datapoint Snc"
     },
     "barcodes": [
@@ -5617,10 +5617,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Fabrizio",
-      "last_name": "Palumbo",
-      "name": "Fabrizio Palumbo",
-      "email": "fabrizio@studiosolutions.example.com",
+      "first_name": "Giovanni",
+      "last_name": "Guidi",
+      "name": "Giovanni Guidi",
+      "email": "assistenza@studiosolutions.example.com",
       "company": "Studiosolutions Sas"
     },
     "barcodes": [
@@ -5682,10 +5682,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Fabio",
-      "last_name": "Rocchi",
-      "name": "Fabio Rocchi",
-      "email": "fabio.rocchi@omnitech.example.com",
+      "first_name": "Valerio",
+      "last_name": "Bonfanti",
+      "name": "Valerio Bonfanti",
+      "email": "it@omnitech.example.com",
       "company": "Omnitech Sas"
     },
     "barcodes": [
@@ -5747,11 +5747,11 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Irene",
-      "last_name": "Testa",
-      "name": "Irene Testa",
-      "email": "irene.testa@linklab.example.com",
-      "company": "Linklab Srl"
+      "first_name": "Elisabetta",
+      "last_name": "Monti",
+      "name": "Elisabetta Monti",
+      "email": "elisabetta@alfaconsulting.example.net",
+      "company": "Alfaconsulting Srl"
     },
     "barcodes": [
       {
@@ -5812,10 +5812,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Cristina",
-      "last_name": "Ferretti",
-      "name": "Cristina Ferretti",
-      "email": "cristina.ferretti@example.com",
+      "first_name": "Raffaele",
+      "last_name": "Rizzi",
+      "name": "Raffaele Rizzi",
+      "email": "raffaelerizzi@example.com",
       "company": "Omnigroup"
     },
     "barcodes": [
@@ -5880,7 +5880,7 @@
       "first_name": "j",
       "last_name": "w",
       "name": "j w",
-      "email": "jw@example.com",
+      "email": "j.w@example.com",
       "company": "Linksolutions Snc"
     },
     "barcodes": [
@@ -5942,10 +5942,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Andrea",
-      "last_name": "Martino",
-      "name": "Andrea Martino",
-      "email": "martino@adriaticawork.example.net",
+      "first_name": "Erica",
+      "last_name": "Barone",
+      "name": "Erica Barone",
+      "email": "erica.barone@adriaticawork.example.net",
       "company": "Adriaticawork Srl"
     },
     "barcodes": [
@@ -6007,10 +6007,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Fabio",
-      "last_name": "Ferraro",
-      "name": "Fabio Ferraro",
-      "email": "ferraro@smartsys.example.net",
+      "first_name": "Samuele",
+      "last_name": "Milani",
+      "name": "Samuele Milani",
+      "email": "samuele.milani@smartsys.example.net",
       "company": "Smartsys Spa"
     },
     "barcodes": [
@@ -6072,10 +6072,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Umberto ",
-      "last_name": "Bassi",
-      "name": "Umberto  Bassi",
-      "email": "supporto@omniit.example.com",
+      "first_name": "Pier Paolo ",
+      "last_name": "Rota",
+      "name": "Pier Paolo  Rota",
+      "email": "pierpaolo@omniit.example.com",
       "company": "Omniit S.r.l."
     },
     "barcodes": [
@@ -6137,10 +6137,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "gian marco",
-      "last_name": "leone",
-      "name": "gian marco leone",
-      "email": "gianmarco.leone@example.net",
+      "first_name": "federico",
+      "last_name": "parisi",
+      "name": "federico parisi",
+      "email": "federico.parisi@example.net",
       "company": "Webwork S.r.l."
     },
     "barcodes": [
@@ -6202,11 +6202,11 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Marta",
-      "last_name": "De Santis",
-      "name": "Marta De Santis",
-      "email": "marta.desantis@server-team.example.net",
-      "company": "Server Team Srl"
+      "first_name": "Ruggero",
+      "last_name": "Bonfanti",
+      "name": "Ruggero Bonfanti",
+      "email": "ruggero.bonfanti@sistemioffice.example.com",
+      "company": "Sistemioffice Srl"
     },
     "barcodes": [
       {
@@ -6267,11 +6267,11 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Marta",
-      "last_name": "De Santis",
-      "name": "Marta De Santis",
-      "email": "marta.desantis@server-team.example.net",
-      "company": "Server Team Sas"
+      "first_name": "Ruggero",
+      "last_name": "Bonfanti",
+      "name": "Ruggero Bonfanti",
+      "email": "ruggero.bonfanti@sistemioffice.example.com",
+      "company": "Sistemioffice Sas"
     },
     "barcodes": [
       {
@@ -6332,10 +6332,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Igor",
-      "last_name": "Rossi",
-      "name": "Igor Rossi",
-      "email": "igor.rossi@alfasys.example.net",
+      "first_name": "Simona",
+      "last_name": "Valenti",
+      "name": "Simona Valenti",
+      "email": "simona.valenti@alfasys.example.net",
       "company": "Alfasys Sas"
     },
     "barcodes": [
@@ -6462,10 +6462,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Giorgio",
-      "last_name": "Gallo",
-      "name": "Giorgio Gallo",
-      "email": "giorgio.gallo@studiooffice.example.net",
+      "first_name": "Sara",
+      "last_name": "Lombardo",
+      "name": "Sara Lombardo",
+      "email": "sara.lombardo@studiooffice.example.net",
       "company": "Studiooffice Sas"
     },
     "barcodes": [
@@ -6527,10 +6527,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Lorenzo",
-      "last_name": "Pellegrino",
-      "name": "Lorenzo Pellegrino",
-      "email": "lorenzo.pellegrino@studiooffice.example.net",
+      "first_name": "Samuele",
+      "last_name": "Rizzi",
+      "name": "Samuele Rizzi",
+      "email": "info@studiooffice.example.net",
       "company": "Studiooffice"
     },
     "barcodes": [
@@ -6592,10 +6592,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Raffaele",
-      "last_name": "Pozzi",
-      "name": "Raffaele Pozzi",
-      "email": "raffaele.pozzi@example.com",
+      "first_name": "Nicola",
+      "last_name": "Palmieri",
+      "name": "Nicola Palmieri",
+      "email": "nicola.palmieri@example.com",
       "company": "Bytetech Srl"
     },
     "barcodes": [
@@ -6657,10 +6657,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Stefano",
-      "last_name": "Rinaldi",
-      "name": "Stefano Rinaldi",
-      "email": "commerciale@logicwork.example.net"
+      "first_name": "Sara",
+      "last_name": "Marino",
+      "name": "Sara Marino",
+      "email": "sara.marino@logicwork.example.net"
     },
     "barcodes": [
       {
@@ -6719,10 +6719,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Diego",
-      "last_name": "Sanna",
-      "name": "Diego Sanna",
-      "email": "diego.sanna@microteam.example.org"
+      "first_name": "Marta",
+      "last_name": "Basile",
+      "name": "Marta Basile",
+      "email": "basile@microteam.example.org"
     },
     "barcodes": [
       {
@@ -6781,11 +6781,11 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Renato",
-      "last_name": "Romano",
-      "name": "Renato Romano",
-      "email": "info@bytepoint.example.net",
-      "company": "Bytepoint Snc"
+      "first_name": "Roberto",
+      "last_name": "Colombo",
+      "name": "Roberto Colombo",
+      "email": "assistenza@adriaticasys.example.com",
+      "company": "Adriaticasys Snc"
     },
     "barcodes": [
       {
@@ -6846,10 +6846,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Claudio",
-      "last_name": "Rossi",
-      "name": "Claudio Rossi",
-      "email": "claudio@netsolutions.example.org",
+      "first_name": "Ettore",
+      "last_name": "Tosi",
+      "name": "Ettore Tosi",
+      "email": "ettoretosi@netsolutions.example.org",
       "company": "Netsolutions Spa"
     },
     "barcodes": [
@@ -6911,10 +6911,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Fabrizio",
-      "last_name": "Longo",
-      "name": "Fabrizio Longo",
-      "email": "fabriziolongo@example.org"
+      "first_name": "Igor",
+      "last_name": "Sartori",
+      "name": "Igor Sartori",
+      "email": "igor.sartori@example.org"
     },
     "barcodes": [
       {
@@ -6973,10 +6973,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Roberto",
-      "last_name": "Rizzo",
-      "name": "Roberto Rizzo",
-      "email": "roberto.rizzo@netsolutions.example.org",
+      "first_name": "Francesco",
+      "last_name": "Rossi",
+      "name": "Francesco Rossi",
+      "email": "f.rossi@netsolutions.example.org",
       "company": "Netsolutions Sas"
     },
     "barcodes": [
@@ -7038,10 +7038,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Renato",
-      "last_name": "Grasso",
-      "name": "Renato Grasso",
-      "email": "r.grasso@netsolutions.example.org",
+      "first_name": "Manuel",
+      "last_name": "Palmieri",
+      "name": "Manuel Palmieri",
+      "email": "manuel.palmieri@netsolutions.example.org",
       "company": "Netsolutions Spa"
     },
     "barcodes": [
@@ -7103,10 +7103,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Pier Paolo",
-      "last_name": "Bertoni",
-      "name": "Pier Paolo Bertoni",
-      "email": "tecnico@logicconsulting.example.org",
+      "first_name": "Gianni",
+      "last_name": "Piras",
+      "name": "Gianni Piras",
+      "email": "ufficio@logicconsulting.example.org",
       "company": "Logicconsulting Spa"
     },
     "barcodes": [
@@ -7168,10 +7168,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Giuseppe",
-      "last_name": "Romano",
-      "name": "Giuseppe Romano",
-      "email": "giuseppe@centroservice.example.net",
+      "first_name": "Davide",
+      "last_name": "Bruno",
+      "name": "Davide Bruno",
+      "email": "davide.bruno@centroservice.example.net",
       "company": "Centroservice Srl"
     },
     "barcodes": [
@@ -7233,10 +7233,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Samuele",
-      "last_name": "Fontana",
-      "name": "Samuele Fontana",
-      "email": "s.fontana73@example.com",
+      "first_name": "Matteo",
+      "last_name": "Palumbo",
+      "name": "Matteo Palumbo",
+      "email": "matteo.palumbo73@example.com",
       "company": "Tecnosys Snc"
     },
     "barcodes": [
@@ -7298,11 +7298,11 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Lucia",
-      "last_name": "Bianchi",
-      "name": "Lucia Bianchi",
-      "email": "lucia.bianchi@linkwork.example.com",
-      "company": "Linkwork S.r.l."
+      "first_name": "Fabio",
+      "last_name": "Di Stefano",
+      "name": "Fabio Di Stefano",
+      "email": "fabio.distefano@netpoint.example.com",
+      "company": "Netpoint S.r.l."
     },
     "barcodes": [
       {
@@ -7363,10 +7363,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Dario",
-      "last_name": "Martinelli",
-      "name": "Dario Martinelli",
-      "email": "dario.martinelli@datasolutions.example.com",
+      "first_name": "Enrico",
+      "last_name": "Messina",
+      "name": "Enrico Messina",
+      "email": "enrico.messina@datasolutions.example.com",
       "company": "Datasolutions S.r.l."
     },
     "barcodes": [
@@ -7428,11 +7428,11 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Lucia",
-      "last_name": "Bianchi",
-      "name": "Lucia Bianchi",
-      "email": "LUCIA.BIANCHI@linkwork.example.com",
-      "company": "Linkwork S.r.l."
+      "first_name": "Fabio",
+      "last_name": "Di Stefano",
+      "name": "Fabio Di Stefano",
+      "email": "FABIO.DISTEFANO@netpoint.example.com",
+      "company": "Netpoint S.r.l."
     },
     "barcodes": [
       {
@@ -7493,10 +7493,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "anna maria",
-      "last_name": "costa",
-      "name": "anna maria costa",
-      "email": "a.costa@logicwork.example.net",
+      "first_name": "gianni",
+      "last_name": "russo",
+      "name": "gianni russo",
+      "email": "gianni.russo@logicwork.example.net",
       "company": "Logicwork Snc"
     },
     "barcodes": [
@@ -7558,10 +7558,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Franco",
-      "last_name": "Venturi",
-      "name": "Franco Venturi",
-      "email": "franco.venturi@example.net",
+      "first_name": "Edoardo",
+      "last_name": "Conte",
+      "name": "Edoardo Conte",
+      "email": "edoardo.conte@example.net",
       "company": "Cloudwork Spa"
     },
     "barcodes": [
@@ -7623,10 +7623,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Walter",
-      "last_name": "De Rosa",
-      "name": "Walter De Rosa",
-      "email": "walter@logicit.example.com"
+      "first_name": "Gian Marco",
+      "last_name": "Negri",
+      "name": "Gian Marco Negri",
+      "email": "gianmarco.negri@deltalab.example.org"
     },
     "barcodes": [
       {
@@ -7685,10 +7685,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Loris",
+      "first_name": "Umberto",
       "last_name": "De Luca",
-      "name": "Loris De Luca",
-      "email": "loris@studio-riva.example.net",
+      "name": "Umberto De Luca",
+      "email": "segreteria@studio-riva.example.net",
       "company": "Studio Riva Sas"
     },
     "barcodes": [
@@ -7750,10 +7750,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Massimo",
-      "last_name": "Mattei",
-      "name": "Massimo Mattei",
-      "email": "massimo.mattei86@example.com",
+      "first_name": "Daniele",
+      "last_name": "Valentini",
+      "name": "Daniele Valentini",
+      "email": "daniele.valentini86@example.com",
       "company": "Deltateam Srl"
     },
     "barcodes": [
@@ -7815,10 +7815,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Manuel",
+      "first_name": "Renato",
       "last_name": "Vitale Ferretti",
-      "name": "Manuel Vitale Ferretti",
-      "email": "m.vitaleferretti@logictech.example.net"
+      "name": "Renato Vitale Ferretti",
+      "email": "renato.vitaleferretti@logictech.example.net"
     },
     "barcodes": [
       {
@@ -7877,10 +7877,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Ivan",
-      "last_name": "Martini",
-      "name": "Ivan Martini",
-      "email": "ivan@logicconsulting.example.org"
+      "first_name": "Manuel",
+      "last_name": "Milani",
+      "name": "Manuel Milani",
+      "email": "m.milani@logicconsulting.example.org"
     },
     "barcodes": [
       {
@@ -7939,10 +7939,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Manuel",
-      "last_name": "Ferrara",
-      "name": "Manuel Ferrara",
-      "email": "acquisti@logicconsulting.example.org",
+      "first_name": "Antonio",
+      "last_name": "Cattaneo",
+      "name": "Antonio Cattaneo",
+      "email": "antonio@logicconsulting.example.org",
       "company": "Logicconsulting Srl"
     },
     "barcodes": [
@@ -8004,10 +8004,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Mattia",
-      "last_name": "Valentini",
-      "name": "Mattia Valentini",
-      "email": "valentini@serverit.example.net"
+      "first_name": "Franco",
+      "last_name": "Riva",
+      "name": "Franco Riva",
+      "email": "f.riva@serverit.example.net"
     },
     "barcodes": [
       {
@@ -8066,10 +8066,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Serena",
-      "last_name": "Martino",
-      "name": "Serena Martino",
-      "email": "serena@serverpoint.example.org",
+      "first_name": "Massimo",
+      "last_name": "Neri",
+      "name": "Massimo Neri",
+      "email": "info@serverpoint.example.org",
       "company": "Serverpoint S.r.l."
     },
     "barcodes": [
@@ -8131,10 +8131,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Andrea",
-      "last_name": "Ferretti",
-      "name": "Andrea Ferretti",
-      "email": "andrea.ferretti@reteoffice.example.com",
+      "first_name": "Stefano",
+      "last_name": "Giuliani",
+      "name": "Stefano Giuliani",
+      "email": "stefano.giuliani@reteoffice.example.com",
       "company": "Reteoffice Srl"
     },
     "barcodes": [
@@ -8196,10 +8196,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "sara",
-      "last_name": "bassi",
-      "name": "sara bassi",
-      "email": "Bassi@cloudservice.example.net",
+      "first_name": "franco",
+      "last_name": "de santis",
+      "name": "franco de santis",
+      "email": "Franco@cloudservice.example.net",
       "company": "Cloudservice"
     },
     "barcodes": [
@@ -8323,10 +8323,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "omar",
-      "last_name": "conte",
-      "name": "omar conte",
-      "email": "omar.conte@digitlab.example.org"
+      "first_name": "ivan",
+      "last_name": "martini",
+      "name": "ivan martini",
+      "email": "ivan@digitlab.example.org"
     },
     "barcodes": [
       {
@@ -8385,10 +8385,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Giuseppe",
-      "last_name": "Mazza",
-      "name": "Giuseppe Mazza",
-      "email": "giuseppe.mazza@alfasys.example.net",
+      "first_name": "Manuel",
+      "last_name": "Vitale",
+      "name": "Manuel Vitale",
+      "email": "manuel@alfasys.example.net",
       "company": "Alfasys S.r.l."
     },
     "barcodes": [
@@ -8450,10 +8450,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Enrico",
-      "last_name": "Silvestri",
-      "name": "Enrico Silvestri",
-      "email": "it@logiclab.example.com",
+      "first_name": "Mirko",
+      "last_name": "Giuliani",
+      "name": "Mirko Giuliani",
+      "email": "mirko@logiclab.example.com",
       "company": "Logiclab Srl"
     },
     "barcodes": [
@@ -8515,11 +8515,11 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Erica",
-      "last_name": "Benedetti",
-      "name": "Erica Benedetti",
-      "email": "benedetti@deltateam.example.com",
-      "company": "Deltateam"
+      "first_name": "Elisabetta",
+      "last_name": "Milani",
+      "name": "Elisabetta Milani",
+      "email": "milani@centrosys.example.com",
+      "company": "Centrosys"
     },
     "barcodes": [
       {
@@ -8580,10 +8580,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Sergio",
-      "last_name": "Vitali",
-      "name": "Sergio Vitali",
-      "email": "sergio.vitali@cloudsys.example.org"
+      "first_name": "Laura",
+      "last_name": "Grasso",
+      "name": "Laura Grasso",
+      "email": "laura.grasso@cloudsys.example.org"
     },
     "barcodes": [
       {
@@ -8642,10 +8642,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Sergio",
-      "last_name": "Vitali",
-      "name": "Sergio Vitali",
-      "email": "sergio.vitali@cloudsys.example.org",
+      "first_name": "Laura",
+      "last_name": "Grasso",
+      "name": "Laura Grasso",
+      "email": "laura.grasso@cloudsys.example.org",
       "company": "Cloudsys Snc"
     },
     "barcodes": [
@@ -8707,10 +8707,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Sergio",
-      "last_name": "Vitali",
-      "name": "Sergio Vitali",
-      "email": "sergio.vitali@cloudsys.example.org",
+      "first_name": "Laura",
+      "last_name": "Grasso",
+      "name": "Laura Grasso",
+      "email": "laura.grasso@cloudsys.example.org",
       "company": "Cloudsys Snc"
     },
     "barcodes": [
@@ -8772,10 +8772,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Sergio",
-      "last_name": "Vitali",
-      "name": "Sergio Vitali",
-      "email": "sergio.vitali@cloudsys.example.org",
+      "first_name": "Laura",
+      "last_name": "Grasso",
+      "name": "Laura Grasso",
+      "email": "laura.grasso@cloudsys.example.org",
       "company": "Cloudsys Sas"
     },
     "barcodes": [
@@ -8837,10 +8837,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Sergio",
-      "last_name": "Vitali",
-      "name": "Sergio Vitali",
-      "email": "sergio.vitali@cloudsys.example.org"
+      "first_name": "Laura",
+      "last_name": "Grasso",
+      "name": "Laura Grasso",
+      "email": "laura.grasso@cloudsys.example.org"
     },
     "barcodes": [
       {
@@ -8899,10 +8899,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Sergio",
-      "last_name": "Vitali",
-      "name": "Sergio Vitali",
-      "email": "sergio.vitali@cloudsys.example.org",
+      "first_name": "Laura",
+      "last_name": "Grasso",
+      "name": "Laura Grasso",
+      "email": "laura.grasso@cloudsys.example.org",
       "company": "Cloudsys Snc"
     },
     "barcodes": [
@@ -8964,11 +8964,11 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Fabio",
-      "last_name": "Venturi",
-      "name": "Fabio Venturi",
-      "email": "fabio@deltanet.example.com",
-      "company": "Deltanet Spa"
+      "first_name": "Giuseppe",
+      "last_name": "La Rosa",
+      "name": "Giuseppe La Rosa",
+      "email": "g.larosa@studio-guidi.example.net",
+      "company": "Studio Guidi Spa"
     },
     "barcodes": [
       {
@@ -9029,10 +9029,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Fabrizio",
-      "last_name": "Riva",
-      "name": "Fabrizio Riva",
-      "email": "f.riva@sistemipoint.example.org",
+      "first_name": "Federico",
+      "last_name": "Bruno",
+      "name": "Federico Bruno",
+      "email": "federico@sistemipoint.example.org",
       "company": "Sistemipoint Srl"
     },
     "barcodes": [
@@ -9094,10 +9094,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Pier Paolo",
-      "last_name": "B",
-      "name": "Pier Paolo B",
-      "email": "pierpaolo.bertolini@logicwork.example.net",
+      "first_name": "Roberto",
+      "last_name": "M",
+      "name": "Roberto M",
+      "email": "commerciale@logicwork.example.net",
       "company": "Logicwork Snc"
     },
     "barcodes": [
@@ -9159,10 +9159,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Andrea",
-      "last_name": "Sorrentino",
-      "name": "Andrea Sorrentino",
-      "email": "it@alfasys.example.net",
+      "first_name": "Omar",
+      "last_name": "Rizzo",
+      "name": "Omar Rizzo",
+      "email": "omar@alfasys.example.net",
       "company": "Alfasys S.r.l."
     },
     "barcodes": [
@@ -9224,10 +9224,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Stefano",
-      "last_name": "Montanari",
-      "name": "Stefano Montanari",
-      "email": "stefano.montanari@tecnooffice.example.org"
+      "first_name": "Riccardo",
+      "last_name": "Zanetti",
+      "name": "Riccardo Zanetti",
+      "email": "riccardo.zanetti@tecnooffice.example.org"
     },
     "barcodes": [
       {
@@ -9286,10 +9286,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Stefano",
-      "last_name": "Montanari",
-      "name": "Stefano Montanari",
-      "email": "stefano.montanari@tecnooffice.example.org",
+      "first_name": "Riccardo",
+      "last_name": "Zanetti",
+      "name": "Riccardo Zanetti",
+      "email": "riccardo.zanetti@tecnooffice.example.org",
       "company": "Tecnooffice S.r.l."
     },
     "barcodes": [
@@ -9351,10 +9351,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Manuel",
-      "last_name": "Vitale",
-      "name": "Manuel Vitale",
-      "email": "manuelvitale@deltatech.example.com"
+      "first_name": "Mattia",
+      "last_name": "Rota",
+      "name": "Mattia Rota",
+      "email": "rota.mattia@reteservice.example.com"
     },
     "barcodes": [
       {
@@ -9413,10 +9413,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "GIORGIO",
-      "last_name": "BRUNO",
-      "name": "GIORGIO BRUNO",
-      "email": "giorgio.bruno@logiclab.example.com",
+      "first_name": "CRISTINA",
+      "last_name": "ORLANDO",
+      "name": "CRISTINA ORLANDO",
+      "email": "cristina@logiclab.example.com",
       "company": "Logiclab Spa"
     },
     "barcodes": [
@@ -9478,10 +9478,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Fabio",
-      "last_name": "Lombardi",
-      "name": "Fabio Lombardi",
-      "email": "fabio.lombardi@studioconsulting.example.org",
+      "first_name": "Michele",
+      "last_name": "Palmieri",
+      "name": "Michele Palmieri",
+      "email": "ufficio.tecnico@studioconsulting.example.org",
       "company": "Studioconsulting Snc"
     },
     "barcodes": [
@@ -9543,10 +9543,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Ivan",
-      "last_name": "Ricci",
-      "name": "Ivan Ricci",
-      "email": "i.ricci@studio-cantu.example.net",
+      "first_name": "Umberto",
+      "last_name": "Marchetti",
+      "name": "Umberto Marchetti",
+      "email": "umberto@studio-cantu.example.net",
       "company": "Studio Cantu Sas"
     },
     "barcodes": [
@@ -9608,10 +9608,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "maria grazia",
-      "last_name": "lo bianco",
-      "name": "maria grazia lo bianco",
-      "email": "lobianco@datatech.example.net",
+      "first_name": "daniele",
+      "last_name": "conti",
+      "name": "daniele conti",
+      "email": "it@datatech.example.net",
       "company": "Datatech S.r.l."
     },
     "barcodes": [
@@ -9673,10 +9673,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Roberto",
-      "last_name": "Martinelli",
-      "name": "Roberto Martinelli",
-      "email": "roberto.martinelli@example.com"
+      "first_name": "Federico",
+      "last_name": "Ruggiero",
+      "name": "Federico Ruggiero",
+      "email": "federico.ruggiero@example.com"
     },
     "barcodes": [
       {
@@ -9735,10 +9735,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Valentina",
-      "last_name": "Pagano",
-      "name": "Valentina Pagano",
-      "email": "valentina.pagano@example.com",
+      "first_name": "Claudio",
+      "last_name": "Conte",
+      "name": "Claudio Conte",
+      "email": "claudio.conte@example.com",
       "company": "Digitnet S.r.l."
     },
     "barcodes": [
@@ -9800,10 +9800,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Luca",
-      "last_name": "Ferri",
-      "name": "Luca Ferri",
-      "email": "segreteria@websys.example.com",
+      "first_name": "Michele",
+      "last_name": "Villa",
+      "name": "Michele Villa",
+      "email": "villa@websys.example.com",
       "company": "Websys Spa"
     },
     "barcodes": [
@@ -9865,10 +9865,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Federica",
-      "last_name": "Bonfanti",
-      "name": "Federica Bonfanti",
-      "email": "federica.bonfanti@linkservice.example.net"
+      "first_name": "Pier Paolo",
+      "last_name": "Bertoni",
+      "name": "Pier Paolo Bertoni",
+      "email": "bertoni@linkservice.example.net"
     },
     "barcodes": [
       {
@@ -9927,10 +9927,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Nicola",
-      "last_name": "Greco",
-      "name": "Nicola Greco",
-      "email": "nicola.greco@example.net",
+      "first_name": "Emanuele",
+      "last_name": "Paoletti",
+      "name": "Emanuele Paoletti",
+      "email": "emanuele.paoletti@example.net",
       "company": "Puntooffice S.r.l."
     },
     "barcodes": [
@@ -9992,10 +9992,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Federico",
-      "last_name": "Ruggiero",
-      "name": "Federico Ruggiero",
-      "email": "ruggiero.federico+eventi@example.com"
+      "first_name": "Valerio",
+      "last_name": "Monti",
+      "name": "Valerio Monti",
+      "email": "valerio.monti+eventi@example.com"
     },
     "barcodes": [
       {
@@ -10054,10 +10054,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Pietro",
-      "last_name": "Ruggiero",
-      "name": "Pietro Ruggiero",
-      "email": "Ruggiero@bytenet.example.com",
+      "first_name": "Cristiano",
+      "last_name": "Martini",
+      "name": "Cristiano Martini",
+      "email": "Cristiano.Martini@bytenet.example.com",
       "company": "Bytenet Sas"
     },
     "barcodes": [
@@ -10119,10 +10119,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Daniele",
-      "last_name": "Rota",
-      "name": "Daniele Rota",
-      "email": "rota@smartsys.example.net",
+      "first_name": "Alessandro",
+      "last_name": "Monti",
+      "name": "Alessandro Monti",
+      "email": "a.monti@smartsys.example.net",
       "company": "Smartsys Sas"
     },
     "barcodes": [
@@ -10184,10 +10184,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Francesca",
-      "last_name": "Farina",
-      "name": "Francesca Farina",
-      "email": "francescafarina@softsolutions.example.net",
+      "first_name": "Serena",
+      "last_name": "Battaglia",
+      "name": "Serena Battaglia",
+      "email": "segreteria@softsolutions.example.net",
       "company": "Softsolutions Sas"
     },
     "barcodes": [
@@ -10249,10 +10249,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Dario",
-      "last_name": "Cavalli",
-      "name": "Dario Cavalli",
-      "email": "dario.cavalli@retelab.example.org"
+      "first_name": "Luca",
+      "last_name": "De Rosa",
+      "name": "Luca De Rosa",
+      "email": "luca@retelab.example.org"
     },
     "barcodes": [
       {
@@ -10311,10 +10311,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Cristiano",
-      "last_name": "Parisi",
-      "name": "Cristiano Parisi",
-      "email": "cristiano.parisi@adriaticatech.example.org",
+      "first_name": "Barbara",
+      "last_name": "Orlando",
+      "name": "Barbara Orlando",
+      "email": "b.orlando@adriaticatech.example.org",
       "company": "Adriaticatech S.r.l."
     },
     "barcodes": [
@@ -10376,11 +10376,11 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Martina",
-      "last_name": "Gallo",
-      "name": "Martina Gallo",
-      "email": "martina@deltasolutions.example.net",
-      "company": "Deltasolutions S.r.l."
+      "first_name": "Leonardo",
+      "last_name": "Ruggeri",
+      "name": "Leonardo Ruggeri",
+      "email": "leonardo.ruggeri@puntotech.example.com",
+      "company": "Puntotech S.r.l."
     },
     "barcodes": [
       {
@@ -10441,10 +10441,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Tommaso",
-      "last_name": "Costa",
-      "name": "Tommaso Costa",
-      "email": "cristiano.gentile@infoteam.example.com",
+      "first_name": "Giuseppe",
+      "last_name": "Grassi",
+      "name": "Giuseppe Grassi",
+      "email": "giovanni.neri@infoteam.example.com",
       "company": "Infoteam Snc"
     },
     "barcodes": [
@@ -10506,10 +10506,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Marco",
-      "last_name": "Pagani",
-      "name": "Marco Pagani",
-      "email": "assistenza@novaservice.example.com",
+      "first_name": "Davide",
+      "last_name": "Esposito",
+      "name": "Davide Esposito",
+      "email": "esposito@novaservice.example.com",
       "company": "Novaservice Snc"
     },
     "barcodes": [
@@ -10571,10 +10571,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Gianni",
-      "last_name": "Tosi",
-      "name": "Gianni Tosi",
-      "email": "gianni.tosi@novaservice.example.com",
+      "first_name": "Luca",
+      "last_name": "Valenti",
+      "name": "Luca Valenti",
+      "email": "valenti@novaservice.example.com",
       "company": "Novaservice Srl"
     },
     "barcodes": [
@@ -10636,11 +10636,11 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Daniele",
-      "last_name": "Lucchesi",
-      "name": "Daniele Lucchesi",
-      "email": "danielelucchesi@webservice.example.com",
-      "company": "Webservice"
+      "first_name": "Serena",
+      "last_name": "Rinaldi",
+      "name": "Serena Rinaldi",
+      "email": "serena@netlab.example.net",
+      "company": "Netlab"
     },
     "barcodes": [
       {
@@ -10701,10 +10701,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Elisa",
-      "last_name": "Guidi",
-      "name": "Elisa Guidi",
-      "email": "e.guidi@studio-it.example.org"
+      "first_name": "Cristina",
+      "last_name": "Gatti",
+      "name": "Cristina Gatti",
+      "email": "c.gatti@studio-it.example.org"
     },
     "barcodes": [
       {
@@ -10763,11 +10763,11 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Davide",
-      "last_name": "Rinaldi",
-      "name": "Davide Rinaldi",
-      "email": "davide.rinaldi@softconsulting.example.com",
-      "company": "Softconsulting Sas"
+      "first_name": "Matteo",
+      "last_name": "Ferri",
+      "name": "Matteo Ferri",
+      "email": "matteo.ferri@studio-mancini.example.com",
+      "company": "Studio Mancini Sas"
     },
     "barcodes": [
       {
@@ -10828,10 +10828,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "valentina",
-      "last_name": "sartori",
-      "name": "valentina sartori",
-      "email": "valentina.sartori@cloudwork.example.com",
+      "first_name": "elisabetta",
+      "last_name": "cattaneo",
+      "name": "elisabetta cattaneo",
+      "email": "elisabetta@cloudwork.example.com",
       "company": "Cloudwork Spa"
     },
     "barcodes": [
@@ -10893,10 +10893,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Alessandro",
-      "last_name": "Monti",
-      "name": "Alessandro Monti",
-      "email": "it@retegroup.example.com",
+      "first_name": "Cristiano",
+      "last_name": "Serra",
+      "name": "Cristiano Serra",
+      "email": "segreteria@retegroup.example.com",
       "company": "Retegroup S.r.l."
     },
     "barcodes": [
@@ -10958,10 +10958,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Manuel",
-      "last_name": " Marchetti",
-      "name": "Manuel  Marchetti",
-      "email": "manuel@studio-derosa.example.org"
+      "first_name": "Alberto",
+      "last_name": " Farina",
+      "name": "Alberto  Farina",
+      "email": "alberto.farina@studio-derosa.example.org"
     },
     "barcodes": [
       {
@@ -11085,10 +11085,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "ALBERTO",
-      "last_name": "AMATO",
-      "name": "ALBERTO AMATO",
-      "email": "alberto.amato@studio-cantu.example.net",
+      "first_name": "ELENA",
+      "last_name": "COLOMBO",
+      "name": "ELENA COLOMBO",
+      "email": "elena@studio-cantu.example.net",
       "company": "Studio Cantu"
     },
     "barcodes": [
@@ -11150,10 +11150,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "monica",
-      "last_name": "lombardo",
-      "name": "monica lombardo",
-      "email": "m.lombardo@adriaticaconsulting.example.org",
+      "first_name": "fabio",
+      "last_name": "rinaldi",
+      "name": "fabio rinaldi",
+      "email": "fabio.rinaldi@adriaticaconsulting.example.org",
       "company": "Adriaticaconsulting Srl"
     },
     "barcodes": [
@@ -11215,11 +11215,11 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Marta",
-      "last_name": "Moretti",
-      "name": "Marta Moretti",
-      "email": "amministrazione@link-service.example.org",
-      "company": "Link Service Spa"
+      "first_name": "Leonardo",
+      "last_name": "Negri",
+      "name": "Leonardo Negri",
+      "email": "amministrazione@centrotech.example.com",
+      "company": "Centrotech Spa"
     },
     "barcodes": [
       {
@@ -11280,11 +11280,11 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Chiara",
-      "last_name": "Lombardo",
-      "name": "Chiara Lombardo",
-      "email": "amministrazione@link-service.example.org",
-      "company": "Link Service"
+      "first_name": "Matteo",
+      "last_name": "Carbone",
+      "name": "Matteo Carbone",
+      "email": "amministrazione@centrotech.example.com",
+      "company": "Centrotech"
     },
     "barcodes": [
       {
@@ -11345,11 +11345,11 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Cristina",
-      "last_name": "Ferraro",
-      "name": "Cristina Ferraro",
-      "email": "ferraro@link-service.example.org",
-      "company": "Link Service Sas"
+      "first_name": "Alessia",
+      "last_name": "Martinelli",
+      "name": "Alessia Martinelli",
+      "email": "martinelli@centrotech.example.com",
+      "company": "Centrotech Sas"
     },
     "barcodes": [
       {
@@ -11410,11 +11410,11 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Pietro",
-      "last_name": "Bonfanti",
-      "name": "Pietro Bonfanti",
-      "email": "bonfanti@link-service.example.org",
-      "company": "Link Service"
+      "first_name": "Umberto",
+      "last_name": "Ricci",
+      "name": "Umberto Ricci",
+      "email": "umberto.ricci@centrotech.example.com",
+      "company": "Centrotech"
     },
     "barcodes": [
       {
@@ -11475,11 +11475,11 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Giovanni",
-      "last_name": "Cattaneo",
-      "name": "Giovanni Cattaneo",
-      "email": "giovanni.cattaneo@link-service.example.org",
-      "company": "Link Service Snc"
+      "first_name": "Luca",
+      "last_name": "Martinelli",
+      "name": "Luca Martinelli",
+      "email": "luca.martinelli@centrotech.example.com",
+      "company": "Centrotech Snc"
     },
     "barcodes": [
       {
@@ -11540,10 +11540,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Dario",
-      "last_name": "Caruso",
-      "name": "Dario Caruso",
-      "email": "dario.caruso@example.org",
+      "first_name": "Enrico",
+      "last_name": "Moretti",
+      "name": "Enrico Moretti",
+      "email": "enrico.moretti@example.org",
       "company": "Tecnoconsulting Snc"
     },
     "barcodes": [
@@ -11605,10 +11605,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Silvia",
-      "last_name": "Bruno",
-      "name": "Silvia Bruno",
-      "email": "commerciale@cloudoffice.example.com",
+      "first_name": "Pietro",
+      "last_name": "Basile",
+      "name": "Pietro Basile",
+      "email": "basile@cloudoffice.example.com",
       "company": "Cloudoffice Snc"
     },
     "barcodes": [
@@ -11670,11 +11670,11 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Alberto",
-      "last_name": "Ruggiero",
-      "name": "Alberto Ruggiero",
-      "email": "alberto.ruggiero@datawork.example.org",
-      "company": "Datawork Snc"
+      "first_name": "Stefano",
+      "last_name": "Bonetti",
+      "name": "Stefano Bonetti",
+      "email": "bonetti@deltaservice.example.net",
+      "company": "Deltaservice Snc"
     },
     "barcodes": [
       {
@@ -11735,11 +11735,11 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Massimo",
-      "last_name": "Colombo",
-      "name": "Massimo Colombo",
-      "email": "supporto@centroconsulting.example.org",
-      "company": "Centroconsulting Spa"
+      "first_name": "Dario",
+      "last_name": "Guerra",
+      "name": "Dario Guerra",
+      "email": "commerciale@serverconsulting.example.com",
+      "company": "Serverconsulting Spa"
     },
     "barcodes": [
       {
@@ -11803,7 +11803,7 @@
       "first_name": "k",
       "last_name": "k",
       "name": "k k",
-      "email": "k@alfanet.example.net",
+      "email": "k.k@alfanet.example.net",
       "company": "Alfanet Spa"
     },
     "barcodes": [
@@ -11865,10 +11865,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Gianni",
-      "last_name": "Farina",
-      "name": "Gianni Farina",
-      "email": "gianni.farina@linksolutions.example.com",
+      "first_name": "Gabriele",
+      "last_name": "Rossi",
+      "name": "Gabriele Rossi",
+      "email": "gabriele.rossi@linksolutions.example.com",
       "company": "Linksolutions Srl"
     },
     "barcodes": [
@@ -11930,10 +11930,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Claudio",
-      "last_name": "Parisi",
-      "name": "Claudio Parisi",
-      "email": "claudio@studio-valentini.example.com",
+      "first_name": "Walter",
+      "last_name": "Caputo",
+      "name": "Walter Caputo",
+      "email": "walter.caputo@studio-valentini.example.com",
       "company": "Studio Valentini"
     },
     "barcodes": [
@@ -11995,10 +11995,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Pietro",
-      "last_name": "Conte",
-      "name": "Pietro Conte",
-      "email": "pietro.conte@retesolutions.example.org",
+      "first_name": "Nicola",
+      "last_name": "Esposito",
+      "name": "Nicola Esposito",
+      "email": "acquisti@retesolutions.example.org",
       "company": "Retesolutions Spa"
     },
     "barcodes": [
@@ -12060,10 +12060,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Renato",
-      "last_name": "Rizzo",
-      "name": "Renato Rizzo",
-      "email": "renato.rizzo@datasys.example.com",
+      "first_name": "Gianni",
+      "last_name": "Romano",
+      "name": "Gianni Romano",
+      "email": "gianni.romano@datasys.example.com",
       "company": "Datasys S.r.l."
     },
     "barcodes": [
@@ -12125,10 +12125,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Giorgio",
-      "last_name": "Vitale",
-      "name": "Giorgio Vitale",
-      "email": "amministrazione@deltasys.example.org",
+      "first_name": "Marta",
+      "last_name": "Santini",
+      "name": "Marta Santini",
+      "email": "assistenza@deltasys.example.org",
       "company": "Deltasys Snc"
     },
     "barcodes": [
@@ -12190,10 +12190,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "CRISTIANO",
-      "last_name": "COSTANTINI",
-      "name": "CRISTIANO COSTANTINI",
-      "email": "cristiano.costantini@digitoffice.example.com",
+      "first_name": "MATTEO",
+      "last_name": "FERRARI",
+      "name": "MATTEO FERRARI",
+      "email": "m.ferrari@digitoffice.example.com",
       "company": "Digitoffice Snc"
     },
     "barcodes": [
@@ -12259,10 +12259,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Massimo",
-      "last_name": "Costantini",
-      "name": "Massimo Costantini",
-      "email": "massimo@studioconsulting.example.org",
+      "first_name": "Francesco",
+      "last_name": "Caruso",
+      "name": "Francesco Caruso",
+      "email": "francescocaruso@studioconsulting.example.org",
       "company": "Studioconsulting"
     },
     "barcodes": [
@@ -12328,11 +12328,11 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Lucia",
-      "last_name": "Bianchi",
-      "name": "Lucia Bianchi",
-      "email": "Lucia.Bianchi@linkwork.example.com",
-      "company": "Linkwork"
+      "first_name": "Fabio",
+      "last_name": "Di Stefano",
+      "name": "Fabio Di Stefano",
+      "email": "Fabio.Distefano@netpoint.example.com",
+      "company": "Netpoint"
     },
     "barcodes": [
       {
@@ -12397,10 +12397,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Lucia",
-      "last_name": "Bianchi",
-      "name": "Lucia Bianchi",
-      "email": "lucia.bianchi@linkwork.example.com"
+      "first_name": "Fabio",
+      "last_name": "Di Stefano",
+      "name": "Fabio Di Stefano",
+      "email": "fabio.distefano@netpoint.example.com"
     },
     "barcodes": [
       {
@@ -12459,11 +12459,11 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Lucia",
-      "last_name": "Bianchi",
-      "name": "Lucia Bianchi",
-      "email": "lucia.bianchi@linkwork.example.com",
-      "company": "Linkwork Snc"
+      "first_name": "Fabio",
+      "last_name": "Di Stefano",
+      "name": "Fabio Di Stefano",
+      "email": "fabio.distefano@netpoint.example.com",
+      "company": "Netpoint Snc"
     },
     "barcodes": [
       {
@@ -12528,11 +12528,11 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Sergio",
-      "last_name": "Tarantino",
-      "name": "Sergio Tarantino",
-      "email": "tarantino@omnilab.example.com",
-      "company": "Omnilab Spa"
+      "first_name": "Enrico",
+      "last_name": "Bianco",
+      "name": "Enrico Bianco",
+      "email": "enrico@studio-fumagalli.example.org",
+      "company": "Studio Fumagalli Spa"
     },
     "barcodes": [
       {
@@ -12666,10 +12666,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Manuel",
-      "last_name": "Pellegrini",
-      "name": "Manuel Pellegrini",
-      "email": "ettore.ferretti@logicoffice.example.net",
+      "first_name": "Mattia",
+      "last_name": "Valentini",
+      "name": "Mattia Valentini",
+      "email": "emanuele@logicoffice.example.net",
       "company": "Logicoffice Spa"
     },
     "barcodes": [
@@ -12735,10 +12735,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Giorgio",
-      "last_name": "Palumbo",
-      "name": "Giorgio Palumbo",
-      "email": "giorgio@microgroup.example.com",
+      "first_name": "Fabrizio",
+      "last_name": "Ruggiero",
+      "name": "Fabrizio Ruggiero",
+      "email": "ruggiero@microgroup.example.com",
       "company": "Microgroup S.r.l."
     },
     "barcodes": [
@@ -12804,10 +12804,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Sergio",
-      "last_name": "Tarantino",
-      "name": "Sergio Tarantino",
-      "email": "tarantino@omnilab.example.com"
+      "first_name": "Enrico",
+      "last_name": "Bianco",
+      "name": "Enrico Bianco",
+      "email": "enrico@studio-fumagalli.example.org"
     },
     "barcodes": [
       {
@@ -12866,10 +12866,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Ivan",
-      "last_name": "Neri",
-      "name": "Ivan Neri",
-      "email": "neri@softsolutions.example.net"
+      "first_name": "Omar",
+      "last_name": "Lombardi",
+      "name": "Omar Lombardi",
+      "email": "omar.lombardi@softsolutions.example.net"
     },
     "barcodes": [
       {
@@ -12928,11 +12928,11 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Matteo",
-      "last_name": "Cattaneo",
-      "name": "Matteo Cattaneo",
-      "email": "matteo.cattaneo@dataoffice.example.org",
-      "company": "Dataoffice"
+      "first_name": "Davide",
+      "last_name": "Grasso",
+      "name": "Davide Grasso",
+      "email": "d.grasso@deltateam.example.org",
+      "company": "Deltateam"
     },
     "barcodes": [
       {
@@ -12997,10 +12997,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Daniele",
-      "last_name": "Ricci",
-      "name": "Daniele Ricci",
-      "email": "ricci@serverpoint.example.org",
+      "first_name": "Martina",
+      "last_name": "Barone",
+      "name": "Martina Barone",
+      "email": "barone@serverpoint.example.org",
       "company": "Serverpoint"
     },
     "barcodes": [
@@ -13066,10 +13066,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Mirko",
-      "last_name": "Bassi",
-      "name": "Mirko Bassi",
-      "email": "bassi@smartservice.example.net",
+      "first_name": "Vincenzo",
+      "last_name": "Grassi",
+      "name": "Vincenzo Grassi",
+      "email": "v.grassi@smartservice.example.net",
       "company": "Smartservice Sas"
     },
     "barcodes": [
@@ -13135,11 +13135,11 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Ruggero",
-      "last_name": "Fumagalli",
-      "name": "Ruggero Fumagalli",
-      "email": "ufficio@bytepoint.example.net",
-      "company": "Bytepoint Srl"
+      "first_name": "Simone",
+      "last_name": "Zanella",
+      "name": "Simone Zanella",
+      "email": "zanella@adriaticasys.example.com",
+      "company": "Adriaticasys Srl"
     },
     "barcodes": [
       {
@@ -13204,11 +13204,11 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Umberto",
-      "last_name": "Gori",
-      "name": "Umberto Gori",
-      "email": "info@bytepoint.example.net",
-      "company": "Bytepoint Snc"
+      "first_name": "Fabrizio",
+      "last_name": "Cavalli",
+      "name": "Fabrizio Cavalli",
+      "email": "assistenza@adriaticasys.example.com",
+      "company": "Adriaticasys Snc"
     },
     "barcodes": [
       {
@@ -13273,11 +13273,11 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Claudio",
-      "last_name": "Cattaneo",
-      "name": "Claudio Cattaneo",
-      "email": "cattaneo.claudio@bytepoint.example.net",
-      "company": "Bytepoint Spa"
+      "first_name": "Stefano",
+      "last_name": "Bruno",
+      "name": "Stefano Bruno",
+      "email": "stefano.bruno@adriaticasys.example.com",
+      "company": "Adriaticasys Spa"
     },
     "barcodes": [
       {
@@ -13342,10 +13342,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Leonardo",
-      "last_name": "Benedetti",
-      "name": "Leonardo Benedetti",
-      "email": "ruggero.morelli@studio-valenti.example.com"
+      "first_name": "Veronica",
+      "last_name": "Vitale",
+      "name": "Veronica Vitale",
+      "email": "colombo.antonio@studio-valenti.example.com"
     },
     "barcodes": [
       {
@@ -13404,10 +13404,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Franco",
-      "last_name": "Mariani",
-      "name": "Franco Mariani",
-      "email": "franco@novasys.example.net",
+      "first_name": "Andrea",
+      "last_name": "Serra",
+      "name": "Andrea Serra",
+      "email": "serra.andrea@novasys.example.net",
       "company": "Novasys Sas"
     },
     "barcodes": [
@@ -13473,10 +13473,10 @@
     "ticket_class_id": "1000000001",
     "ticket_class_name": "Meeting Eroi Digitali",
     "profile": {
-      "first_name": "Luca",
-      "last_name": "Sorrentino",
-      "name": "Luca Sorrentino",
-      "email": "luca@novasys.example.net",
+      "first_name": "Omar",
+      "last_name": "Romano",
+      "name": "Omar Romano",
+      "email": "omar@novasys.example.net",
       "company": "Novasys Sas"
     },
     "barcodes": [
