@@ -127,10 +127,18 @@ paths:
                     last_name: Rossi
                     email: mario.rossi@example.com
                     company: Example Srl
+                    company_role: Tecnico
+                    vat_number: '01234567890'
                     ticket_type: Partner
                     source: eventbrite
                     privacy_consent: true
                     sponsor_consent: false
+                    photo_consent: true
+                    marketing_consent: false
+                    registered_at: '2026-11-03T09:12:45Z'
+                    eventbrite_attendee_id: '20000123456'
+                    eventbrite_order_id: '10000123456'
+                    eventbrite_barcode: '1000012345620000123456001'
                     checked_in: false
                     checked_in_at: null
                 walkin:
@@ -141,10 +149,18 @@ paths:
                     last_name: Bianchi
                     email: anna.bianchi@example.com
                     company: Sample Spa
+                    company_role: null
+                    vat_number: null
                     ticket_type: null
                     source: walkin
                     privacy_consent: true
                     sponsor_consent: true
+                    photo_consent: true
+                    marketing_consent: true
+                    registered_at: '2027-02-26T08:41:07Z'
+                    eventbrite_attendee_id: null
+                    eventbrite_order_id: null
+                    eventbrite_barcode: null
                     checked_in: true
                     checked_in_at: '2027-02-26T08:41:07Z'
         '400':
@@ -205,10 +221,18 @@ paths:
                         last_name: Rossi
                         email: mario.rossi@example.com
                         company: Example Srl
+                        company_role: Tecnico
+                        vat_number: '01234567890'
                         ticket_type: Partner
                         source: eventbrite
                         privacy_consent: true
                         sponsor_consent: false
+                        photo_consent: true
+                        marketing_consent: false
+                        registered_at: '2026-11-03T09:12:45Z'
+                        eventbrite_attendee_id: '20000123456'
+                        eventbrite_order_id: '10000123456'
+                        eventbrite_barcode: '1000012345620000123456001'
                         checked_in: false
                         checked_in_at: null
                       - id: 1317
@@ -216,10 +240,18 @@ paths:
                         last_name: Bianchi
                         email: anna.bianchi@example.com
                         company: Sample Spa
+                        company_role: null
+                        vat_number: null
                         ticket_type: null
                         source: walkin
                         privacy_consent: true
                         sponsor_consent: true
+                        photo_consent: true
+                        marketing_consent: true
+                        registered_at: '2027-02-26T08:41:07Z'
+                        eventbrite_attendee_id: null
+                        eventbrite_order_id: null
+                        eventbrite_barcode: null
                         checked_in: true
                         checked_in_at: '2027-02-26T08:41:07Z'
         '400':
@@ -307,17 +339,27 @@ components:
       type: object
       description: |
         One registration to the event. All the fields are always present;
-        `company`, `ticket_type` and `checked_in_at` can be `null`.
+        `company`, `company_role`, `vat_number`, `ticket_type`,
+        `eventbrite_attendee_id`, `eventbrite_order_id`, `eventbrite_barcode`
+        and `checked_in_at` can be `null`.
       required:
         - id
         - first_name
         - last_name
         - email
         - company
+        - company_role
+        - vat_number
         - ticket_type
         - source
         - privacy_consent
         - sponsor_consent
+        - photo_consent
+        - marketing_consent
+        - registered_at
+        - eventbrite_attendee_id
+        - eventbrite_order_id
+        - eventbrite_barcode
         - checked_in
         - checked_in_at
       properties:
@@ -356,6 +398,25 @@ components:
           description: Company of the attendee. `null` when it is not known.
           examples:
             - Example Srl
+        company_role:
+          type:
+            - string
+            - 'null'
+          description: |
+            Role of the attendee in the company, as chosen on the Eventbrite
+            form (for example `Tecnico`, `Titolare`, `Commerciale`). `null` when
+            it is not known.
+          examples:
+            - Tecnico
+        vat_number:
+          type:
+            - string
+            - 'null'
+          description: |
+            VAT number (company or personal) as typed by the attendee. It is
+            not validated: it can be malformed. `null` when it is not known.
+          examples:
+            - '01234567890'
         ticket_type:
           type:
             - string
@@ -381,6 +442,46 @@ components:
         sponsor_consent:
           type: boolean
           description: The attendee agreed to share their data with the sponsors of the event.
+        photo_consent:
+          type: boolean
+          description: |
+            The attendee allowed the use of photos and videos taken of them
+            during the event.
+        marketing_consent:
+          type: boolean
+          description: The attendee agreed to receive marketing messages from Nethesis.
+        registered_at:
+          type: string
+          format: date-time
+          description: |
+            When the registration was made, in RFC 3339 format and UTC: the
+            Eventbrite sign-up time, or for a walk-in the time it was added at
+            the desk.
+          examples:
+            - '2026-11-03T09:12:45Z'
+        eventbrite_attendee_id:
+          type:
+            - string
+            - 'null'
+          description: The Eventbrite attendee id. `null` for walk-ins.
+          examples:
+            - '20000123456'
+        eventbrite_order_id:
+          type:
+            - string
+            - 'null'
+          description: The Eventbrite order id. `null` for walk-ins, or when
+            Eventbrite gives none.
+          examples:
+            - '10000123456'
+        eventbrite_barcode:
+          type:
+            - string
+            - 'null'
+          description: The barcode of the Eventbrite ticket. `null` for walk-ins, or when
+            Eventbrite gives none.
+          examples:
+            - '1000012345620000123456001'
         checked_in:
           type: boolean
           description: |

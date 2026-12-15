@@ -97,12 +97,19 @@ One table. Fields:
 - `eventbrite_attendee_id`: the attendee id from the Eventbrite API. Unique when
   present. This is the key the sync matches on.
 - `eventbrite_order_id`, `eventbrite_barcode`, `ticket_type`: kept for reference.
-- `first_name`, `last_name`, `company`, `email`.
+- `first_name`, `last_name`, `company`, `email`. On Eventbrite `company` is the
+  standard profile field (`profile.company`), not a custom question.
+- `company_role`, `vat_number`: text, can be empty. From the Eventbrite answers
+  ("Ruolo aziendale", "P.IVA Aziendale / personale"); the VAT number is kept as typed.
+- `registered_at`: the Eventbrite creation time, or for a walk-in the time it was added.
 - `email_conflict`: true when another attendee already holds this email (see below).
-- `privacy_consent`, `sponsor_consent`: yes/no. From the Eventbrite answers, or from
-  the walk-in form. The Eventbrite question texts that map to these are configuration.
-  The same holds for `company`: on Eventbrite it is a custom question ("Azienda"),
-  not a standard field, so its source is configuration too.
+- `privacy_consent`, `sponsor_consent`, `photo_consent`, `marketing_consent`: yes/no.
+  From the Eventbrite answers, or from the walk-in form.
+- Eventbrite answers are matched by question id, never by question text (marketing
+  can reword a question). The question ids and the answer that means "yes" are
+  configuration. Decided by the project owner on 2026-12-15: allergies, sponsors to
+  meet, sessions the attendee will join, city, province and phone numbers are not
+  kept.
 - `badge_preprinted`: true when the attendee was in the export sent to the designer.
 - `checked_in_at`, `checked_in_by`: empty until check-in.
 - `cancelled`: true when Eventbrite reports the attendee as cancelled or refunded.
@@ -208,7 +215,9 @@ we send to the vendor and it wins over this section if they differ.
 - Event id must equal the configured one, otherwise "not found".
 - Found: id, first name, last name, email, company, ticket type, source, the two consents,
   and whether and when the attendee was checked in (`checked_in`, `checked_in_at`:
-  decided by the project owner on 2026-12-14).
+  decided by the project owner on 2026-12-14). Added by the project owner on
+  2026-12-15: company role, VAT number, photo and marketing consents, registration
+  time, and the Eventbrite attendee id, order id and barcode.
 - Not found (404) when: no such email, attendee cancelled, or attendee has
   `email_conflict`.
 - `GET /api/v1/registrations/all?event_id=...`, same token: every registration the
