@@ -7,17 +7,26 @@ use CodeIgniter\HTTP\ResponseInterface;
 /**
  * Quick prototype of GET /api/v1/registrations and /api/v1/registrations/all
  * (see openapi.yaml).
- * It reads the Eventbrite CSV export on every call. No database.
+ * It reads the attendee JSON of the Eventbrite API (as written by
+ * tools/eventbrite_attendees.py) on every call. No database.
  */
 class Registrations extends BaseController
 {
-    // Columns of the Eventbrite export (Italian account).
-    private const COL_FIRST   = 'Nome del partecipante';
-    private const COL_LAST    = 'Cognome del partecipante';
-    private const COL_EMAIL   = 'E-mail del partecipante';
-    private const COL_TICKET  = 'Tipo di biglietto';
-    private const COL_ORDERED = "Data dell'ordine";
-    private const COL_BARCODE = 'Numero codice a barre';
+    // Eventbrite custom questions, matched by id (the text can be reworded).
+    private const Q_ROLE      = '324124247';
+    private const Q_VAT       = '324124248';
+    private const Q_PRIVACY   = '324896668';
+    private const Q_PHOTO     = '324896716';
+    private const Q_MARKETING = '324896743';
+    private const Q_SPONSOR   = '324896768';
+
+    // The only answer that means "yes" for each consent question.
+    private const CONSENT_YES = [
+        self::Q_PRIVACY   => 'Sì',
+        self::Q_PHOTO     => 'Autorizzo',
+        self::Q_MARKETING => 'Autorizzo',
+        self::Q_SPONSOR   => 'Acconsento',
+    ];
 
     public function health(): ResponseInterface
     {
@@ -85,7 +94,7 @@ class Registrations extends BaseController
         if ($holders === null) {
             return $this->error(500, 'internal_error', 'Internal server error');
         }
-        $list = array_values($holders);
+        $list = array_values(array_filter($holders, static fn ($r) => $r !== null));
         usort($list, static fn ($a, $b) => $a['id'] <=> $b['id']);
 
         return $this->response->setJSON(['registrations' => $list]);
@@ -133,81 +142,100 @@ class Registrations extends BaseController
     }
 
     /**
-     * Email => registration, for the attendee that holds each email.
-     * The holder is the earliest order with that email. The others are left out:
-     * for them the API answers "not found", as the design says.
+     * Email => registration, for the attendee that holds each email, or null
+     * when the holder is cancelled. The holder is the earliest attendee with
+     * that email, by (created, id). A cancelled holder keeps the email and
+     * nobody else is promoted: the API answers "not found", as the design says.
      *
-     * PROTOTYPE LIMITS: the id is 1001 + the position of the row in the file, so it
-     * changes if the export is replaced by one with different rows. Company and
-     * consents are not in this export. Check-ins come from the optional check-in
-     * file, joined on the barcode.
+     * PROTOTYPE LIMITS: the id is 1000 + the rank of the attendee among all the
+     * attendees of the file by (created, id), so it stays the same while
+     * attendees are only added. Check-ins come from the optional check-in file,
+     * joined on the barcode.
      */
     private function loadHolders(): array
     {
         $checkins = $this->loadCheckins();
-        $path = (string) getenv('ATTENDEES_CSV');
-        $file = fopen($path, 'rb');
-        if ($file === false) {
+        $path     = (string) (getenv('ATTENDEES_JSON') ?: '/attendees/attendees.json');
+        $text     = file_get_contents($path);
+        if ($text === false) {
             throw new \RuntimeException('cannot open ' . $path);
         }
-
-        $header = fgetcsv($file, null, ',', '"', '');
-        if ($header === false || $header === [null]) {
-            fclose($file);
-
-            throw new \RuntimeException('empty file');
+        $attendees = json_decode($text, true, 64, JSON_THROW_ON_ERROR);
+        if (! is_array($attendees) || ! array_is_list($attendees)) {
+            throw new \RuntimeException($path . ': not a JSON array');
         }
-        $header[0] = preg_replace('/^\xEF\xBB\xBF/', '', (string) $header[0]);
-        $col       = array_flip($header);
-
-        foreach ([self::COL_FIRST, self::COL_LAST, self::COL_EMAIL, self::COL_TICKET, self::COL_ORDERED, self::COL_BARCODE] as $name) {
-            if (! isset($col[$name])) {
-                fclose($file);
-
-                throw new \RuntimeException('missing column: ' . $name);
+        foreach ($attendees as $a) {
+            if (! is_array($a) || ! isset($a['id'], $a['created'])) {
+                throw new \RuntimeException($path . ': an attendee has no id or created');
             }
         }
-
-        $rows     = [];
-        $position = 0;
-
-        while (($line = fgetcsv($file, null, ',', '"', '')) !== false) {
-            $position++;
-            $email = strtolower(trim((string) ($line[$col[self::COL_EMAIL]] ?? '')));
-            // The last line of the export is a total, without attendee: skip it.
-            $barcode = trim((string) ($line[$col[self::COL_BARCODE]] ?? ''));
-            if ($email === '' || $barcode === '') {
-                continue;
-            }
-            $ticket = trim((string) ($line[$col[self::COL_TICKET]] ?? ''));
-            $rows[] = [
-                'ordered' => (string) ($line[$col[self::COL_ORDERED]] ?? ''),
-                'data'    => [
-                    'id'              => 1000 + $position,
-                    'first_name'      => trim((string) $line[$col[self::COL_FIRST]]),
-                    'last_name'       => trim((string) $line[$col[self::COL_LAST]]),
-                    'email'           => $email,
-                    'company'         => null,
-                    'ticket_type'     => $ticket === '' ? null : $ticket,
-                    'source'          => 'eventbrite',
-                    'privacy_consent' => false,
-                    'sponsor_consent' => false,
-                    'checked_in'      => isset($checkins[$barcode]),
-                    'checked_in_at'   => $checkins[$barcode] ?? null,
-                ],
-            ];
-        }
-        fclose($file);
-
-        usort($rows, static fn ($a, $b) => [$a['ordered'], $a['data']['id']] <=> [$b['ordered'], $b['data']['id']]);
+        usort($attendees, static fn ($a, $b) => [(string) $a['created'], (int) $a['id']] <=> [(string) $b['created'], (int) $b['id']]);
 
         $holders = [];
 
-        foreach ($rows as $row) {
-            $holders[$row['data']['email']] ??= $row['data'];
+        foreach ($attendees as $rank => $a) {
+            $profile = is_array($a['profile'] ?? null) ? $a['profile'] : [];
+            $email   = strtolower(trim((string) ($profile['email'] ?? '')));
+            if ($email === '' || array_key_exists($email, $holders)) {
+                continue; // no email, or the email is held by an earlier attendee
+            }
+            if ($this->isCancelled($a)) {
+                $holders[$email] = null;
+
+                continue;
+            }
+            $answers = [];
+
+            foreach (is_array($a['answers'] ?? null) ? $a['answers'] : [] as $q) {
+                if (is_array($q) && isset($q['question_id']) && array_key_exists('answer', $q)) {
+                    $answers[(string) $q['question_id']] = trim((string) $q['answer']);
+                }
+            }
+            $consent = static fn (string $q) => ($answers[$q] ?? null) === self::CONSENT_YES[$q];
+            $barcode = $this->textOrNull($a['barcodes'][0]['barcode'] ?? null);
+
+            $holders[$email] = [
+                'id'                     => 1001 + $rank,
+                'first_name'             => trim((string) ($profile['first_name'] ?? '')),
+                'last_name'              => trim((string) ($profile['last_name'] ?? '')),
+                'email'                  => $email,
+                'company'                => $this->textOrNull($profile['company'] ?? null),
+                'company_role'           => $this->textOrNull($answers[self::Q_ROLE] ?? null),
+                'vat_number'             => $this->textOrNull($answers[self::Q_VAT] ?? null),
+                'ticket_type'            => $this->textOrNull($a['ticket_class_name'] ?? null),
+                'source'                 => 'eventbrite',
+                'privacy_consent'        => $consent(self::Q_PRIVACY),
+                'sponsor_consent'        => $consent(self::Q_SPONSOR),
+                'photo_consent'          => $consent(self::Q_PHOTO),
+                'marketing_consent'      => $consent(self::Q_MARKETING),
+                'registered_at'          => (string) $a['created'],
+                'eventbrite_attendee_id' => (string) $a['id'],
+                'eventbrite_order_id'    => $this->textOrNull($a['order_id'] ?? null),
+                'eventbrite_barcode'     => $barcode,
+                'checked_in'             => $barcode !== null && isset($checkins[$barcode]),
+                'checked_in_at'          => $barcode === null ? null : ($checkins[$barcode] ?? null),
+            ];
         }
 
         return $holders;
+    }
+
+    /** Cancelled, refunded, or no longer attending on Eventbrite. */
+    private function isCancelled(array $a): bool
+    {
+        return ! empty($a['cancelled']) || ! empty($a['refunded'])
+            || in_array($a['status'] ?? '', ['Not Attending', 'Deleted'], true);
+    }
+
+    /** Trimmed text, or null when missing or empty. */
+    private function textOrNull(mixed $value): ?string
+    {
+        if (! is_scalar($value)) {
+            return null;
+        }
+        $value = trim((string) $value);
+
+        return $value === '' ? null : $value;
     }
 
     /**
