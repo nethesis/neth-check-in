@@ -29,9 +29,8 @@ still on `master`. Do not bring it back or adapt it.
 
 - `docs/superpowers/specs/`: design documents.
 - `openapi.yaml`: lookup API contract.
-- `docs/superpowers/plans/`: build plans. `2026-12-14-new-neth-checkin.md` is written
-  for the old Go stack and is replaced: do not execute it. A new plan for the PHP
-  stack is still to be written.
+- `docs/superpowers/plans/`: build plans. `2026-12-15-new-neth-checkin-php.md` builds
+  the application (it replaces the Go plan, removed from the tree).
 - `prototype/`: throwaway prototype of the lookup API (CodeIgniter 4 on FrankenPHP,
   reads the attendee JSON written by `tools/eventbrite_attendees.py`). Tests:
   `prototype/tests/run.sh` (needs podman). Same framework as the real application,
@@ -62,8 +61,9 @@ still on `master`. Do not bring it back or adapt it.
 
 Changed by the project owner on 2026-12-15 (it replaces Go + SQLite + container):
 
-- PHP with CodeIgniter 4 and MariaDB/MySQL, on shared PHP hosting: most probably
-  SiteGround, or another PHP/MariaDB host. No long-running process, no container,
+- PHP with CodeIgniter 4 on shared PHP hosting: most probably SiteGround, or
+  another PHP host. Database: MariaDB/MySQL when the hosting includes it at no extra
+  cost, otherwise SQLite. The code and its tests support both. No long-running process, no container,
   no root access: the app must run as plain PHP behind Apache/Nginx.
 - The Eventbrite sync runs as a cron job (Eventbrite webhooks can make it faster;
   they are not signed, so the endpoint needs a secret URL and must re-fetch from the

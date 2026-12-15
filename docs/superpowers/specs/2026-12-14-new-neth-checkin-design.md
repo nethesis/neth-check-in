@@ -81,6 +81,12 @@ and uses an unmaintained frontend framework. Only its badge printing code is reu
 
 Chosen by the project owner: 1.
 
+Changed by the project owner on 2026-12-15: the application is written in PHP with
+CodeIgniter 4, and hosted on shared PHP hosting (most probably SiteGround). Shared
+hosting cannot run a long-lived Go program. Database: MariaDB/MySQL when the hosting
+includes it at no extra cost, otherwise SQLite; the application supports both. Vue 3 for the page
+and the reuse of the badge code do not change.
+
 ## Design
 
 ### Attendee
@@ -120,8 +126,8 @@ One table. Fields:
 
 ### Eventbrite sync
 
-- Runs inside the server on a timer. **(call)** Every 5 minutes, configurable. An
-  admin can also start it by hand.
+- Runs as a cron job. **(call)** Every 5 minutes. An admin can also start it by hand.
+  Two runs never overlap.
 - Reads all attendees of the configured event with the Eventbrite API token.
 - Matches on `eventbrite_attendee_id`. New attendee: insert, the database gives the next id.
   Known attendee: update fields in place, never the id, never a locked field.
@@ -176,7 +182,9 @@ Pages, all behind login:
 
 - **List**: search by name, surname, company or email. Shows check-in state,
   pre-printed mark, email conflict warning. Refreshes live when another desk changes
-  something. **(call)** Live refresh with server-sent events.
+  something. **(call)** Live refresh by asking the server every few seconds whether
+  anything changed: server-sent events would keep one PHP process busy per open page,
+  which shared hosting does not allow.
 - **Scan**: a QR code read by a USB scanner or typed in the search box finds the
   attendee by id.
 - **Check-in**: one click. If the badge is not pre-printed, the label print opens.
@@ -261,17 +269,20 @@ Decided by the project owner: accounts inside the application.
 
 ### Hosting
 
-- One container image with the Go server and the built Vue page. SQLite file on a volume.
-- HTTPS is required; it is handled in front of the container.
-- Secrets (Eventbrite token, first admin password) come from the environment.
+- Shared PHP hosting with cron (most probably SiteGround). MariaDB/MySQL if the
+  hosting includes it, otherwise SQLite in a file outside the web root. The
+  built Vue page is served as static files by the same PHP application.
+- HTTPS is required; the hosting provides the certificate.
+- Secrets (Eventbrite token, database password, first admin password) live in the
+  application's `.env` file, outside the web root.
 - **(call)** The interface text is in Italian.
 
 ## Left to the builder
 
-- Go libraries, project layout, SQLite driver, migration tool.
+- PHP libraries, project layout, migration details.
 - Password hashing and session mechanism, within current good practice.
 - Exact page layout, following the Nebula design system.
-- The reverse proxy for HTTPS and the backup of the SQLite file.
+- The backup of the database.
 - Test strategy. The sync, the duplicate email rule and the lookup need automated tests.
 
 ## Open with other people
