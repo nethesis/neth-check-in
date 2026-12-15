@@ -1,6 +1,7 @@
 # Attendee data: personal data, never commit
 /*.csv
 /*.sql
+/*.json
 /data/
 *.db
 *.db-shm

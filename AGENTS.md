@@ -33,6 +33,9 @@ still on `master`. Do not bring it back or adapt it.
 - `prototype/`: throwaway prototype of the lookup API (CodeIgniter 4 on FrankenPHP,
   reads a mounted CSV). Not the base of the real application. Delete it when the
   real lookup is in production.
+- `tools/eventbrite_attendees.py`: downloads the attendees of an event from the
+  Eventbrite API as raw JSON (token in `EVENTBRITE_TOKEN`). Its output is personal
+  data: write it under `data/`.
 - `legacy/badge/`: old badge code (jsPDF, fonts, QR library). Source to copy from,
   nothing here runs. Delete a piece once the new application has its own version.
 - `legacy/import/eventbrite_hubspot_merge.py`: old CSV merge, kept only for its name
