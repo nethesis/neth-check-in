@@ -5,20 +5,13 @@ Requests not yet in the design (`docs/superpowers/specs/`) or the plan
 
 ## Sponsors
 
-- An attendee can be identified as a sponsor.
-- Sponsorship is decided by the domain of the attendee's email.
-- There will be a list of domains for each sponsor.
+In the design and the plan since 2026-12-15 (flag from the email domain, list loaded
+from a file). The list of marketing is in `data/sponsor-domains.txt` (not
+committed). Still open:
 
-To decide:
-
-- This goes against "no attendee type (Partner/Prospect/Sponsor)" in `AGENTS.md`
-  and the design's non-goals: update both.
-- Who keeps the list of sponsors and domains (admin page, configuration file) and
-  when it arrives.
-- What a sponsor changes: lookup API field (contract change, agree with the
-  vendor), badge mark, desk display, numbers.
-- Whether a staff edit can override the domain rule (shared or personal mailboxes).
-- Whether subdomains match (`it.example.com` for `example.com`).
+- `sponsor` in the lookup API: agree with the vendor, then change `openapi.yaml`.
+- A sponsor mark on the badge: ask the badge designer.
+- The list has no sponsor names. Ask marketing if the desk or the numbers need them.
 
 ## Shared emails cleanup
 

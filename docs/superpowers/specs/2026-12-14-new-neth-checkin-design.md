@@ -37,7 +37,8 @@ and uses an unmaintained frontend framework. Only its badge printing code is reu
 - Writing anything to Eventbrite.
 - Webhooks towards the app backend. The list operation of the lookup API is for
   testers, not a feed for the app.
-- Attendee type (Partner / Prospect / Sponsor), HubSpot import, rooms (`sala`).
+- Attendee type (Partner / Prospect), HubSpot import, rooms (`sala`). Sponsors are
+  the one exception: see "Sponsors" below.
 - CodeREADr push.
 - Eventbrite webhooks. The periodic sync is enough for now.
 - Several events in one installation.
@@ -118,6 +119,8 @@ One table. Fields:
   configuration. Decided by the project owner on 2026-12-15: allergies, sponsors to
   meet, sessions the attendee will join, city, province and phone numbers are not
   kept.
+- `sponsor`: true when the domain of the email is in the sponsor domain list (see
+  "Sponsors").
 - `badge_preprinted`: true when the attendee was in the export sent to the designer.
 - `checked_in_at`, `checked_in_by`: empty until check-in.
 - `cancelled`: true when Eventbrite reports the attendee as cancelled or refunded.
@@ -175,6 +178,28 @@ email, no sync ever gives that email to someone else. Only a staff edit can move
   reinstates. A reinstatement locks `cancelled` against the sync.
 - A walk-in typed with the email of a cancelled attendee is not created: the existing
   row is shown, with the offer to reinstate it.
+
+### Sponsors
+
+Added by the project owner on 2026-12-15: an attendee can be identified as a
+sponsor, from the domain of their email. Marketing gives a list of sponsor email
+domains (the first one, of 2026-12-15, has 39 domains, only domains, no sponsor
+names).
+
+- The list is a plain text file, one domain per line, loaded by an admin. Loading a
+  new list replaces the old one. **(call)** No admin page to edit single domains: a
+  new file from marketing replaces the list.
+- **(call)** A domain matches only exactly, without regard to case: `example.com`
+  does not cover `it.example.com`. Add subdomains to the list when needed.
+- `sponsor` is worked out again whenever the email changes (sync or staff edit) and
+  for every attendee when a new list is loaded.
+- **(call)** Staff can set or clear `sponsor` by hand (a sponsor with a personal
+  mailbox, a shared mailbox of a non-sponsor). A hand-set value is locked against
+  the list, like other staff edits.
+- The desk shows a sponsor mark; the numbers page counts sponsors; the CSV
+  downloads have a `sponsor` column.
+- Not decided yet: a `sponsor` field in the lookup API (contract change, to agree
+  with the vendor) and a mark on the badge (with the badge designer).
 
 ### Desk
 
@@ -294,4 +319,6 @@ Decided by the project owner: accounts inside the application.
 
 - Final shape of the lookup answer: with the vendor.
 - Whether the app needs an id that is hard to guess: with the vendor.
+- Whether the lookup returns `sponsor`: with the vendor. Whether the badge shows
+  it: with the badge designer.
 - Text of the paper consent for walk-ins: with marketing.

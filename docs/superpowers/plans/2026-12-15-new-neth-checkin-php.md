@@ -52,6 +52,7 @@ app/Libraries/Eventbrite/Mapper.php    Eventbrite JSON → Incoming
 app/Libraries/Sync/Syncer.php          one sync run, lock, sync_runs
 app/Commands/Sync.php                  php spark checkin:sync
 app/Commands/CreateAdmin.php           php spark checkin:create-admin
+app/Commands/SponsorDomains.php        php spark checkin:sponsor-domains <file>
 app/Filters/*.php                      token, session, admin, anti-forgery header, allowed IPs
 app/Controllers/Api/V1/Registrations.php   the only vendor-facing controller
 app/Controllers/Ui/*.php               login, attendees, stats, tokens, users, sync, badge exports
@@ -142,6 +143,7 @@ attendees
                           (MySQL: VARCHAR(254) AS (...) STORED; SQLite: GENERATED ALWAYS AS (...) VIRTUAL)
                           UNIQUE INDEX attendees_email_holder (email_holder)
   privacy_consent, sponsor_consent, photo_consent, marketing_consent  TINYINT NOT NULL DEFAULT 0
+  sponsor                 TINYINT NOT NULL DEFAULT 0   -- email domain in sponsor_domains, or set by staff
   badge_export_id         INT NULL REFERENCES badge_exports(id)
   checked_in_at           DATETIME NULL
   checked_in_by, updated_by   INT NULL REFERENCES users(id)
@@ -149,6 +151,7 @@ attendees
   locked_fields           VARCHAR(255) NOT NULL DEFAULT ''   -- comma list
   created_at, updated_at  DATETIME NOT NULL
 badge_exports (id, created_at, created_by → users.id, attendees INT)
+sponsor_domains (domain VARCHAR(253) PRIMARY KEY)     -- lower-case, exact match
 sync_runs (id, started_at, finished_at NULL, fetched, inserted, updated, cancelled INT DEFAULT 0, error TEXT NULL)
 changes (id = 1 single row, version INT NOT NULL)   -- bumped on every attendee write, read by the page
 ```
@@ -189,10 +192,12 @@ The heart of the application. Every write to `attendees` goes through `AttendeeR
   - `list(): Attendee[]`; `get(int $id): Attendee` throws `NotFound`
   - `upsertFromEventbrite(Incoming[] $in): array{inserted:int, updated:int, cancelled:int}` — one transaction; `$in` is the complete list of the event
   - `createWalkin(Walkin $w, int $by): Attendee` throws `EmailTaken` (with `->existing`)
-  - `edit(int $id, array $fields, int $by): Attendee` — keys among `first_name, last_name, company, email`; throws `EmailTaken`
+  - `edit(int $id, array $fields, int $by): Attendee` — keys among `first_name, last_name, company, email, sponsor`; throws `EmailTaken`
+  - `replaceSponsorDomains(string[] $domains): int` — one transaction: replaces `sponsor_domains` (trimmed, lower-case, blank lines and `#` comments dropped, duplicates removed) and recomputes `sponsor` on every row where it is not locked; returns the number of attendees whose `sponsor` changed
+  - `Normalize::domain(string $email): string` — the part after the last `@`, lower-case
   - `checkIn(int $id, int $by, bool $confirmCancelled): Attendee` throws `Cancelled`; `undoCheckIn(int $id, int $by): Attendee`; `reinstate(int $id, int $by): Attendee`
   - `lookupByEmail(string $email): Attendee` — holder only, not cancelled, else `NotFound`; `listLookupable(): Attendee[]` ordered by id
-  - `stats(): array{registered:int, checked_in:int, walkins:int, cancelled:int, email_conflicts:int}` (`registered` excludes cancelled)
+  - `stats(): array{registered:int, checked_in:int, walkins:int, cancelled:int, email_conflicts:int, sponsors:int}` (`registered` and `sponsors` exclude cancelled)
   - `exportForDesigner(int $by): array{0:int, 1:Attendee[]}` — not cancelled, no export yet; marks them in the same transaction; throws `NothingToExport` when empty
   - `version(): int` — the `changes.version` counter; every successful write bumps it in its own transaction
 
@@ -206,6 +211,7 @@ Rules (from the spec sections "Eventbrite sync", "Duplicate emails", "Cancelled 
 - **Walk-in:** `source = 'walkin'`, `registered_at` now, checked in now by `$by`, `privacy_consent = 1` (the signed paper consent, for neth-checkin only), sponsor, photo and marketing consents `0`. Email held by any row → `EmailTaken`.
 - **Check-in:** already checked in → row unchanged (first time and user kept). Cancelled and not confirmed → `Cancelled`; confirmed → reinstate (lock `cancelled`) and check in. One `UPDATE ... WHERE id = ? AND checked_in_at IS NULL`, so that two desks cannot both win.
 - **Reinstate:** `cancelled = 0`, lock `cancelled`.
+- **Sponsor:** every insert and every email change (sync, edit, walk-in) sets `sponsor` = domain of the email is in `sponsor_domains`, unless `sponsor` is locked. A staff edit of `sponsor` locks it.
 
 - [ ] **Step 1: Write the failing tests** (`in(...)` builds an `Incoming`, `day(n)` a fixed time + n days)
 
@@ -237,6 +243,10 @@ testToLookupHasExactlyTheContractKeys         // keys == Registration.required o
 testExportForDesignerOnlyNew
 testStats                                     // 3 eventbrite (1 cancelled, 1 checked in, 1 conflict) + 1 walk-in → registered 3, checked_in 2, walkins 1, cancelled 1, email_conflicts 1
 testVersionBumpsOnEveryWrite
+testSponsorFromDomain                         // list has example.com → x@Example.COM sponsor; x@it.example.com and x@example.org not
+testSponsorFollowsEmailChange                 // sync changes email to a sponsor domain → sponsor true; to another → false
+testReplaceSponsorDomainsRecomputes           // new list without example.com → former sponsors false; count returned
+testStaffSponsorSurvivesListAndSync           // edit sponsor true on a non-sponsor domain → stays true after replaceSponsorDomains and sync
 ```
 
 - [ ] **Step 2: Run** `composer test` — FAIL.
@@ -325,6 +335,7 @@ testCommandWithoutTokenDoesNothing
   - `POST /api/ui/login` `{username,password}` → 200 `{id,username,role}` and session; `POST /api/ui/logout` → 204; `GET /api/ui/me` → 200 user, 401 without session
   - Filters `session` (Shield) on `/api/ui/*` except login, `admin` (group `admin`, else 403 `forbidden`), `antiforgery` (every non-GET under `/api/ui` must carry `X-Requested-With: neth-checkin`, else 403)
   - `php spark checkin:create-admin <username>` — reads the password from stdin, refuses one shorter than 12 characters, works only when no admin exists
+  - `php spark checkin:sponsor-domains <file>` — calls `replaceSponsorDomains` with the file's lines and prints how many domains were loaded and how many attendees changed
   - `role` is the user's Shield group: `admin` or `desk`
 
 Fixed values: cookie `Secure`, `HttpOnly`, `SameSite=Strict`; session 12 hours. Five wrong passwords for one username within 15 minutes block that username for 15 minutes (CodeIgniter `Throttler`, key = hash of the lower-cased username); a correct login does not lift a block. Unknown username and wrong password give the same answer. A banned (disabled) user cannot log in and loses the session on the next request.
@@ -342,6 +353,7 @@ testDeskCannotReachAdminRoute
 testBearerTokenRejectedOnUi           // Authorization: Bearer x, no session → 401
 testCreateAdminRefusesShortPassword
 testCreateAdminOnlyWhenNoAdmin
+testSponsorDomainsCommand                     // file with comments, blank lines, "Example.COM " twice → 1 domain loaded
 ```
 
 - [ ] **Step 2: Run** `composer test` — FAIL.
@@ -430,11 +442,11 @@ testResponsesMatchOpenApi // every status and error code the controller can prod
   - `GET /api/ui/version` → `{"version":int}` (cheap: one row read; the page polls it)
   - `GET /api/ui/attendees/{id}` → attendee, 404
   - `POST /api/ui/attendees` (walk-in: `first_name,last_name,company,email,paper_consent`) → 201; 409 `{"code":"email_taken","message":...,"existing":{...}}`; 400 when a name or the email is empty, the email is not valid, or `paper_consent` is not `true`
-  - `PATCH /api/ui/attendees/{id}` (`first_name,last_name,company,email`, all optional) → 200; 409 `email_taken`
+  - `PATCH /api/ui/attendees/{id}` (`first_name,last_name,company,email,sponsor`, all optional) → 200; 409 `email_taken`
   - `POST /api/ui/attendees/{id}/checkin` (`{"confirm_cancelled":bool}`) → 200; 409 `{"code":"cancelled"}`
   - `DELETE /api/ui/attendees/{id}/checkin` → 200; `POST /api/ui/attendees/{id}/reinstate` → 200
   - `GET /api/ui/stats` → the `stats()` array
-  - `GET /api/ui/attendees.csv` → `text/csv`, UTF-8 with BOM, header `id,source,first_name,last_name,company,company_role,email,email_conflict,privacy_consent,sponsor_consent,photo_consent,marketing_consent,badge_preprinted,checked_in_at,cancelled`; a cell starting with `=`, `+`, `-`, `@` gets a leading `'`
+  - `GET /api/ui/attendees.csv` → `text/csv`, UTF-8 with BOM, header `id,source,first_name,last_name,company,company_role,email,email_conflict,sponsor,privacy_consent,sponsor_consent,photo_consent,marketing_consent,badge_preprinted,checked_in_at,cancelled`; a cell starting with `=`, `+`, `-`, `@` gets a leading `'`
 
 - [ ] **Step 1: Write the failing tests**
 
@@ -541,7 +553,7 @@ test('guard keeps desk user out of /admin/utenti')
   - `filterAttendees(list, query)` — every word of the query found, ignoring case and accents, in first name, last name, company or email
   - `matchScannedId(list, query)` — the attendee whose `id` equals a digits-only query, else `null`
 
-Behaviour: as in the spec "Desk": one search box focused on open and after every dialog (USB scanner types into it; Enter with digits opens that attendee or says the code is unknown); row marks checked in / badge printed / email to fix / cancelled; "Check-in" prints when `badge_preprinted` is false and asks confirmation for a cancelled attendee; attendee dialog edits the four fields, prints again, undoes, reinstates; walk-in dialog with the four fields and a required checkbox "Consenso cartaceo firmato" (no other consent), `email_taken` shows the existing attendee, saving prints the label without QR code; a change from another desk updates the rows without losing the search text.
+Behaviour: as in the spec "Desk": one search box focused on open and after every dialog (USB scanner types into it; Enter with digits opens that attendee or says the code is unknown); row marks checked in / badge printed / email to fix / cancelled / sponsor; "Check-in" prints when `badge_preprinted` is false and asks confirmation for a cancelled attendee; attendee dialog edits the four fields and the sponsor switch, prints again, undoes, reinstates; walk-in dialog with the four fields and a required checkbox "Consenso cartaceo firmato" (no other consent), `email_taken` shows the existing attendee, saving prints the label without QR code; a change from another desk updates the rows without losing the search text.
 
 - [ ] **Step 1: Write the failing tests**
 
@@ -606,7 +618,7 @@ test('empty company prints no text and does not throw')
 - Consumes: `/api/ui/stats`, `/api/ui/attendees.csv`, `/api/ui/tokens`, `/api/ui/users`, `/api/ui/sync`, `/api/ui/badge-exports`.
 - Produces: `downloadFromApi(method, path)` — fetches with the session and saves under the name in `Content-Disposition`.
 
-Behaviour: **Numeri** five counters refreshed with the version poll, CSV download. **Account** own tokens; a new token shown once with copy button and warning; revoke with confirmation; admins can switch to all tokens. **Utenti** list, create, role, disable, new password. **Sync** on/off, last 20 runs, "Sincronizza ora". **Badge** attendees waiting, download after a confirmation explaining they will be marked, past exports.
+Behaviour: **Numeri** six counters (with sponsors) refreshed with the version poll, CSV download. **Account** own tokens; a new token shown once with copy button and warning; revoke with confirmation; admins can switch to all tokens. **Utenti** list, create, role, disable, new password. **Sync** on/off, last 20 runs, "Sincronizza ora". **Badge** attendees waiting, download after a confirmation explaining they will be marked, past exports.
 
 - [ ] **Step 1: Write the failing tests** for `downloadFromApi` (file name from the header; `nothing_to_export` → `ApiError`) and for the token view (the raw token lives only in component state and is cleared when the dialog closes).
 - [ ] **Step 2: Run** `npm --prefix ui test` — FAIL.
@@ -652,3 +664,5 @@ Behaviour: **Numeri** five counters refreshed with the version poll, CSV downloa
 - Eventbrite webhooks (a non-goal of the spec). If added later: they are not signed, so use a secret URL and re-fetch from the API.
 - Text of the paper consent signed by walk-ins: with marketing; the form only confirms it was signed.
 - An id that is hard to guess (kept as an idea in the spec).
+- `sponsor` in the lookup API and on the badge: waiting for the vendor and the badge designer.
+- An admin page to load the sponsor list: the `spark` command is enough for one list from marketing.

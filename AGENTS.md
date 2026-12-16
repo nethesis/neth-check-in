@@ -55,7 +55,8 @@ still on `master`. Do not bring it back or adapt it.
 - One email, one registration for the lookup. The link between an email and an id is
   sticky: no sync moves an email to another attendee, only a staff edit does.
 - Nothing is reachable without a login or a bearer token.
-- No attendee type (Partner/Prospect/Sponsor), no HubSpot, no rooms, no CodeREADr.
+- No attendee type (Partner/Prospect), no HubSpot, no rooms, no CodeREADr. The one
+  exception is the sponsor flag, set from the email domain (see the design).
 
 ## Planned stack
 
