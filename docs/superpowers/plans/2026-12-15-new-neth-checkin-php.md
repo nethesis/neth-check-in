@@ -304,7 +304,7 @@ testMapMissingBarcodeAndEmail        // barcodes [] and email "" → empty strin
   - `Syncer::recent(int $n): array` newest first
   - `php spark checkin:sync` — runs once; exit 0 on success or busy (busy prints one line), 1 on failure; does nothing and exits 0 when no Eventbrite token is configured
 
-Cron line (documented in Task 15): `*/5 * * * * php /path/to/app/spark checkin:sync >> /path/to/app/writable/logs/sync.log 2>&1`.
+Cron line (documented in Task 15): `*/5 * * * * php84 /path/to/app/spark checkin:sync >> /path/to/app/writable/logs/sync.log 2>&1`. Name the PHP binary explicitly: on SiteGround plain `php` on the command line is an older version than the site's.
 
 - [ ] **Step 1: Write the failing tests**
 
@@ -395,7 +395,7 @@ testDeskCannotListAllTokens
 
 **Files:**
 - Create: `app/Controllers/Api/V1/Registrations.php`, `app/Filters/LookupToken.php`, `app/Filters/AllowedIps.php`, `tests/feature/LookupTest.php`
-- Modify: `app/Config/Filters.php`, `app/Config/Routes.php`, `public/.htaccess` (keep CodeIgniter's line that passes the `Authorization` header to PHP)
+- Modify: `app/Config/Filters.php`, `app/Config/Routes.php`, `public/.htaccess` (keep CodeIgniter's line that passes the `Authorization` header to PHP; route with `RewriteRule ^ index.php [L,QSA]`, because CodeIgniter's default `index.php/$1` gives "No input file specified" on SiteGround)
 
 **Interfaces:**
 - Consumes: Shield token authentication, `AttendeeRepo::lookupByEmail`, `listLookupable`, `Attendee::toLookup`, `config('Checkin')->eventId`, `lookupAllowedIps`.
@@ -640,8 +640,10 @@ Behaviour: **Numeri** six counters (with sponsors) refreshed with the version po
 
 `deploy/README.md`, for SiteGround and any similar host:
 - PHP 8.3+ with `intl`, `mbstring`, `curl`, and `mysqli` or `sqlite3`; MariaDB/MySQL database if the plan includes one, otherwise SQLite with `database.default.database` pointing inside `writable/`.
-- Upload and unpack the zip outside the web root; point the (sub)domain document root to `public/`; copy `env` to `.env` and fill it; `php spark migrate --all`; `php spark checkin:create-admin admin`.
-- Cron every 5 minutes: `php <path>/spark checkin:sync`.
+- Upload and unpack the zip outside the web root. Where the document root can point to `public/`, do that. On SiteGround it cannot: the web root is the fixed `public_html/` of the site, so unpack the app next to it (`www/<site>/neth-checkin/`), copy the content of `public/` into `public_html/` and change the `require` in `public_html/index.php` to `../neth-checkin/app/Config/Paths.php`. Copy `env` to `.env` (mode 600) and fill it; `php84 spark migrate --all`; `php84 spark checkin:create-admin admin`.
+- SiteGround: the PHP version of the site is set by an `AddHandler application/x-httpd-php84` line that Site Tools writes at the top of `public_html/.htaccess`. Keep it when replacing `.htaccess`. On the command line use `php84` (and `PHP_BIN=php84 composer ...`): plain `php` is older.
+- SiteGround: nginx answers 403 to every `*.yaml` path before PHP sees it. If the contract is served from the app, use a path without the extension (`/openapi`, with `Content-Type: application/yaml`).
+- Cron every 5 minutes: `php84 <path>/spark checkin:sync`. On SiteGround cron jobs are added in Site Tools > Devs > Cron Jobs (there is no `crontab` command).
 - HTTPS certificate from the host; `app.baseURL` with `https://`.
 - Checks before the vendor goes live, each with the command to run: `curl -i` with a token gets 200 JSON (not 202 with `sg-captcha: challenge`: then ask the host to exempt the vendor's IPs from the anti-bot system); the `Authorization` header reaches PHP (401 → fix `.htaccess`); the host's dynamic cache is off for the app (two lookups around a check-in show the change at once).
 - Backup: the host's daily backup plus a manual dump before the designer export (`mysqldump`, or `sqlite3 <file> ".backup <copy>"`, never a plain copy of the SQLite file while it is written).
