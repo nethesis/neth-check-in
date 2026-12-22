@@ -31,6 +31,9 @@ still on `master`. Do not bring it back or adapt it.
 - `openapi.yaml`: lookup API contract.
 - `docs/superpowers/plans/`: build plans. `2026-12-15-new-neth-checkin-php.md` builds
   the application (it replaces the Go plan, removed from the tree).
+- `TODO.md`: the plan as a short list for people, then the requests not yet in the
+  design or the plan. Keep it in sync: when a task of the
+  plan is added, removed, changed or finished, update both files in the same commit.
 - `prototype/`: throwaway prototype of the lookup API (CodeIgniter 4 on FrankenPHP,
   reads the attendee JSON written by `tools/eventbrite_attendees.py`). Tests:
   `prototype/tests/run.sh` (needs podman). Same framework as the real application,

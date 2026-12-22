@@ -12,6 +12,7 @@
 
 ## Global Constraints
 
+- `TODO.md` mirrors the tasks of this plan. The commit that finishes a task ticks its line there; a change to the tasks changes it too.
 - The attendee `id` is given by the database, never reused, never changed. Ids start at 1001 (plan's choice: all badges carry four digits or more). MySQL: `AUTO_INCREMENT=1001`; SQLite: `INTEGER PRIMARY KEY AUTOINCREMENT` and a `sqlite_sequence` row at 1000.
 - Every query runs on both drivers. Portable SQL only; where the two differ (the attendees table DDL), the migration branches on `$this->db->DBDriver`. Times are stored as UTC `Y-m-d H:i:s` text/DATETIME and returned as RFC 3339 with `Z`.
 - The sync never deletes a row and never writes a field listed in `locked_fields`.
