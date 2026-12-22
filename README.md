@@ -61,6 +61,44 @@ creates their own tokens from the web interface, and can have more than one.
 
 `drivers/qd570w550cita.exe` is the Windows driver of the label printer used at the desk.
 
+### Brother QL-560 on Linux
+
+Tested on Fedora 45 with a DK-22205 roll (62 mm continuous paper), printing one
+62×50 mm label with automatic cut from the command line. Printing from the browser
+and printing two pages in a row are not tested yet.
+
+1. Connect the printer. The system adds it as `QL-560` with a generic text driver,
+   which cannot print labels.
+2. Install the driver:
+
+   ```
+   sudo dnf install ptouch-driver ptouch-driver-foomatic
+   ```
+
+3. Switch the printer to the new driver. There is no QL-560 entry: the QL-550 one works.
+
+   ```
+   sudo lpadmin -p QL-560 -m foomatic:Brother-QL-550-ptouch-ql.ppd \
+     -o PageSize=Custom.62x50mm -o AutoCut=True
+   ```
+
+4. Approve the commands of the driver, or nothing is printed. Read `found.txt`
+   before the last command: it lists what is being approved.
+
+   ```
+   sudo foomatic-hash --ppd /etc/cups/ppd/QL-560.ppd found.txt ql560.hashes
+   sudo cp ql560.hashes /etc/foomatic/hashes.d/
+   ```
+
+5. Print a test label:
+
+   ```
+   lp -d QL-560 -o PageSize=Custom.62x50mm badge.pdf
+   ```
+
+If a job stays on "Sending data to printer", clear it with `cancel -a QL-560`, turn
+the printer off and on, and print again.
+
 ## Attendee data
 
 Exports from Eventbrite and database dumps contain personal data. They must never be
