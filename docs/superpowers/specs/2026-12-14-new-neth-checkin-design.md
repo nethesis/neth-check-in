@@ -121,7 +121,8 @@ One table. Fields:
   kept.
 - `sponsor`: true when the domain of the email is in the sponsor domain list (see
   "Sponsors").
-- `badge_preprinted`: true when the attendee was in the export sent to the designer.
+- `badge_preprinted`: true when the attendee was in the export sent to the designer,
+  or in a batch of A4 badge sheets (see "Badge sheets").
 - `checked_in_at`, `checked_in_by`: empty until check-in.
 - `cancelled`: true when Eventbrite reports the attendee as cancelled or refunded.
 - `created_at`, `updated_at`.
@@ -244,6 +245,24 @@ An admin action: download a CSV (id, name, surname, company) of attendees not ye
 marked, and mark them `badge_preprinted`. **(call)** Each export is recorded, so a
 second export gives only the people added since.
 
+### Badge sheets
+
+Added by the project owner on 2026-12-22: people who sign up after the designer
+export (about the last 15 days) get a badge printed in the office before the event,
+on A4 sheets to cut by hand.
+
+- An admin action prints in one go the badges of all attendees who have no badge yet.
+  **(call)** Cancelled and already checked-in attendees are left out.
+- Each badge has the same content, size and two copies as the desk label.
+  **(call)** A4 landscape, 8 attendees per sheet, the two copies one above the other,
+  with thin cut lines, ordered by surname. To be printed at 100% scale.
+- **(call)** The attendees in the batch are marked `badge_preprinted`, so the desk does
+  not print their label again at check-in. A second batch gives only the people added
+  since.
+- **(call)** Each batch is recorded and can be printed again (paper jam, closed window).
+- **(call)** Refused until a designer export exists. Otherwise it would mark everybody
+  and leave the designer with an empty list.
+
 ### Lookup API for makeitapp
 
 The contract is written in `openapi.yaml` in the repository root. That file is what
@@ -291,7 +310,7 @@ Decided by the project owner: accounts inside the application.
 
 - Users have a username, a hashed password and a role.
 - `admin`: everything, plus users, all tokens, sync settings and status, the
-  designer export.
+  designer export, the badge sheets.
 - `desk`: list, scan, check-in, print, walk-in, edit.
 - Repeated wrong passwords block the login for a while.
 - The first admin is created from configuration at first start.

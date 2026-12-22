@@ -150,7 +150,7 @@ attendees
   cancelled               TINYINT NOT NULL DEFAULT 0
   locked_fields           VARCHAR(255) NOT NULL DEFAULT ''   -- comma list
   created_at, updated_at  DATETIME NOT NULL
-badge_exports (id, created_at, created_by → users.id, attendees INT)
+badge_exports (id, kind VARCHAR(10) NOT NULL, created_at, created_by → users.id, attendees INT)   -- kind: 'designer' | 'sheet'
 sponsor_domains (domain VARCHAR(253) PRIMARY KEY)     -- lower-case, exact match
 sync_runs (id, started_at, finished_at NULL, fetched, inserted, updated, cancelled INT DEFAULT 0, error TEXT NULL)
 changes (id = 1 single row, version INT NOT NULL)   -- bumped on every attendee write, read by the page
@@ -199,6 +199,8 @@ The heart of the application. Every write to `attendees` goes through `AttendeeR
   - `lookupByEmail(string $email): Attendee` — holder only, not cancelled, else `NotFound`; `listLookupable(): Attendee[]` ordered by id
   - `stats(): array{registered:int, checked_in:int, walkins:int, cancelled:int, email_conflicts:int, sponsors:int}` (`registered` and `sponsors` exclude cancelled)
   - `exportForDesigner(int $by): array{0:int, 1:Attendee[]}` — not cancelled, no export yet; marks them in the same transaction; throws `NothingToExport` when empty
+  - `exportForSheets(int $by): array{0:int, 1:Attendee[]}` — badge sheets: not cancelled, not checked in, no export yet, ordered by last name, first name, id; marks them in the same transaction with an export of kind `sheet`; throws `DesignerExportMissing` when no export of kind `designer` exists, `NothingToExport` when empty
+  - `exportedAttendees(int $exportId): Attendee[]` — the attendees of one export, same order, cancelled ones left out, marks nothing; throws `NotFound`
   - `version(): int` — the `changes.version` counter; every successful write bumps it in its own transaction
 
 Rules (from the spec sections "Eventbrite sync", "Duplicate emails", "Cancelled attendees"):
@@ -241,6 +243,10 @@ testLookupByEmailIgnoresCase
 testListLookupableMatchesLookupByEmail
 testToLookupHasExactlyTheContractKeys         // keys == Registration.required of openapi.yaml (parse it with symfony/yaml as a dev dependency)
 testExportForDesignerOnlyNew
+testExportForSheetsOnlyNewAfterDesigner       // designer export, then 2 new → those 2, badgePreprinted true; again → NothingToExport
+testExportForSheetsSkipsCancelledAndCheckedIn
+testExportForSheetsNeedsDesignerExport        // DesignerExportMissing, nobody marked
+testExportedAttendeesCanBeReadAgain
 testStats                                     // 3 eventbrite (1 cancelled, 1 checked in, 1 conflict) + 1 walk-in → registered 3, checked_in 2, walkins 1, cancelled 1, email_conflicts 1
 testVersionBumpsOnEveryWrite
 testSponsorFromDomain                         // list has example.com → x@Example.COM sponsor; x@it.example.com and x@example.org not
@@ -479,12 +485,14 @@ testEditAndCheckinKeepBoth
 - Create: `app/Controllers/Ui/Users.php`, `app/Controllers/Ui/SyncStatus.php`, `app/Controllers/Ui/BadgeExports.php`, `tests/feature/AdminTest.php`
 
 **Interfaces:**
-- Consumes: Shield users and groups, `Syncer`, `AttendeeRepo::exportForDesigner`, filter `admin`.
+- Consumes: Shield users and groups, `Syncer`, `AttendeeRepo::exportForDesigner`, `exportForSheets`, `exportedAttendees`, filter `admin`.
 - Produces (admin only):
   - `GET /api/ui/users`; `POST /api/ui/users` `{username,password,role}` → 201; `PATCH /api/ui/users/{id}` `{role?,disabled?,password?}` → 200 (`disabled` = Shield ban); 400 `weak_password`, 409 `username_taken`, 409 `last_admin`
   - `GET /api/ui/sync` → `{"enabled":bool,"runs":[last 20]}`; `POST /api/ui/sync` → runs `Syncer::runOnce()` in the request and returns the run (200), 409 `busy`, 409 `disabled`
   - `POST /api/ui/badge-exports` → CSV `id,first_name,last_name,company` (BOM, formula guard), `Content-Disposition: attachment; filename="badge-export-<n>.csv"`; 409 `nothing_to_export`
-  - `GET /api/ui/badge-exports` → `{"exports":[{id,created_at,created_by,attendees}]}`
+  - `GET /api/ui/badge-exports` → `{"exports":[{id,kind,created_at,created_by,attendees}]}`
+  - `POST /api/ui/badge-sheets` → 201 `{"id":int,"attendees":[...]}` (the page builds the PDF); 409 `designer_export_missing`, 409 `nothing_to_export`
+  - `GET /api/ui/badge-sheets/{id}` → same body, to print a batch again; marks nothing; 404 when unknown or not of kind `sheet`
 
 - [ ] **Step 1: Write the failing tests**
 
@@ -497,6 +505,9 @@ testSyncTriggerRecordsRun             // fetch stubbed through the service locat
 testSyncBusyAndDisabled
 testBadgeExportTwice                  // 2 rows; then 409; after a new attendee 1 row
 testBadgeExportSkipsCancelled
+testBadgeSheetsBeforeDesignerExport   // 409 designer_export_missing
+testBadgeSheetsTwice                  // new attendees; then 409 nothing_to_export
+testBadgeSheetsReadAgain              // same attendees; a designer export id → 404
 ```
 
 - [ ] **Step 2: Run** `composer test` — FAIL.
@@ -576,18 +587,20 @@ test('walk-in email_taken exposes the existing attendee')
 
 ---
 
-### Task 13: Label
+### Task 13: Label and badge sheets
 
-Unchanged from the spec: port `legacy/badge/`.
+Port `legacy/badge/`, and draw the same badge several times on A4 for the sheets (spec, "Badge sheets").
 
 **Files:**
 - Create: `ui/src/lib/badge.js` (replaces the stub) + test, `ui/src/lib/fonts/changa.js`, `cuprum.js`
 - Delete at the end: `legacy/badge/` and its lines in `legacy/README.md`
 
 **Interfaces:**
-- Produces: `buildBadge({ id, source, first_name, last_name, company }) → jsPDF` (no QR code when `source` is `walkin`; the text keeps its position); `printBadge(attendee)`; `fitText(pdf, text, maxWidthMm) → string` (cut and ended with `..` when too wide)
+- Produces: `buildBadge({ id, source, first_name, last_name, company }) → jsPDF` (no QR code when `source` is `walkin`; the text keeps its position); `printBadge(attendee)`; `drawBadge(pdf, attendee, x, y)` (one copy with its top left corner at x, y; used by both builders); `buildSheets(attendees) → jsPDF`; `printSheets(attendees)`; `fitText(pdf, text, maxWidthMm) → string` (cut and ended with `..` when too wide)
 
 Fixed values from the old code: page 62×50 mm landscape, two identical pages; `qrcode(0, 'H')` with data `String(id)` at x 2, y 0, 24 mm; first name (3, 29) and last name (3, 36) Changa 21 pt; company (3, 42) Cuprum 12 pt; maximum text width 56 mm; no type marks, no room; walk-ins get no QR code (they consented to neth-checkin only). Fonts become ES modules from `legacy/badge/fonts/Changa.js` and `Cuprum.js` (not `Roboto-Regular.js`).
+
+Sheets: A4 landscape (297×210 mm), 4 columns × 4 rows of 62×50 mm cells, left margin 24.5 mm, top margin 5 mm. Each attendee takes one column of two rows (the two identical copies, both upright), so 8 attendees per page, filled left to right, then down. Cut lines 0.1 mm grey around every used cell. The fonts are added once per document, not once per badge.
 
 - [ ] **Step 1: Write the failing tests**
 
@@ -599,13 +612,16 @@ test('long company is cut inside 56 mm')
 test('long name is cut inside 56 mm')       // 'Degli Esposti-Brambilla Della Rovere'
 test('accented letters are in the fonts')   // 'Niccolò Müller'
 test('empty company prints no text and does not throw')
+test('sheets hold 8 attendees per A4 landscape page')   // 8 → 1 page, 9 → 2 pages
+test('each attendee is drawn twice on the sheet')       // same column, 50 mm apart
+test('sheet cells stay inside the page')                // last cell ends at x 272.5, y 205
 ```
 
 - [ ] **Step 2: Run** `npm --prefix ui test` — FAIL.
 - [ ] **Step 3: Implement.**
 - [ ] **Step 4: Run** `npm --prefix ui test` — PASS.
-- [ ] **Step 5: Check by hand:** print `Mario Rossi / Example Srl` and the long names; a missing glyph stops the task and is reported (fonts must then be rebuilt).
-- [ ] **Step 6: Commit** `feat(ui): add label printing`
+- [ ] **Step 5: Check by hand:** print `Mario Rossi / Example Srl` and the long names; a missing glyph stops the task and is reported (fonts must then be rebuilt). Print one full sheet on A4 at 100% scale: a cell measures 62×50 mm, nothing is cut at the edges, and the QR code is read by the scanner.
+- [ ] **Step 6: Commit** `feat(ui): add label and badge sheets`
 
 ---
 
@@ -615,12 +631,12 @@ test('empty company prints no text and does not throw')
 - Create: `ui/src/views/NumbersView.vue`, `AccountView.vue`, `admin/UsersView.vue`, `admin/SyncView.vue`, `admin/BadgeExportView.vue`, `ui/src/lib/download.js` (+ test)
 
 **Interfaces:**
-- Consumes: `/api/ui/stats`, `/api/ui/attendees.csv`, `/api/ui/tokens`, `/api/ui/users`, `/api/ui/sync`, `/api/ui/badge-exports`.
+- Consumes: `/api/ui/stats`, `/api/ui/attendees.csv`, `/api/ui/tokens`, `/api/ui/users`, `/api/ui/sync`, `/api/ui/badge-exports`, `/api/ui/badge-sheets`; `printSheets` of Task 13.
 - Produces: `downloadFromApi(method, path)` — fetches with the session and saves under the name in `Content-Disposition`.
 
-Behaviour: **Numeri** six counters (with sponsors) refreshed with the version poll, CSV download. **Account** own tokens; a new token shown once with copy button and warning; revoke with confirmation; admins can switch to all tokens. **Utenti** list, create, role, disable, new password. **Sync** on/off, last 20 runs, "Sincronizza ora". **Badge** attendees waiting, download after a confirmation explaining they will be marked, past exports.
+Behaviour: **Numeri** six counters (with sponsors) refreshed with the version poll, CSV download. **Account** own tokens; a new token shown once with copy button and warning; revoke with confirmation; admins can switch to all tokens. **Utenti** list, create, role, disable, new password. **Sync** on/off, last 20 runs, "Sincronizza ora". **Badge** attendees waiting, download after a confirmation explaining they will be marked, past exports. The same page has "Stampa fogli A4": disabled until a designer export exists, confirmation explaining that the attendees will be marked and that the print scale must be 100%, then the PDF opens; each past sheet batch has "Ristampa".
 
-- [ ] **Step 1: Write the failing tests** for `downloadFromApi` (file name from the header; `nothing_to_export` → `ApiError`) and for the token view (the raw token lives only in component state and is cleared when the dialog closes).
+- [ ] **Step 1: Write the failing tests** for `downloadFromApi` (file name from the header; `nothing_to_export` → `ApiError`) and for the token view (the raw token lives only in component state and is cleared when the dialog closes), and for the badge page (sheets button disabled without a designer export; "Ristampa" calls `GET`, never `POST`).
 - [ ] **Step 2: Run** `npm --prefix ui test` — FAIL.
 - [ ] **Step 3: Implement.**
 - [ ] **Step 4: Run** `npm --prefix ui test` — PASS.
